@@ -28,8 +28,8 @@
       <h1 tabindex="-1">Escolha um jogo</h1>
       <ul class="jogos">
         <li class="amarelo">
-          <div><h2>Monte a palavra</h2><p>Junte as sílabas. Em breve.</p></div>
-          <button type="button" data-falar="Monte a palavra. Junte as sílabas. Em breve.">Ouvir</button>
+          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p></div>
+          <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
         </li>
         <li class="coral">
           <div><h2>Leia e escolha</h2><p>Leia e ache a figura. Em breve.</p></div>
@@ -40,6 +40,27 @@
           <button type="button" data-falar="Complete a frase. Ache a palavra que falta. Em breve.">Ouvir</button>
         </li>
       </ul>
+    </section>
+
+    <section data-tela="montar" class="montar" hidden>
+      <a class="discreto" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Monte a palavra</h1>
+      <div data-montar="jogo">
+        <p data-montar="contador"></p>
+        <div class="figura">
+          <span data-montar="figura" aria-hidden="true"></span>
+          <button type="button" data-montar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-montar="casas" class="casas" role="group" aria-label="Palavra"></div>
+        <p data-montar="recado" class="recado" role="status"></p>
+        <div data-montar="pecas" class="pecas" role="group" aria-label="Sílabas"></div>
+        <button type="button" class="botao" data-montar="proxima" hidden>Próxima</button>
+      </div>
+      <div data-montar="fim" hidden>
+        <h2 tabindex="-1">Você montou 5 palavras!</h2>
+        <p data-montar="palavras" class="recado"></p>
+        <button type="button" class="botao" data-montar="outra">Jogar de novo</button>
+      </div>
     </section>
 
     <section data-tela="responsaveis" class="texto" hidden>
