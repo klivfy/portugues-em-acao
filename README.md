@@ -11,7 +11,7 @@ O jogo proporá desafios curtos e lúdicos de leitura, vocabulário, escrita e e
 - **Aplicação:** web, totalmente em 2D.
 - **Linguagens:** HTML, CSS e JavaScript (módulos ES), sem engine, bibliotecas ou etapa de build.
 - **Arte e sons:** SVG e Web Audio, gerados em código.
-- **Plataformas-alvo:** navegadores de celular, tablet e computador.
+- **Plataformas-alvo:** site (PWA), Android, Windows e extensões para Chrome, Edge e Firefox. iOS adiado.
 
 ## Privacidade e conteúdo infantil
 
