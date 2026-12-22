@@ -1,23 +1,36 @@
-import { test } from 'node:test';
+import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { escolherVoz, falar } from '../js/narracao.js';
+import { calar, falar } from '../js/narracao.js';
 
-const voz = (lang, localService = true) => ({ lang, localService });
-
-test('escolhe a voz pt-BR que funciona no aparelho', () => {
-  const local = voz('pt-BR');
-  assert.equal(escolherVoz([voz('en-US'), voz('pt-BR', false), local]), local);
+let tocados = [];
+// O tocador é um só durante todo o jogo, então o falso também é criado uma vez.
+globalThis.Audio = class {
+  async play() {
+    const nome = this.src.split('/').pop();
+    if (nome.startsWith('falta')) throw new Error('sem arquivo');
+    tocados.push(nome);
+    if (!nome.startsWith('longo')) setTimeout(() => this.onended?.());
+  }
+  pause() {}
+};
+beforeEach(() => {
+  calar();
+  tocados = [];
 });
 
-test('aceita pt_BR, como alguns Androids informam', () => {
-  const v = voz('pt_BR');
-  assert.equal(escolherVoz([v]), v);
+test('toca os áudios na ordem', async () => {
+  assert.equal(await falar('muito-bem', 'bola'), true);
+  assert.deepEqual(tocados, ['muito-bem.mp3', 'bola.mp3']);
 });
 
-test('não usa voz de outro idioma nem voz que depende de servidor', () => {
-  assert.equal(escolherVoz([voz('en-US'), voz('pt-BR', false)]), null);
+test('uma fala nova interrompe a anterior', async () => {
+  const antiga = falar('longo-1', 'bola');
+  await Promise.resolve();
+  assert.equal(await falar('gato'), true);
+  assert.equal(await antiga, true);
+  assert.deepEqual(tocados, ['longo-1.mp3', 'gato.mp3']);
 });
 
-test('sem suporte à fala, não quebra e informa que não falou', () => {
-  assert.equal(falar('oi', undefined), false);
+test('avisa quando o som não toca', async () => {
+  assert.equal(await falar('falta-1'), false);
 });

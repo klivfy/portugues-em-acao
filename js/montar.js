@@ -1,6 +1,6 @@
 import { PALAVRAS } from './conteudo.js';
 import { colocar, conferir, dica, novaPartida, retirar, sortearRodada } from './palavra.js';
-import { falar } from './narracao.js';
+import { falar, preparar } from './narracao.js';
 
 const POR_RODADA = 5;
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
@@ -34,10 +34,15 @@ function abrirPalavra() {
   el('figura').textContent = atual.figura;
   el('proxima').hidden = true;
   el('pecas').hidden = false;
+  preparar('muito-bem', 'quase', atual.audio, ...atual.silabas.map((s) => audioDaSilaba(atual, s)));
   avisar('Arraste ou toque nas sílabas.');
   el('casas').replaceChildren(...partida.casas.map((_, i) => criarCasa(i)));
   el('pecas').replaceChildren(...partida.pecas.map(criarPeca));
   desenhar();
+}
+
+function audioDaSilaba({ audio, silabas }, texto) {
+  return `${audio}-${silabas.indexOf(texto) + 1}`;
 }
 
 function avisar(texto) {
@@ -113,9 +118,11 @@ function casaEm(x, y) {
 function jogar(id, texto, casa) {
   if (travado) return;
   partida = colocar(partida, id, casa);
-  falar(texto.toLowerCase());
   desenhar();
+  const atual = rodada[numero];
   const { resultado, partida: depois } = conferir(partida);
+  const comentario = { incompleta: [], certa: ['muito-bem', atual.audio], errada: ['quase'] }[resultado];
+  falar(audioDaSilaba(atual, texto), ...comentario);
   if (resultado === 'certa') acertou();
   if (resultado === 'errada') errou(depois);
 }
@@ -125,7 +132,6 @@ function acertou() {
   const { palavra } = rodada[numero];
   el('casas').classList.add('certa');
   avisar(`Muito bem! ${palavra}`);
-  falar(`Muito bem! ${palavra.toLowerCase()}`);
   el('pecas').hidden = true;
   el('proxima').hidden = false;
   el('proxima').focus();
@@ -170,12 +176,12 @@ el('proxima').addEventListener('click', () => {
   el('fim').hidden = false;
   el('palavras').textContent = rodada.map((p) => p.palavra).join(', ');
   el('fim').querySelector('h2').focus();
-  falar(`Você montou ${POR_RODADA} palavras!`);
+  falar('fim');
 });
 el('outra').addEventListener('click', () => {
   iniciarRodada();
   tela.querySelector('h1').focus();
 });
-el('ouvir').addEventListener('click', () => {
-  document.querySelector('#aviso-voz').hidden = falar(rodada[numero].palavra.toLowerCase());
+el('ouvir').addEventListener('click', async () => {
+  document.querySelector('#aviso-voz').hidden = await falar(rodada[numero].audio);
 });
