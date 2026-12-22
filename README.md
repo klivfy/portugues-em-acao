@@ -16,3 +16,9 @@ O jogo proporá desafios curtos e lúdicos de leitura, vocabulário, escrita e e
 ## Privacidade e conteúdo infantil
 
 O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso sejam usados, devem funcionar com consentimento responsável e uma política de privacidade apropriada antes de qualquer publicação.
+
+## Desenvolvedora e mantenedora
+
+**Klivfy Tecnologia e Consultoria em TI LTDA**  
+CNPJ: 68.027.889/0001-34  
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
