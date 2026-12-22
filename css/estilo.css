@@ -1,0 +1,62 @@
+:root {
+  --tinta: #1f3c88;
+  --papel: #f3f7ff;
+  --pauta: #c9d8f5;
+  --amarelo: #ffc933;
+  --coral: #ff8a70;
+  --verde: #6fd3a6;
+  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  color: var(--tinta);
+  /* pautas de caderno de caligrafia */
+  background: var(--papel) repeating-linear-gradient(transparent 0 2.45rem, var(--pauta) 2.45rem 2.5rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; }
+main { width: min(100%, 40rem); margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; }
+h1:focus { outline: none; }
+h2 { font-size: 1.2rem; margin: 0; }
+p { margin: 0.5rem 0; line-height: 1.5; }
+
+.inicio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-top: 2rem; }
+.blocos { display: flex; gap: 0.6rem; margin: 1rem 0; }
+
+button, .botao {
+  font: inherit;
+  font-weight: 800;
+  color: var(--tinta);
+  background: #fff;
+  border: 3px solid var(--tinta);
+  border-radius: 0.8rem;
+  box-shadow: 0 0.35rem 0 var(--tinta);
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active, .botao:active { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--tinta); }
+:focus-visible { outline: 4px solid var(--tinta); outline-offset: 4px; }
+
+/* os blocos de sílabas são o título que a criança pode tocar */
+.blocos button { font-size: clamp(1.6rem, 9vw, 3.25rem); padding: 1rem 0.5rem; min-width: min(5.5rem, 26vw); border-radius: 0.6rem; }
+.blocos button:nth-child(1) { background: var(--amarelo); rotate: -4deg; }
+.blocos button:nth-child(2) { background: var(--coral); rotate: 3deg; }
+.blocos button:nth-child(3) { background: var(--verde); rotate: -2deg; }
+
+.botao { display: inline-block; text-decoration: none; background: var(--tinta); color: #fff; font-size: 1.6rem; padding: 0.8rem 3.5rem; box-shadow: 0 0.35rem 0 #0f2257; margin-top: 0.5rem; }
+.discreto { display: inline-flex; align-items: center; min-height: 3rem; color: var(--tinta); font-weight: 700; }
+
+.jogos { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.jogos li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.jogos p { margin: 0.25rem 0 0; }
+.amarelo { background: var(--amarelo); }
+.coral { background: var(--coral); }
+.verde { background: var(--verde); }
+
+.texto { background: #fff; padding: 1rem 1.25rem 1.5rem; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.texto h2 { margin-top: 1.5rem; }
+address { font-style: normal; line-height: 1.6; }
+#aviso-voz { text-align: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; padding: 0.75rem; margin-top: 1.5rem; }

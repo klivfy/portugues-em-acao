@@ -8,26 +8,28 @@ O jogo proporá desafios curtos e lúdicos de leitura, vocabulário, escrita e e
 
 ## Tecnologia
 
-- **Engine:** Unity
-- **IDE:** Visual Studio Community
-- **Linguagem:** C#
-- **Plataformas-alvo:** desktop, Android e WebGL (a validar conforme os requisitos do jogo)
+- **Aplicação:** web, totalmente em 2D.
+- **Linguagens:** HTML, CSS e JavaScript (módulos ES), sem engine, bibliotecas ou etapa de build.
+- **Arte e sons:** SVG e Web Audio, gerados em código.
+- **Plataformas-alvo:** site (PWA), Android, Windows e extensões para Chrome, Edge e Firefox. iOS adiado.
 
-## Estrutura planejada
+## Como rodar
 
-Após criar o projeto no Unity, o conteúdo principal ficará em:
-
-- `Assets/` — cenas, scripts, áudio, arte e demais recursos do jogo.
-- `Packages/` — dependências e configurações de pacotes Unity.
-- `ProjectSettings/` — configurações compartilhadas do projeto.
-
-## Primeiros passos
-
-1. Clone este repositório.
-2. No Unity Hub, abra a pasta do projeto com uma versão LTS do Unity definida pela equipe.
-3. Abra a solução gerada pelo Unity no Visual Studio Community.
-4. Antes de enviar arquivos grandes de mídia, confirme que o Git LFS está instalado e ativo (`git lfs install`).
+```sh
+npm start   # abre em http://localhost:8000
+npm test    # testes automáticos (Node 22 ou mais novo, sem instalar pacotes)
+```
 
 ## Privacidade e conteúdo infantil
 
 O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso sejam usados, devem funcionar com consentimento responsável e uma política de privacidade apropriada antes de qualquer publicação.
+
+## Desenvolvedora e mantenedora
+
+**Klivfy Tecnologia e Consultoria em TI LTDA**  
+CNPJ: 68.027.889/0001-34  
+Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
+
+## Licença
+
+Todos os direitos reservados. Veja [LICENSE](LICENSE).
