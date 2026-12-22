@@ -1,6 +1,7 @@
 {
   "name": "portugues-em-acao",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "test": "node --test",

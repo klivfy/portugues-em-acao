@@ -29,3 +29,7 @@ O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso
 **Klivfy Tecnologia e Consultoria em TI LTDA**  
 CNPJ: 68.027.889/0001-34  
 Rua Pais Leme, 215, Conj 1713, Pinheiros, São Paulo/SP, CEP 05424-150
+
+## Licença
+
+Todos os direitos reservados. Veja [LICENSE](LICENSE).
