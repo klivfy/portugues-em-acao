@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3c88">
+  <title>Português em Ação</title>
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <section data-tela="inicio" class="inicio">
+      <h1 tabindex="-1">Português em Ação</h1>
+      <div class="blocos" role="group" aria-label="Toque para ouvir as sílabas de Português">
+        <button type="button" data-falar="por">POR</button>
+        <button type="button" data-falar="tu">TU</button>
+        <button type="button" data-falar="guês">GUÊS</button>
+      </div>
+      <p>Toque nos blocos para ouvir. Depois, vamos brincar!</p>
+      <a class="botao" href="#jogos">Jogar</a>
+      <a class="discreto" href="#responsaveis">Para os responsáveis</a>
+    </section>
+
+    <section data-tela="jogos" hidden>
+      <a class="discreto" href="#inicio">Voltar</a>
+      <h1 tabindex="-1">Escolha um jogo</h1>
+      <ul class="jogos">
+        <li class="amarelo">
+          <div><h2>Monte a palavra</h2><p>Junte as sílabas. Em breve.</p></div>
+          <button type="button" data-falar="Monte a palavra. Junte as sílabas. Em breve.">Ouvir</button>
+        </li>
+        <li class="coral">
+          <div><h2>Leia e escolha</h2><p>Leia e ache a figura. Em breve.</p></div>
+          <button type="button" data-falar="Leia e escolha. Leia e ache a figura. Em breve.">Ouvir</button>
+        </li>
+        <li class="verde">
+          <div><h2>Complete a frase</h2><p>Ache a palavra que falta. Em breve.</p></div>
+          <button type="button" data-falar="Complete a frase. Ache a palavra que falta. Em breve.">Ouvir</button>
+        </li>
+      </ul>
+    </section>
+
+    <section data-tela="responsaveis" class="texto" hidden>
+      <a class="discreto" href="#inicio">Voltar</a>
+      <h1 tabindex="-1">Para os responsáveis</h1>
+      <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças.</p>
+      <p>A narração usa apenas vozes instaladas no próprio aparelho.</p>
+      <h2>Desenvolvedora e mantenedora</h2>
+      <address>
+        Klivfy Tecnologia e Consultoria em TI LTDA<br>
+        CNPJ 68.027.889/0001-34<br>
+        Rua Pais Leme, 215, Conj 1713<br>
+        Pinheiros, São Paulo/SP, CEP 05424-150
+      </address>
+    </section>
+
+    <p id="aviso-voz" role="status" hidden>Este aparelho não tem uma voz em português instalada.</p>
+  </main>
+</body>
+</html>

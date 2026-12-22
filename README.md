@@ -13,6 +13,13 @@ O jogo proporá desafios curtos e lúdicos de leitura, vocabulário, escrita e e
 - **Arte e sons:** SVG e Web Audio, gerados em código.
 - **Plataformas-alvo:** site (PWA), Android, Windows e extensões para Chrome, Edge e Firefox. iOS adiado.
 
+## Como rodar
+
+```sh
+npm start   # abre em http://localhost:8000
+npm test    # testes automáticos (Node 22 ou mais novo, sem instalar pacotes)
+```
+
 ## Privacidade e conteúdo infantil
 
 O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso sejam usados, devem funcionar com consentimento responsável e uma política de privacidade apropriada antes de qualquer publicação.
