@@ -4,6 +4,7 @@ import { telaDoHash } from '../js/rotas.js';
 
 test('cada endereço abre a sua tela', () => {
   assert.equal(telaDoHash('#jogos'), 'jogos');
+  assert.equal(telaDoHash('#montar'), 'montar');
   assert.equal(telaDoHash('#responsaveis'), 'responsaveis');
 });
 

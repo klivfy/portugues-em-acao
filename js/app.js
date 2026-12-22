@@ -1,5 +1,6 @@
 import { telaDoHash } from './rotas.js';
 import { falar } from './narracao.js';
+import { iniciarRodada, pararRodada } from './montar.js';
 
 const aviso = document.querySelector('#aviso-voz');
 
@@ -13,6 +14,8 @@ function mostrarTela({ focar = true } = {}) {
   }
   globalThis.speechSynthesis?.cancel();
   aviso.hidden = true;
+  if (atual === 'montar') iniciarRodada();
+  else pararRodada();
   if (focar) document.querySelector(`[data-tela="${atual}"] h1`).focus();
 }
 

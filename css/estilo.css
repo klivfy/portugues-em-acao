@@ -36,6 +36,7 @@ button, .botao {
   padding: 0.5rem 1rem;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 button:active, .botao:active { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--tinta); }
 :focus-visible { outline: 4px solid var(--tinta); outline-offset: 4px; }
@@ -60,3 +61,37 @@ button:active, .botao:active { transform: translateY(0.25rem); box-shadow: 0 0.1
 .texto h2 { margin-top: 1.5rem; }
 address { font-style: normal; line-height: 1.6; }
 #aviso-voz { text-align: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; padding: 0.75rem; margin-top: 1.5rem; }
+
+.jogos .botao { font-size: 1.1rem; padding: 0.5rem 1.1rem; margin: 0; flex: none; }
+
+.montar { text-align: center; }
+.montar > .discreto { display: flex; width: max-content; }
+.montar h2:focus { outline: none; }
+.figura { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+.figura span { font-size: 6rem; line-height: 1.2; }
+.casas, .pecas { display: flex; justify-content: center; gap: 0.6rem; margin: 1.25rem 0; }
+.casa, .peca { font-size: clamp(1.5rem, 8vw, 2.5rem); width: 6.5rem; max-width: 30%; height: 4.75rem; padding: 0; }
+.casa { background: #fff; border-style: dashed; box-shadow: none; }
+.casa.cheia { background: var(--amarelo); border-style: solid; }
+.peca { background: var(--amarelo); touch-action: none; user-select: none; -webkit-user-select: none; }
+.peca.usada { visibility: hidden; }
+.peca.arrastando { position: relative; z-index: 1; box-shadow: 0 0.8rem 0 rgb(31 60 136 / 0.35); }
+.peca.dica { background: var(--verde); outline: 4px solid var(--tinta); outline-offset: 4px; }
+.casas.certa .casa { background: var(--verde); }
+.casas.errada .casa { background: var(--coral); }
+.recado { font-weight: 700; min-height: 1.5em; }
+
+/* em telas baixas, as sílabas precisam caber sem rolar */
+@media (max-height: 700px) {
+  .montar h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+  .figura span { font-size: 4.5rem; }
+  .casas, .pecas { margin: 0.75rem 0; }
+  .casa, .peca { height: 4rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .casas.errada { animation: tremer 0.35s; }
+  .casas.certa { animation: pular 0.4s ease-out; }
+}
+@keyframes tremer { 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
+@keyframes pular { 40% { translate: 0 -12px; } }
