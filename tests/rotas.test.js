@@ -6,6 +6,7 @@ test('cada endereço abre a sua tela', () => {
   for (const lugar of ['mapa', 'album', 'jogos']) assert.equal(telaDoHash(`#${lugar}`), lugar);
   for (const jogo of ['montar', 'ler', 'completar']) assert.equal(telaDoHash(`#${jogo}`), jogo);
   for (const papel of ['livro', 'missao', 'estante', 'livrinho']) assert.equal(telaDoHash(`#${papel}`), papel);
+  for (const lugar of ['biblioteca', 'palavras', 'recontar', 'radio', 'familia']) assert.equal(telaDoHash(`#${lugar}`), lugar);
   assert.equal(telaDoHash('#responsaveis'), 'responsaveis');
 });
 

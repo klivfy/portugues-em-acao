@@ -216,7 +216,7 @@ address { font-style: normal; line-height: 1.6; }
 .estrelas .apagada { filter: grayscale(1) brightness(1.5); opacity: 0.45; }
 
 /* o álbum */
-:root[data-lugar="mapa"] .mascote, :root[data-lugar="album"] .mascote { position: sticky; top: 0.5rem; z-index: 2; }
+:root:is([data-lugar="mapa"], [data-lugar="album"], [data-lugar="palavras"]) .mascote { position: sticky; top: 0.5rem; z-index: 2; }
 .album { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.75rem; }
 .figurinha { width: 100%; height: 100%; padding: 0.5rem 0.25rem; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
 .figurinha img { width: 4.25rem; height: 4.25rem; }
@@ -241,8 +241,8 @@ address { font-style: normal; line-height: 1.6; }
 
 /* a Bianca acompanha a rolagem, com fundo liso para o texto de trás não atrapalhar */
 :root[data-lugar="mapa"] { --fundo: #bfe6ff; }
-:root[data-lugar="album"] { --fundo: var(--papel); }
-:root[data-lugar="mapa"] .mascote, :root[data-lugar="album"] .mascote { background: var(--fundo); box-shadow: 0 0 0 0.5rem var(--fundo); border-radius: 0.8rem; }
+:root:is([data-lugar="album"], [data-lugar="palavras"]) { --fundo: var(--papel); }
+:root:is([data-lugar="mapa"], [data-lugar="album"], [data-lugar="palavras"]) .mascote { background: var(--fundo); box-shadow: 0 0 0 0.5rem var(--fundo); border-radius: 0.8rem; }
 
 /* Troca-sílaba: a palavra é um letreiro, não um botão */
 .letreiro { display: grid; place-items: center; font-weight: 800; border: 3px solid var(--tinta); border-radius: 0.8rem; }
@@ -354,13 +354,12 @@ address { font-style: normal; line-height: 1.6; }
 .historinha .falando { background: var(--amarelo); box-shadow: 0 0 0 0.12em var(--amarelo); }
 .paginas { display: flex; justify-content: center; gap: 0.6rem; }
 .paginas button { flex: 0 1 auto; padding-inline: 0.8rem; }
-.paginas button:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
 /* respostas escritas, uma embaixo da outra */
 .opcoes.respostas { flex-direction: column; }
 .respostas .opcao { min-height: 3.5rem; font-size: calc(clamp(1.15rem, 5vw, 1.5rem) * var(--aumento)); line-height: 1.3; background: #fff; }
 /* cenas da história como botões */
 .opcoes.cenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 42%), 1fr)); max-width: 34rem; margin-inline: auto; }
-.cenas .opcao { position: relative; min-width: 0; min-height: 0; padding: 0.4rem; background: #fff; }
+.cenas .opcao { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: 0.4rem; background: #fff; }
 .cenas .cena { width: 100%; border-width: 2px; border-radius: 0.5rem; }
 .cenas b { position: absolute; top: -0.6rem; left: -0.4rem; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; font-size: 1.3rem; background: var(--amarelo); border: 3px solid var(--tinta); border-radius: 50%; }
 .ajudas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
@@ -374,17 +373,17 @@ address { font-style: normal; line-height: 1.6; }
   .historinha { font-size: calc(1.2rem * var(--aumento)); margin: 0.5rem 0; }
 }
 @media (max-height: 800px) and (orientation: landscape) {
-  [data-historia="leitura"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; padding-top: 0.75rem; }
+  .folheio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; padding-top: 0.75rem; }
   .cena { grid-column: 1; grid-row: 1 / span 3; width: min(100%, 100dvh); }
-  [data-historia="leitura"] .contador { grid-column: 2; }
+  .folheio .contador { grid-column: 2; }
   .historinha { font-size: calc(1.25rem * var(--aumento)); }
   .paginas { gap: 0.4rem; }
   .paginas button { padding-inline: 0.35rem; font-size: 0.95rem; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-  [data-historia="leitura"] { padding-top: 0.25rem; }
+  .folheio { padding-top: 0.25rem; }
   .historinha { font-size: calc(1.1rem * var(--aumento)); line-height: 1.35; margin: 0 0 0.5rem; }
-  [data-historia="leitura"] .contador { margin: 0 0 0.25rem; }
+  .folheio .contador { margin: 0 0 0.25rem; }
   .paginas button { padding-inline: 0.6rem; font-size: 1rem; }
   [data-historia="perguntas"] { padding-top: 0.5rem; }
   [data-historia="perguntas"] .contador { display: none; }
@@ -461,8 +460,8 @@ address { font-style: normal; line-height: 1.6; }
 .inicio .atalhos.papel { width: 100%; max-width: 22rem; }
 .depois { flex-wrap: wrap; }
 /* há texto solto nestas telas: sem as pautas atrás dele */
-:root:is([data-lugar="livro"], [data-lugar="missao"], [data-lugar="estante"], [data-lugar="livrinho"]) { background: var(--papel); }
-:is([data-tela="livro"], [data-tela="estante"]) .botao { padding-inline: 1.5rem; font-size: 1.4rem; }
+:root:is([data-lugar="livro"], [data-lugar="missao"], [data-lugar="estante"], [data-lugar="livrinho"], [data-lugar="biblioteca"], [data-lugar="palavras"], [data-lugar="recontar"], [data-lugar="radio"]) { background: var(--papel); }
+:is([data-tela="livro"], [data-tela="estante"], [data-tela="biblioteca"], [data-tela="recontar"], [data-tela="radio"]) .botao { padding-inline: 1.5rem; font-size: 1.4rem; }
 [data-tela="pausa"] .mascote .capivara, [data-tela="pausa"] .mascote .capivara img { width: min(10rem, 18dvh); height: min(10rem, 18dvh); }
 
 /* Hora do livro: a tela escurece, e só a Bianca fica */
@@ -547,7 +546,7 @@ address { font-style: normal; line-height: 1.6; }
 .reler { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1rem 0; }
 .ficha { display: inline-grid; place-items: center; min-height: 3rem; padding: 0.5rem 1rem; font-size: calc(1.4rem * var(--aumento)); font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
 :is([data-tela="sondagem"], [data-tela="dupla"]) .botao { padding-inline: 1.5rem; font-size: 1.4rem; }
-[data-dupla="outra"] { margin-top: 0.5rem; }
+:is([data-dupla="outra"], [data-biblioteca="outro"], [data-recontar="outra"], [data-radio="outro"]) { margin-top: 0.5rem; }
 [data-adulto="sondar"] { margin: 0.4rem 0; }
 
 @media (max-height: 480px) and (orientation: landscape) {
@@ -559,6 +558,64 @@ address { font-style: normal; line-height: 1.6; }
   .melodias { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .melodias button { padding-inline: 0.6rem; font-size: calc(1rem * var(--aumento)); }
   [data-fim="estrelas"] { padding-top: 3.5rem; }
+}
+
+/* Biblioteca da Bianca */
+.prateleiras { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; max-width: 30rem; margin: 0 auto 0.9rem; }
+.prateleiras button { min-width: 0; min-height: 3.5rem; padding: 0.3rem; display: grid; place-items: center; }
+.prateleiras [aria-pressed="true"] { background: var(--amarelo); translate: 0 0.2rem; box-shadow: 0 0.15rem 0 var(--tinta); }
+.prateleiras img { width: 100%; max-width: 2.4rem; }
+.linhas { display: grid; gap: 0.22rem; width: 1.6rem; }
+.linhas i { height: 0.2rem; background: currentColor; border-radius: 0.1rem; }
+.linhas i:last-child:not(:first-child) { width: 60%; }
+[data-biblioteca="texto"], .para-ler { white-space: pre-line; }
+.historinha.longo { font-size: calc(clamp(1.1rem, 4.4vw, 1.4rem) * var(--aumento)); }
+.origem { margin: 0 0 0.5rem; font-size: 0.95rem; }
+/* página longa: o desenho cede lugar ao texto */
+@media (orientation: portrait) {
+  .folheio:has(.longo) .cena { width: min(100%, 34dvh); }
+}
+.folheio .ajudas { margin: 0.5rem 0 1rem; }
+.folheio .ajudas p { margin: 0; }
+/* nos quadrinhos, o texto é o balão de quem está no desenho */
+.historinha.fala { position: relative; margin-top: 1.4rem; border-radius: 1.4rem; }
+.historinha.fala::before { content: ""; position: absolute; top: -0.72rem; left: calc(50% - 0.6rem); width: 1.2rem; height: 1.2rem; background: inherit; border: solid var(--tinta); border-width: 3px 0 0 3px; rotate: 45deg; }
+
+/* Palavras do Brasil: cada figurinha abre no próprio lugar */
+.descobertas { margin: 0.75rem 0 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(6.2rem, 29%), 1fr)); grid-auto-flow: dense; }
+.descobertas li { scroll-margin: 9rem 0 1rem; } /* a Bianca fica parada no alto */
+.descobertas .figurinha { font-size: clamp(0.85rem, 4.4vw, 1rem); }
+.descobertas .aberta { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(5.5rem, 16%) minmax(0, 1fr); gap: 0.7rem; align-items: start; padding: 0.6rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.descobertas .aberta .figurinha { height: auto; }
+.segredo { text-align: left; }
+.segredo p { font-size: calc(1.15rem * var(--aumento)); line-height: 1.4; }
+.segredo p:first-child { margin-top: 0; }
+.jeito { display: block; width: 100%; margin-bottom: 0.6rem; text-align: left; line-height: 1.25; }
+.jeito strong { display: block; font-size: calc(1.2rem * var(--aumento)); }
+.jeito small { font-weight: 400; font-size: 0.95rem; }
+.jeito[aria-pressed="true"] { background: var(--verde); }
+[data-tela="palavras"] .limites [aria-pressed="true"] { background: var(--amarelo); }
+[data-tela="palavras"] .limites { justify-content: center; }
+[data-tela="palavras"] .limites button { padding-inline: 0.7rem; }
+
+/* Rádio da Bianca: as três escolhas em uma linha */
+[data-radio="quantas"] { flex-wrap: nowrap; gap: 0.5rem; }
+[data-radio="quantas"] .opcao { min-width: 0; padding-inline: 0.2rem; flex: 0 1 7rem; }
+[data-radio="quantas"] small { font-size: clamp(0.85rem, 4.6vw, 1rem); letter-spacing: 0; }
+
+/* Voz da família */
+.para-gravar { list-style: none; margin: 1rem 0; padding: 0; }
+.para-gravar li { padding: 0.75rem 0; border-top: 2px solid var(--pauta); }
+.para-ler { font-size: calc(1.2rem * var(--aumento)); font-weight: 700; }
+.para-gravar .limites { margin-bottom: 0; }
+.para-gravar .gravar { font-size: 1rem; padding-inline: 1rem; }
+.texto button:disabled, .texto select:disabled, .paginas button:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+.recado-da-gravacao { display: flex; align-items: center; min-height: 4.4rem; position: sticky; top: 0.5rem; z-index: 1; padding: 0.5rem 0.9rem; font-weight: 700; background: var(--amarelo); border: 3px solid var(--tinta); border-radius: 0.8rem; }
+
+@media (max-height: 480px) and (orientation: landscape) {
+  :is([data-tela="biblioteca"], [data-tela="recontar"], [data-tela="radio"]) > :nth-child(4) { padding-top: 0.9rem; }
+  .historinha.longo { font-size: calc(1rem * var(--aumento)); }
+  .historinha.fala { margin-top: 0.7rem; }
 }
 
 /* preferências de leitura, escolhidas pelo responsável (js/leitura.js) */

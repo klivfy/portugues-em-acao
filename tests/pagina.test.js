@@ -41,12 +41,12 @@ test('a pausa leva ao livro, e não a outra tela do jogo', () => {
   const pausa = html.split('data-tela="pausa"')[1].split('</section>')[0];
   const [primeiro, ...outros] = [...pausa.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
   assert.equal(primeiro, 'livro');
-  assert.deepEqual(outros, ['missao', 'estante', 'responsaveis']);
+  assert.deepEqual(outros, ['missao', 'estante', 'radio', 'responsaveis']); // o rádio é só de ouvir
 });
 
 test('do mapa se chega aos livros', () => {
   const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
-  for (const lugar of ['livro', 'missao', 'estante']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
+  for (const lugar of ['livro', 'missao', 'estante', 'biblioteca', 'radio', 'palavras']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
 });
 
 test('todo endereço do jogo abre uma tela da página', () => {
@@ -64,10 +64,22 @@ test('a sugestão da Bianca vem antes das ilhas no mapa', () => {
 
 test('os jogos novos estão na lista do jogo livre', () => {
   const jogos = html.split('data-tela="jogos"')[1].split('</section>')[0];
-  for (const lugar of ['ponto', 'dupla']) assert.ok(jogos.includes(`href="#${lugar}"`), lugar);
+  for (const lugar of ['ponto', 'dupla', 'recontar']) assert.ok(jogos.includes(`href="#${lugar}"`), lugar);
 });
 
 test('a política de privacidade conta o que a sondagem e a leitura em dupla guardam', () => {
   const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
   for (const nome of ['Leitura em dupla', 'por onde a criança começa']) assert.ok(politica.includes(nome), nome);
+});
+
+test('a política de privacidade conta quem usa o microfone e onde fica a voz da família', () => {
+  const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
+  for (const nome of ['Fale comigo', 'Conta pra mim', 'Voz da família', 'textos que a criança terminou']) assert.ok(politica.includes(nome), nome);
+  assert.doesNotMatch(politica, /Só o jogo "Fale comigo" usa o microfone/);
+});
+
+test('quem grava a voz da família é o adulto, pela área dele', () => {
+  const doAdulto = html.split('data-tela="responsaveis"')[1].split('</section>')[0];
+  assert.ok(doAdulto.includes('href="#familia"'));
+  assert.equal(html.split('href="#familia"').length, 2);
 });

@@ -26,6 +26,7 @@ test('toda fala citada na página e no jogo tem narração', () => {
   doJogo.push('sondagem-som', 'sondagem-letra', 'sondagem-palavra', 'fim-sondagem');
   doJogo.push('detetive-pista', 'boa-ideia', 'fim-ponto', 'fim-dupla', 'instrucao-dupla', 'instrucao-ponto');
   doJogo.push('instrucao-voz', 'voz-adulto', 'voz-falhou', 'fim-voz');
+  doJogo.push('radio-abre', 'radio-adivinha', 'radio-fecha');
   doJogo.push('instrucao-montar', 'instrucao-ler', 'instrucao-completar');
   assert.deepEqual([...nomes, ...doJogo, ...BICHOS].filter(falta), []);
 });

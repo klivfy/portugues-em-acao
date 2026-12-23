@@ -1,5 +1,6 @@
 // Tela da Hora do livro: a criança escolhe o tempo, larga o aparelho e lê no papel. A tela
 // escurece e não mostra quanto falta, para ninguém ficar olhando.
+import { manterAcesa, soltarTela } from './aparelho.js';
 import { somarLeitura } from './estante.js';
 import { MINUTOS, comecarHora, encerrarHora, lerHora, sugerirMinutos } from './hora.js';
 import { idadeDe, lerJogadores } from './jogadores.js';
@@ -19,7 +20,6 @@ const RESPOSTAS = [
 
 let minutos;
 let relogio = null;
-let trava = null; // mantém a tela acesa, para a Bianca poder avisar
 
 // Uma leitura que ficou no meio, se o jogo foi fechado.
 export const horaAberta = () => lerHora() !== null;
@@ -64,8 +64,7 @@ export function iniciarLivro() {
 export function pararLivro() {
   clearInterval(relogio);
   relogio = null;
-  trava?.release().catch(() => {});
-  trava = null;
+  soltarTela();
 }
 
 el('comecar').addEventListener('click', () => {
@@ -78,18 +77,8 @@ function ler() {
   mostrarParte('lendo');
   el('recado').focus();
   preparar('fim-livro');
-  acenderTela();
+  manterAcesa();
   relogio = setInterval(conferir, 1000);
-}
-
-async function acenderTela() {
-  try {
-    const nova = await navigator.wakeLock.request('screen');
-    if (relogio) trava = nova;
-    else nova.release();
-  } catch {
-    // o aparelho não deixa ou não sabe: a leitura vale do mesmo jeito
-  }
 }
 
 function conferir() {
@@ -97,11 +86,8 @@ function conferir() {
   if (!hora || hora.acabou) terminar();
 }
 
-// O sistema solta a trava quando a criança sai do jogo; na volta, prende de novo.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !relogio) return;
-  conferir();
-  if (relogio) acenderTela();
+  if (!document.hidden && relogio) conferir();
 });
 
 el('parar').addEventListener('click', () => {

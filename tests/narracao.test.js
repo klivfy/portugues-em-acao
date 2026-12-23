@@ -47,3 +47,12 @@ test('a voz fica mais devagar para quem o responsável escolheu', async () => {
   delete globalThis.localStorage;
   globalThis.Audio.prototype.play = tocar;
 });
+
+test('a voz da família toca pelo mesmo tocador', async () => {
+  const jeito = globalThis.Audio.prototype.play;
+  let endereco;
+  globalThis.Audio.prototype.play = function () { endereco = this.src; return jeito.call(this); };
+  assert.equal(await falar('blob:https://jogo/abc'), true);
+  assert.equal(endereco, 'blob:https://jogo/abc');
+  globalThis.Audio.prototype.play = jeito;
+});

@@ -60,3 +60,12 @@ test('permissão negada vira erro, e dá para tentar de novo', async () => {
   pedir = async () => microfone();
   assert.ok(await gravar(() => pararGravacao()));
 });
+
+test('a gravação para sozinha no limite de cada tela', async () => {
+  pedir = async () => microfone();
+  const antes = Date.now();
+  const som = await gravar(() => {}, 30);
+  assert.equal(await som.text(), 'oi');
+  assert.ok(Date.now() - antes < 5000);
+  assert.equal(abertos, 0);
+});

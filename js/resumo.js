@@ -1,5 +1,6 @@
 // O que a criança aprendeu e, para os responsáveis, o painel, os jogadores e a pausa.
 import { mostrarCopia, mostrarLeitura } from './ajustes.js';
+import { ACERVO, apagarLidos, lerLidos } from './biblioteca.js';
 import { apagarCaminho, lerCaminho } from './caminho.js';
 import { PALAVRAS } from './conteudo.js';
 import { CONTOS } from './contos.js';
@@ -16,10 +17,13 @@ import { encerrarHora } from './hora.js';
 import { apagarLeitura, aplicarLeitura } from './leitura.js';
 import { apagarMissoes, lerMissoes } from './missoes.js';
 import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
+import { criarPerigoso } from './perigoso.js';
 import { criarPortao } from './portao.js';
 import { apagar, ler, lerPalavras, lerSons } from './progresso.js';
+import { apagarVez } from './radio.js';
 import { acharFase } from './trilha.js';
 import { criarBicho, nomeDoBicho } from './turma.js';
+import { situacaoDaVoz, vozesGuardadas } from './vozes.js';
 
 const tela = document.querySelector('[data-tela="responsaveis"]');
 const el = (nome) => tela.querySelector(`[data-adulto="${nome}"]`);
@@ -57,20 +61,11 @@ function criar(marca, classe, ...filhos) {
   return novo;
 }
 
-// Dois toques, para não apagar sem querer.
-function criarPerigoso(texto, confirmar, acao) {
-  const botao = criar('button', '', texto);
-  botao.type = 'button';
-  botao.addEventListener('click', () => {
-    if (botao.textContent === texto) botao.textContent = confirmar;
-    else acao();
-  });
-  return botao;
-}
-
 // ---- portão
 
 const portao = criarPortao({ pergunta: el('conta'), resposta: el('resposta'), recado: el('recado') });
+
+export const portaoAberto = () => liberado;
 
 export function fecharPortao() {
   liberado = false;
@@ -105,6 +100,7 @@ export function mostrarResumo() {
   el('leitura-de-quem').textContent = `Estas escolhas valem para o ${nomeDoBicho(lista.find((j) => j.vaga === vista).bicho)}.`;
   mostrarCopia();
   mostrarVoz();
+  mostrarFamilia();
 }
 
 tela.addEventListener('copia-usada', mostrarResumo);
@@ -159,6 +155,7 @@ function mostrarPainel() {
     criar('li', '', `Errou na última vez: ${praticar.length ? minusculas(praticar) : 'nenhuma'}.`),
     criar('li', '', `Figurinhas no álbum: ${ganhas} de ${PALAVRAS.length}.`),
     criar('li', '', `Rodadas de leitura em voz alta: ${ler(memoria).voz.rodadas}.`),
+    criar('li', '', `Textos lidos até o fim: ${lerLidos(memoria).length}.`),
   );
   el('apagar').replaceChildren(
     criarPerigoso('Apagar este progresso', 'Tocar de novo para apagar', () => {
@@ -172,6 +169,8 @@ function apagarAprendizado(memoria) {
   apagar(memoria);
   apagarCaminho(memoria);
   apagarDuplas(memoria);
+  apagarLidos(memoria);
+  apagarVez(memoria);
 }
 
 // ---- por onde a criança começa
@@ -356,10 +355,18 @@ function mostrarPapel() {
 
 function mostrarVoz() {
   el('voz').textContent = vozLigada() ? 'Desligar o microfone' : 'Ligar o microfone';
-  el('voz-estado').textContent = vozLigada() ? 'O microfone está ligado para este jogo.' : 'O microfone está desligado.';
+  el('voz-estado').textContent = vozLigada() ? 'O microfone está ligado para estes jogos.' : 'O microfone está desligado.';
 }
 
 el('voz').addEventListener('click', () => {
   ligarVoz(!vozLigada());
   mostrarVoz();
 });
+
+// ---- voz da família
+
+async function mostrarFamilia() {
+  const vozes = await vozesGuardadas();
+  const gravados = ACERVO.filter((t) => situacaoDaVoz(t, vozes) === 'inteiro').length;
+  el('familia').textContent = gravados ? `${contar(gravados, 'texto tem', 'textos têm')} a voz da família.` : 'Ninguém gravou ainda.';
+}

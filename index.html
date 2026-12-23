@@ -70,6 +70,11 @@
         <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
         <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
       </nav>
+      <nav class="atalhos papel" aria-label="Para ler e ouvir">
+        <a class="atalho" href="#biblioteca"><img src="img/biblioteca.svg" alt="">Biblioteca</a>
+        <a class="atalho" href="#radio"><img src="img/radio.svg" alt="">Rádio da Bianca</a>
+        <a class="atalho" href="#palavras"><img src="img/jeitos.svg" alt="">Palavras do Brasil</a>
+      </nav>
       <ol class="ilhas" data-ilhas></ol>
     </section>
 
@@ -146,6 +151,11 @@
           <img src="img/microfone.svg" alt="">
           <div><h2>Fale comigo</h2><p>Leia em voz alta.</p></div>
           <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
+        </li>
+        <li class="amarelo">
+          <img src="img/capivara-feliz.svg" alt="">
+          <div><h2>Conta pra mim</h2><p>Conte a história do seu jeito.</p></div>
+          <a class="botao" href="#recontar" aria-label="Jogar Conta pra mim">Jogar</a>
         </li>
       </ol>
     </section>
@@ -267,7 +277,7 @@
         <button type="button" class="capivara" data-falar="instrucao-historia" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status"></p>
       </div>
-      <div data-historia="leitura">
+      <div data-historia="leitura" class="folheio">
         <p data-historia="contador" class="contador"></p>
         <div data-historia="cena" class="cena"></div>
         <p data-historia="texto" class="historinha" tabindex="-1"></p>
@@ -373,6 +383,106 @@
           <button type="button" data-voz="bianca">Voz da Bianca</button>
         </div>
         <button type="button" class="botao" data-voz="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="biblioteca" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Biblioteca da Bianca</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-biblioteca" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-biblioteca="escolha">
+        <div data-biblioteca="prateleiras" class="prateleiras" role="group" aria-label="Prateleiras"></div>
+        <h2 data-biblioteca="nome"></h2>
+        <div data-biblioteca="textos" class="opcoes cenas" role="group" aria-label="Textos"></div>
+      </div>
+      <div data-biblioteca="leitura" class="folheio" hidden>
+        <p data-biblioteca="contador" class="contador"></p>
+        <div data-biblioteca="cena" class="cena"></div>
+        <div>
+          <p data-biblioteca="texto" class="historinha" tabindex="-1"></p>
+          <p data-biblioteca="origem" class="origem"></p>
+          <div data-biblioteca="ouvir" class="ajudas" role="group" aria-label="Ouvir">
+            <button type="button" data-biblioteca="bianca">Voz da Bianca</button>
+            <button type="button" data-biblioteca="familia">Voz da família</button>
+          </div>
+        </div>
+        <div class="paginas">
+          <button type="button" data-biblioteca="anterior">Anterior</button>
+          <button type="button" data-biblioteca="seguinte" class="avancar">Próxima</button>
+        </div>
+      </div>
+      <div data-biblioteca="fim" hidden>
+        <p data-biblioteca="conversa" class="frase" tabindex="-1"></p>
+        <a class="botao" href="#livro">Hora do livro</a>
+        <p><button type="button" data-biblioteca="outro">Ler outro texto</button></p>
+      </div>
+    </section>
+
+    <section data-tela="palavras" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Palavras do Brasil</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-palavras" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-palavras="partes" class="limites" role="group" aria-label="O que você quer descobrir?"></div>
+      <div data-palavras="lista"></div>
+    </section>
+
+    <section data-tela="recontar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Conta pra mim</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-recontar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-recontar="escolha">
+        <div data-recontar="historias" class="opcoes cenas" role="group" aria-label="Histórias"></div>
+      </div>
+      <div data-recontar="cenas" class="folheio" hidden>
+        <p data-recontar="contador" class="contador" tabindex="-1"></p>
+        <div data-recontar="cena" class="cena"></div>
+        <div class="ajudas">
+          <button type="button" data-recontar="gravar" class="gravar">Gravar</button>
+          <button type="button" data-recontar="ouvir" hidden>Ouvir a minha história</button>
+          <p data-recontar="desligada">Conte em voz alta para alguém! Para gravar e se ouvir, peça a um adulto que <a href="#responsaveis">ligue o microfone</a>.</p>
+        </div>
+        <div class="paginas">
+          <button type="button" data-recontar="anterior">Anterior</button>
+          <button type="button" data-recontar="seguinte" class="avancar">Próxima</button>
+        </div>
+      </div>
+      <div data-recontar="fim" hidden>
+        <p data-recontar="convite" class="frase" tabindex="-1">Conte esta história também para alguém da sua casa!</p>
+        <a class="botao" href="#livro">Hora do livro</a>
+        <p><button type="button" data-recontar="outra">Contar outra história</button></p>
+      </div>
+    </section>
+
+    <section data-tela="radio" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Rádio da Bianca</h1>
+      <div class="mascote" data-radio="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-radio" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-radio="escolha">
+        <div data-radio="quantas" class="opcoes tempos" role="group" aria-label="Quantas histórias?"></div>
+        <button type="button" class="botao" data-radio="comecar">Ligar o rádio</button>
+        <p>A tela escurece, e você só ouve. Serve para o carro, a sala de espera ou a rede.</p>
+      </div>
+      <div data-radio="tocando" class="lendo" hidden>
+        <img src="img/radio.svg" alt="O rádio está ligado">
+        <p data-radio="agora" role="status"></p>
+        <button type="button" data-radio="parar">Desligar o rádio</button>
+      </div>
+      <div data-radio="fim" hidden>
+        <p data-radio="convite" class="frase" tabindex="-1">De qual história você mais gostou? Conte para alguém!</p>
+        <a class="botao" href="#livro">Hora do livro</a>
+        <p><button type="button" data-radio="outro">Ouvir outro programa</button></p>
       </div>
     </section>
 
@@ -498,6 +608,7 @@
       <nav class="atalhos papel" aria-label="Longe da tela">
         <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
         <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
+        <a class="atalho" href="#radio"><img src="img/radio.svg" alt="">Rádio da Bianca</a>
       </nav>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
@@ -559,8 +670,13 @@
         <p data-adulto="leitura-de-quem" hidden></p>
         <div data-adulto="leitura"></div>
 
-        <h2>Fale comigo</h2>
-        <p>Neste jogo a criança lê uma frase em voz alta, grava e se ouve. A gravação não é guardada nem enviada: ela some quando a criança passa para outra frase ou sai do jogo.</p>
+        <h2>Voz da família</h2>
+        <p>Grave uma história com a sua voz para a criança ouvir quando quiser, mesmo quando você não está por perto.</p>
+        <p data-adulto="familia"></p>
+        <p><a href="#familia">Gravar uma história</a></p>
+
+        <h2>Microfone nos jogos</h2>
+        <p>Em "Fale comigo", a criança lê uma frase em voz alta, grava e se ouve. Em "Conta pra mim", ela conta uma história com as próprias palavras, olhando os desenhos. Nestes jogos a gravação não é guardada nem enviada: ela some quando a criança grava outra ou sai da tela.</p>
         <p data-adulto="voz-estado" role="status"></p>
         <button type="button" data-adulto="voz"></button>
         <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
@@ -572,7 +688,7 @@
         <p><a href="#livrinho">Livrinhos de dobrar</a></p>
 
         <h2>Levar o progresso</h2>
-        <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém.</p>
+        <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém. As gravações da voz da família não cabem nele.</p>
         <div class="limites">
           <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
           <button type="button" data-adulto="copia-abrir">Abrir uma cópia</button>
@@ -603,6 +719,19 @@
         <button type="button" data-folhas="imprimir">Imprimir</button>
       </div>
       <div class="folha" data-folhas="folha"></div>
+    </section>
+
+    <section data-tela="familia" class="texto" hidden>
+      <a class="discreto voltar" href="#responsaveis">Voltar</a>
+      <h1 tabindex="-1">Voz da família</h1>
+      <p>Leia um texto em voz alta, uma página por vez. A criança ouve a sua voz quando quiser, na Biblioteca da Bianca, e o texto gravado inteiro também entra na Rádio da Bianca.</p>
+      <p>Pode ser mãe, pai, avó, tio ou quem a criança gosta de ouvir. Não precisa sair perfeito. Comece dizendo o nome da história.</p>
+      <p><label for="qual-texto">Qual texto você vai ler?</label></p>
+      <div class="folha-escolha"><select id="qual-texto" data-familia="escolha"></select></div>
+      <p data-familia="recado" class="recado-da-gravacao" role="status"></p>
+      <ol data-familia="paginas" class="para-gravar"></ol>
+      <p>As gravações ficam só neste aparelho, valem para todos os jogadores e não vão na cópia do progresso. Se os dados do navegador forem apagados, elas também são.</p>
+      <div data-familia="apagar"></div>
     </section>
 
     <p id="aviso-voz" role="status" hidden>Não foi possível tocar o som. Verifique a internet e tente de novo.</p>
