@@ -36,8 +36,15 @@ jobs:
         with:
           gradle-version: 9.6.0
       - run: node ferramentas/empacotar.mjs
-      # APK para testar no aparelho; AAB ainda sem assinatura, para a loja.
+      # APK para testar no aparelho; AAB para a loja.
       - run: gradle -p android assembleDebug bundleRelease
+      # Assina o AAB só na main e só se a chave estiver nos segredos do repositório.
+      - name: Assinar o AAB
+        if: github.ref == 'refs/heads/main'
+        env:
+          CHAVE: ${{ secrets.ANDROID_CHAVE_BASE64 }}
+          SENHA: ${{ secrets.ANDROID_CHAVE_SENHA }}
+        run: sh ferramentas/assinar_aab.sh android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v5
         with:
           name: android
