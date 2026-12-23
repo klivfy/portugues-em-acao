@@ -9,3 +9,13 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# Pacotes gerados
+dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+windows/jogo/
+windows/bin/
+windows/obj/

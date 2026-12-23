@@ -32,5 +32,9 @@ document.addEventListener('click', async (evento) => {
 window.addEventListener('hashchange', () => mostrarTela());
 mostrarTela({ focar: false });
 
-// Uso sem internet. Se o navegador não permitir, o jogo funciona normalmente on-line.
-navigator.serviceWorker?.register('sw.js').catch(() => {});
+// Uso sem internet, só no site: extensões e apps já levam o jogo inteiro.
+const site =
+  location.protocol.startsWith('http') &&
+  !['appassets.androidplatform.net', 'jogo.local'].includes(location.hostname);
+if (site) navigator.serviceWorker?.register('sw.js').catch(() => {});
+else for (const e of document.querySelectorAll('[data-so-web]')) e.hidden = true;

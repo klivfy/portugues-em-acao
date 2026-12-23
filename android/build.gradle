@@ -1,0 +1,4 @@
+plugins {
+    // O Android Gradle Plugin 9 já compila Kotlin, sem plugin separado.
+    id 'com.android.application' version '9.4.0' apply false
+}
