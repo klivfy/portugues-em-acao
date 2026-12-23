@@ -17,7 +17,7 @@ const el = (nome) => tela.querySelector(`[data-adulto="${nome}"]`);
 let vista; // a vaga que o responsável está olhando
 let liberado = false;
 
-const NA_FILEIRA = 5;
+const NA_FILEIRA = 4; // cabem em uma linha no celular
 
 // No jogo livre: as últimas palavras aprendidas, com atalho para o álbum.
 export function mostrarAprendidas() {
