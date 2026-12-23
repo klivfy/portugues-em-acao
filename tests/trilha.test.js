@@ -33,6 +33,21 @@ test('uma fase abre a seguinte, e a primeira de cada ilha já vem aberta', () =>
   assert.equal(faseAtual({ 'fase-letras-1': 1 }).id, 'fase-letras-2');
 });
 
+test('o caminho pode abrir fases fora de ordem, e fase jogada não tranca', () => {
+  const fase = acharFase('fase-silabas-9');
+  assert.ok(!faseAberta(fase, {}));
+  assert.ok(!faseAberta(acharFase('fase-silabas-4'), {}, [fase.id]));
+  assert.ok(faseAberta(fase, {}, [fase.id]));
+  assert.ok(faseAberta(fase, { [fase.id]: 1 }));
+});
+
+test('as fases antigas continuam no mesmo número, para ninguém perder estrelas', () => {
+  const jogos = Object.fromEntries(ILHAS.map((i) => [i.id, i.fases.map((f) => f.jogo[0]).join('')]));
+  assert.deepEqual(jogos, {
+    letras: 'cccctttttttttt', silabas: 'mmmmmddhhh', palavras: 'mmmmdm', desafios: 'tmmmtmmmtmmmddmm', frases: 'lclcp', historias: 'hhhhhh',
+  });
+});
+
 test('a Ilha das Letras traça todas as maiúsculas e todas as minúsculas', () => {
   const tracadas = ILHAS[0].fases.filter((f) => f.jogo === 'tracar').flatMap((f) => f.itens);
   assert.deepEqual(new Set(tracadas), new Set([...LETRAS, ...MINUSCULAS]));

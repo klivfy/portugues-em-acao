@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diaDeHoje } from '../js/dia.js';
-import { apagar, ler, lerFases, lerPalavras, registrarFase, registrarPalavra, registrarRodada } from '../js/progresso.js';
+import { apagar, ler, lerFases, lerPalavras, lerSons, registrarFase, registrarPalavra, registrarRodada, registrarSom } from '../js/progresso.js';
 
 const memoria = (inicial) => {
   const dados = new Map(inicial ? [['pea-progresso', inicial]] : []);
@@ -14,7 +14,7 @@ const memoria = (inicial) => {
 const zero = { rodadas: 0, acertos: 0, total: 0 };
 
 test('começa zerado', () => {
-  assert.deepEqual(ler(memoria()), { cacar: zero, tracar: zero, montar: zero, trocar: zero, ditar: zero, ler: zero, completar: zero, historia: zero, voz: zero });
+  assert.deepEqual(ler(memoria()), { cacar: zero, tracar: zero, montar: zero, trocar: zero, ditar: zero, ler: zero, completar: zero, historia: zero, ponto: zero, voz: zero });
 });
 
 test('soma as rodadas de cada jogo', () => {
@@ -23,6 +23,18 @@ test('soma as rodadas de cada jogo', () => {
   registrarRodada('ler', { acertos: 5, total: 5 }, m);
   assert.deepEqual(ler(m).ler, { rodadas: 2, acertos: 9, total: 10 });
   assert.deepEqual(ler(m).montar, zero);
+});
+
+test('guarda as três últimas vezes de cada som, e apaga junto com o progresso', () => {
+  const m = memoria();
+  assert.deepEqual(lerSons(m), {});
+  for (const certo of [true, false, true, false]) registrarSom('M', certo, m);
+  registrarSom('CH', true, m);
+  assert.deepEqual(lerSons(m), { M: [false, true, false], CH: [true] });
+  m.setItem('pea-ouvido', '{"M":[1,true],"F":"x","V":[]}');
+  assert.deepEqual(lerSons(m), { M: [true] });
+  apagar(m);
+  assert.deepEqual(lerSons(m), {});
 });
 
 test('dado estragado no aparelho não quebra o jogo', () => {

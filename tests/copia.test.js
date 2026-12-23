@@ -5,7 +5,9 @@ import { acrescentarJogador, lerJogadores, memoriaDe } from '../js/jogadores.js'
 import { guardarLivro, lerEstante } from '../js/estante.js';
 import { cumprirMissao, lerMissoes } from '../js/missoes.js';
 import { guardarLimite, lerLimite } from '../js/pausa.js';
-import { lerPalavras, registrarPalavra } from '../js/progresso.js';
+import { guardarInicio, lerCaminho } from '../js/caminho.js';
+import { guardarDupla, lerDuplas } from '../js/dupla.js';
+import { lerPalavras, lerSons, registrarPalavra, registrarSom } from '../js/progresso.js';
 
 const memoria = (inicial = {}) => {
   const dados = new Map(Object.entries(inicial));
@@ -43,6 +45,18 @@ test('a estante e as missões vão junto', () => {
   usarCopia(abrirCopia(fazerCopia(antigo)), novo);
   assert.equal(lerEstante(memoriaDe(2, novo)).livros[0].titulo, 'A lagoa');
   assert.equal(lerMissoes(memoriaDe(2, novo)).feitas, 1);
+});
+
+test('o caminho, os sons e as leituras em dupla vão junto', () => {
+  const antigo = memoria();
+  guardarInicio('fase-silabas-1', 100, memoriaDe(3, antigo));
+  registrarSom('M', false, memoriaDe(3, antigo));
+  guardarDupla({ conto: 'historia-1', palavras: 30, tropecos: [], segundos: 60 }, 100, memoriaDe(3, antigo));
+  const novo = memoria();
+  usarCopia(abrirCopia(fazerCopia(antigo)), novo);
+  assert.equal(lerCaminho(memoriaDe(3, novo)).inicio, 'fase-silabas-1');
+  assert.deepEqual(lerSons(memoriaDe(3, novo)), { M: [false] });
+  assert.equal(lerDuplas(memoriaDe(3, novo)).length, 1);
 });
 
 test('o microfone e o tempo de hoje não vão na cópia', () => {

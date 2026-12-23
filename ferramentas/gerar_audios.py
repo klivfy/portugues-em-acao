@@ -15,7 +15,9 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -73,6 +75,17 @@ FRASES = {
     "instrucao-completar": "Leia a frase e toque na palavra que falta.",
     "instrucao-mapa": "Para onde vamos hoje? Toque em um número!",
     "instrucao-album": "Este é o seu álbum! Toque em uma figurinha para ouvir.",
+    "instrucao-sondagem": "Vamos brincar juntos? Se não souber, tudo bem!",
+    "sondagem-som": "Qual figura começa com o mesmo som?",
+    "sondagem-letra": "Toque na letra:",
+    "sondagem-palavra": "Onde está escrito:",
+    "fim-sondagem": "Obrigada! Já sei por onde começar.",
+    "instrucao-ponto": "Ouça a frase. Qual ponto ela tem no fim?",
+    "fim-ponto": "Você ouviu os pontos cantarem!",
+    "instrucao-dupla": "Chame um adulto para ler com você!",
+    "fim-dupla": "Que leitura boa!",
+    "detetive-pista": "Agora, detetive: qual frase dá a pista?",
+    "boa-ideia": "Boa ideia! Vire a página para descobrir.",
     "fase-trancada": "Termine a fase anterior primeiro!",
     "rever": "Vamos rever esta palavra!",
     "fim-fase": "Você terminou a fase!",
@@ -90,7 +103,10 @@ LETRAS = {
     "j": "Jóta", "k": "Cá", "l": "Éle", "m": "Ême", "n": "Êne", "o": "Ó", "p": "Pê", "q": "Quê",
     "r": "Érre", "s": "Ésse", "t": "Tê", "u": "Ú", "v": "Vê", "w": "Dáblio", "x": "Xis",
     "y": "Ípsilon", "z": "Zê", "a-agudo": "Á, com acento agudo", "e-agudo": "É, com acento agudo",
-    "a-til": "Á, com til", "c-cedilha": "Cê cedilha",
+    "i-agudo": "Í, com acento agudo", "o-agudo": "Ó, com acento agudo", "u-agudo": "Ú, com acento agudo",
+    "a-circunflexo": "Á, com acento circunflexo", "e-circunflexo": "É, com acento circunflexo",
+    "o-circunflexo": "Ó, com acento circunflexo", "a-til": "Á, com til", "o-til": "Ó, com til",
+    "c-cedilha": "Cê cedilha",
 }
 
 # Sílabas soltas: o acento faz a vogal soar como se escreve.
@@ -100,6 +116,7 @@ ABERTAS = {
     ("BOLA", 1): "bó", ("PIPOCA", 2): "pó", ("FOCA", 1): "fó", ("RODA", 1): "ró", ("COBRA", 1): "có",
     ("VELA", 1): "vé", ("JANELA", 2): "né", ("CASTELO", 2): "té", ("ANEL", 2): "nél",
     ("PORTA", 1): "pór", ("TORTA", 1): "tór", ("OSSO", 1): "ôs", ("MAÇÃ", 2): "sã",
+    ("HORTA", 1): "ór",
 }
 
 
@@ -134,7 +151,11 @@ def falas():
         textos[arquivo] = frase
     missoes = (RAIZ / "js" / "missoes.js").read_text(encoding="utf-8")
     textos.update(re.findall(r"\['(missao-\d+)', '([^']+)'", missoes))
-    contos = (RAIZ / "js" / "contos.js").read_text(encoding="utf-8")
+    pontos = (RAIZ / "js" / "pontos.js").read_text(encoding="utf-8")
+    for palavra, frase in re.findall(r"\['(\w+)', '([^']+)'\]", pontos):
+        textos[f"ponto-{palavra}-pergunta"] = f"{frase}?"
+        textos[f"ponto-{palavra}-exclamacao"] = f"{frase}!"
+    contos = (RAIZ / "js" / "contos.js").read_text(encoding="utf-8").split("].map(")[0]
     for n, conto in enumerate(contos.split("titulo: '")[1:], 1):
         textos[f"historia-{n}"] = conto.split("'")[0] + "."
         for i, pagina in enumerate(re.findall(r"texto: '([^']+)'", conto), 1):
@@ -151,8 +172,16 @@ def sintetizar(texto):
         json.dumps({"text": texto, "model_id": "eleven_v3", "language_code": "pt"}).encode(),
         {"Content-Type": "application/json", "xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
     )
-    with urllib.request.urlopen(pedido, timeout=60) as resposta:
-        dados = json.load(resposta)
+    for espera in (2, 5, 10, 20, 0):
+        try:
+            with urllib.request.urlopen(pedido, timeout=60) as resposta:
+                dados = json.load(resposta)
+            break
+        except urllib.error.HTTPError as erro:
+            # 429: pedidos demais ao mesmo tempo, talvez de outro trabalho na mesma conta.
+            if erro.code != 429 or not espera:
+                raise
+            time.sleep(espera)
     audio = np.frombuffer(base64.b64decode(dados["audio_base64"]), "<i2").astype(np.float32) / 32768
     letras = dados["alignment"]["characters"]
     segundos = dados["alignment"]["character_start_times_seconds"]

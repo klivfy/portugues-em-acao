@@ -444,7 +444,7 @@ address { font-style: normal; line-height: 1.6; }
   .leitura-em-voz { gap: 0.4rem; padding-top: 0.75rem; }
   .leitura-em-voz .botao { margin-top: 0; padding-block: 0.4rem; }
   .leitura-em-voz .frase { padding-block: 0.4rem; }
-  .figura-da-frase, .leitura-em-voz .contador { display: none; }
+  .leitura-em-voz :is(.figura-da-frase, .contador) { display: none; }
 }
 
 /* as palavras aprendidas, no jogo livre */
@@ -507,6 +507,59 @@ address { font-style: normal; line-height: 1.6; }
 .lapis { width: 3rem; padding: 0; background: var(--lapis); }
 .lapis[aria-pressed="true"] { outline: 4px solid var(--tinta); outline-offset: 3px; }
 .avancar { background: var(--tinta); color: #fff; box-shadow: 0 0.35rem 0 #0f2257; }
+
+/* a sugestão da Bianca, no alto do mapa */
+.sugestao { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0; padding: 0.6rem 0.9rem; color: var(--tinta); text-decoration: none; background: var(--amarelo); border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.35rem 0 var(--tinta); }
+.sugestao:active { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--tinta); }
+.sugestao img { flex: none; width: 4rem; height: 4rem; }
+.sugestao strong { display: block; font-size: 1.3rem; line-height: 1.2; }
+.sugestao small { font-size: 1rem; line-height: 1.3; }
+
+/* Brincar com a Bianca (sondagem) */
+.opcoes.escritas .opcao { background: #fff; font-size: calc(clamp(1.5rem, 7vw, 2.1rem) * var(--aumento)); }
+/* palavras parecidas ficam uma embaixo da outra, para a criança comparar as letras */
+.opcoes.palavras { display: grid; width: max-content; max-width: 100%; margin-inline: auto; }
+.opcoes.palavras .opcao { min-width: 11rem; min-height: 3.75rem; padding-block: 0.25rem; }
+[data-tela="sondagem"] .ajudas { flex-wrap: nowrap; }
+[data-tela="sondagem"] .ajudas button { padding-inline: clamp(0.4rem, 2.5vw, 1rem); }
+.ilha-do-comeco { display: block; width: min(16rem, 34dvh); margin: 0 auto; }
+.frase:focus, .montar h2:focus { outline: none; }
+
+/* Ponto que canta */
+.sinal { color: #b3261e; }
+.sinal.vazio { display: inline-block; width: 0.7em; height: 1em; vertical-align: -0.15em; margin-left: 0.2em; border: 3px dashed var(--tinta); border-radius: 0.3rem; }
+.opcoes.sinais { display: grid; grid-template-columns: repeat(3, minmax(0, 8rem)); gap: 0.6rem; }
+.sinais .opcao { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 0.3rem 0.25rem; font-size: 2.6rem; line-height: 1.1; background: #fff; }
+.sinais small { font-size: clamp(0.8rem, 3.9vw, 0.95rem); line-height: 1.2; letter-spacing: 0; }
+.melodias { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin: 0.6rem 0 0.9rem; }
+.melodias button { font-size: calc(1.15rem * var(--aumento)); }
+
+/* Leitura em dupla */
+.recado-do-adulto { padding: 0.6rem 0.9rem; text-align: left; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.cenas .opcao > span:not(.cena) { display: block; margin-top: 0.3rem; font-size: 1.05rem; line-height: 1.25; }
+.cenas .opcao small { display: inline-block; margin-top: 0.25rem; padding: 0 0.5rem; font-size: 0.85rem; background: var(--verde); border-radius: 1rem; }
+.em-dupla { text-align: left; line-height: 1.9; }
+.em-dupla p { margin: 0 0 0.4rem; line-height: inherit; }
+/* a palavra é texto para a criança e botão para o adulto: só um pontilhado conta isso */
+.palavra { display: inline; min-width: 0; min-height: 0; padding: 0.15em 0.1em; font-weight: inherit; background: none; border: 0; border-bottom: 3px dotted var(--pauta); border-radius: 0.25rem; box-shadow: none; }
+.palavra:active { transform: none; box-shadow: none; }
+.palavra[aria-pressed="true"] { background: var(--amarelo); border-bottom-color: var(--tinta); }
+.reler { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1rem 0; }
+.ficha { display: inline-grid; place-items: center; min-height: 3rem; padding: 0.5rem 1rem; font-size: calc(1.4rem * var(--aumento)); font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+:is([data-tela="sondagem"], [data-tela="dupla"]) .botao { padding-inline: 1.5rem; font-size: 1.4rem; }
+[data-dupla="outra"] { margin-top: 0.5rem; }
+[data-adulto="sondar"] { margin: 0.4rem 0; }
+
+@media (max-height: 480px) and (orientation: landscape) {
+  :is([data-tela="sondagem"], [data-tela="ponto"], [data-tela="dupla"]) > :nth-child(4) { padding-top: 0.75rem; }
+  .sugestao { margin: 0.5rem 0; }
+  .opcoes.palavras { display: flex; }
+  .opcoes.palavras .opcao { min-width: 6rem; }
+  [data-sondagem="figura"] { width: 4.5rem; height: 4.5rem; }
+  .melodias { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .melodias button { padding-inline: 0.6rem; font-size: calc(1rem * var(--aumento)); }
+  [data-fim="estrelas"] { padding-top: 3.5rem; }
+}
 
 /* preferências de leitura, escolhidas pelo responsável (js/leitura.js) */
 .idades button { min-width: 3.25rem; font-size: 1.3rem; }

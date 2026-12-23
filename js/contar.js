@@ -1,5 +1,5 @@
-// Tela das historinhas: ler página por página, responder a três perguntas e contar de qual
-// parte gostou.
+// Tela das historinhas: ler página por página, imaginar o que vem depois, responder como
+// detetive do texto e contar de qual parte gostou.
 import { criarCena, pintarCena } from './cena.js';
 import { acharPalavra } from './conteudo.js';
 import { palavraEm, palavrasDe, perguntasDaVez } from './contos.js';
@@ -19,13 +19,15 @@ const tela = document.querySelector('[data-tela="historia"]');
 const el = (nome) => tela.querySelector(`[data-historia="${nome}"]`);
 
 // Como as respostas aparecem em cada tipo de pergunta.
-const FORMAS = { figura: 'opcoes ler', texto: 'opcoes respostas', ordem: 'opcoes cenas' };
+const FORMAS = { figura: 'opcoes ler', texto: 'opcoes respostas', pista: 'opcoes respostas', ordem: 'opcoes cenas' };
 
 let conto;
 let rodada;
 let pergunta; // a que está aberta; em 'ordem', também guarda as cenas já postas
 let pagina;
 let resultado; // a rodada já terminou e só falta a parte favorita
+let palpite; // o que a criança imaginou que vai acontecer
+let imaginando = false; // a tela mostra a pergunta do palpite
 
 // No jogo livre, vem a primeira historinha ainda não lida; depois de todas, qualquer uma.
 function escolherConto() {
@@ -45,11 +47,13 @@ export function iniciarHistoria(fase) {
   });
   pergunta = null;
   resultado = null;
+  palpite = null;
+  imaginando = false;
   tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   tela.querySelector('h1').textContent = conto.titulo;
   tela.querySelector('.capivara').dataset.falar = `instrucao-historia ${conto.id}`;
   // Abrir a historinha já guarda a narração dela no aparelho.
-  preparar(conto.id, ...[...conto.paginas, ...conto.perguntas, conto.porque].map((p) => p.audio));
+  preparar(conto.id, ...[...conto.paginas, ...conto.perguntas, conto.porque, conto.previsao].map((p) => p.audio));
   adiantarDesenhos();
   abrirPagina(0);
   reagir(tela, 'oi', 'Leia a página. Se quiser ajuda, toque em Ouvir.');
@@ -57,7 +61,7 @@ export function iniciarHistoria(fase) {
 
 // Os desenhos das próximas páginas e das respostas já ficam prontos para aparecer.
 function adiantarDesenhos() {
-  const respostas = conto.perguntas.flatMap((p) => [p.certa, ...p.erradas]);
+  const respostas = [...conto.previsao.opcoes, ...conto.perguntas.flatMap((p) => [p.certa, ...p.erradas])];
   const enderecos = [
     ...conto.paginas.flatMap((p) => [`img/fundo-${p.fundo}.svg`, ...p.cena.map(([nome]) => `img/${nome}.svg`)]),
     ...respostas.map((r) => acharPalavra(r).figura),
@@ -103,7 +107,8 @@ el('ouvir').addEventListener('click', async () => {
 
 el('anterior').addEventListener('click', () => virar(pagina - 1));
 el('seguinte').addEventListener('click', () => {
-  if (pagina < conto.paginas.length - 1) virar(pagina + 1);
+  if (pagina === conto.previsao.depois && !palpite) abrirPalpite();
+  else if (pagina < conto.paginas.length - 1) virar(pagina + 1);
   else abrirPergunta();
 });
 
@@ -114,25 +119,71 @@ function virar(numero) {
   el('texto').focus();
 }
 
+// ---- o palpite: antes de virar a página, a criança imagina o que vem. Nenhum é errado.
+
+function abrirPalpite() {
+  const { frase, audio, opcoes } = conto.previsao;
+  imaginando = true;
+  mostrarParte(true);
+  el('qual').textContent = 'O que você acha?';
+  el('frase').textContent = frase;
+  el('opcoes').className = FORMAS.figura;
+  el('opcoes').replaceChildren(...sortearRodada(opcoes, opcoes.length).map(criarPalpite));
+  el('reler').hidden = true;
+  el('proxima').hidden = true;
+  preparar('boa-ideia', ...opcoes.map((o) => acharPalavra(o).audio));
+  reagir(tela, 'pensa', 'O que você acha que vai acontecer?');
+  falar(audio);
+  el('frase').focus();
+}
+
+function criarPalpite(opcao) {
+  const { figura, audio } = acharPalavra(opcao);
+  const imagem = document.createElement('img');
+  imagem.src = figura;
+  imagem.alt = opcao;
+  const botao = criarBotao('', imagem, () => {
+    palpite = opcao;
+    for (const outra of el('opcoes').children) outra.setAttribute('aria-pressed', outra === botao);
+    reagir(tela, 'feliz', 'Boa ideia! Vire a página para descobrir.');
+    falar(audio, 'boa-ideia');
+    el('proxima').hidden = false;
+    el('proxima').focus();
+  });
+  botao.dataset.opcao = opcao;
+  botao.setAttribute('aria-pressed', false);
+  return botao;
+}
+
+// ---- as perguntas do detetive
+
 const respondida = () => pergunta.resolvida || pergunta.pronta;
 
 function abrirPergunta() {
   // Quem foi reler volta para a mesma pergunta, com o que já descartou.
   if (!pergunta || respondida()) {
     const { item } = rodada;
-    pergunta = item.tipo === 'ordem' ? { ...item, ...novaOrdem(item.paginas) } : novaPergunta(item);
+    if (item.tipo === 'ordem') pergunta = { ...item, ...novaOrdem(item.paginas) };
+    // As frases ficam na ordem da história, para a criança procurar como procura no livro.
+    else if (item.tipo === 'pista') pergunta = { ...item, opcoes: conto.paginas.map((p) => p.texto), descartadas: [], resolvida: false };
+    else pergunta = novaPergunta(item);
   }
   const { tipo, frase, audio } = pergunta;
   mostrarParte(true);
-  el('qual').textContent = `Pergunta ${rodada.posicao} de ${rodada.total}`;
+  el('qual').textContent = `Detetive do texto: ${rodada.posicao} de ${rodada.total}`;
   el('frase').textContent = frase;
   el('opcoes').className = FORMAS[tipo];
   el('opcoes').replaceChildren(...(tipo === 'ordem' ? pergunta.mostradas.map(criarCenaDaOrdem) : pergunta.opcoes.map(criarOpcao)));
   el('reler').hidden = false;
   el('proxima').hidden = true;
   preparar('muito-bem', 'reler', 'ordem-historia', ...(tipo === 'figura' ? pergunta.opcoes.map((o) => acharPalavra(o).audio) : []));
-  const convites = { figura: 'Você lembra? Toque na figura.', texto: 'Pense e toque na resposta.', ordem: 'O que aconteceu primeiro?' };
-  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta pergunta!' : convites[tipo]);
+  const convites = {
+    figura: 'Você lembra? Toque na figura.',
+    texto: 'Pense e toque na resposta.',
+    pista: 'Detetive, qual frase dá a pista?',
+    ordem: 'O que aconteceu primeiro?',
+  };
+  reagir(tela, tipo === 'pista' ? 'detetive' : 'oi', rodada.revisao ? 'Vamos rever esta pergunta!' : convites[tipo]);
   falar(audio);
   el('frase').focus();
 }
@@ -257,12 +308,21 @@ function abrirFavorita() {
   el('frase').focus();
 }
 
+function audioDaPergunta() {
+  if (imaginando) return conto.previsao.audio;
+  return resultado ? 'parte-favorita' : pergunta.audio;
+}
+
 el('ouvir-pergunta').addEventListener('click', async () => {
-  document.querySelector('#aviso-voz').hidden = await falar(resultado ? 'parte-favorita' : pergunta.audio);
+  document.querySelector('#aviso-voz').hidden = await falar(audioDaPergunta());
 });
 el('reler').addEventListener('click', () => virar(0));
 el('proxima').addEventListener('click', () => {
-  if (resultado) mostrarFim(resultado, conto);
+  if (imaginando) {
+    imaginando = false;
+    virar(pagina + 1);
+    reagir(tela, 'oi', `Você pensou em ${palpite}. E agora, o que aconteceu?`);
+  } else if (resultado) mostrarFim(resultado, conto);
   else if (rodada.avancar()) abrirPergunta();
   else abrirFavorita();
 });

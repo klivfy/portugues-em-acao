@@ -60,14 +60,17 @@ const DESENHOS_MINUSCULAS = {
   z: ['M30 42 L70 42 L30 86 L70 86'],
 };
 
-// A palavra que lembra a letra. H, K, W, X e Y não começam nenhuma palavra do jogo.
+// A palavra que lembra a letra. K, W, X e Y não começam nenhuma palavra do jogo.
 const EXEMPLOS = {
-  A: 'abacaxi', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'foca', G: 'gato', I: 'ilha',
+  A: 'abacaxi', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'foca', G: 'gato', H: 'horta', I: 'ilha',
   J: 'jacaré', L: 'lua', M: 'macaco', N: 'navio', O: 'ovo', P: 'pato', Q: 'queijo', R: 'rato',
   S: 'sapo', T: 'tatu', U: 'uva', V: 'vaca', Z: 'zebra',
 };
 
-const COM_SINAL = { Á: 'a-agudo', É: 'e-agudo', Ã: 'a-til', Ç: 'c-cedilha' };
+const COM_SINAL = {
+  Á: 'a-agudo', É: 'e-agudo', Í: 'i-agudo', Ó: 'o-agudo', Ú: 'u-agudo', Â: 'a-circunflexo', Ê: 'e-circunflexo',
+  Ô: 'o-circunflexo', Ã: 'a-til', Õ: 'o-til', Ç: 'c-cedilha',
+};
 export const audioDaLetra = (letra) => `letra-${COM_SINAL[letra] ?? letra.toLowerCase()}`;
 
 export const LETRAS = Object.entries(DESENHOS).map(([letra, tracos]) => ({

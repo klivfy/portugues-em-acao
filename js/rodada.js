@@ -1,4 +1,5 @@
 // Uma rodada de qualquer jogo, sem tela: a fila de itens, os acertos e a volta dos erros.
+import { marcarTreino } from './caminho.js';
 import { diaDeHoje } from './dia.js';
 import { sortearRodada } from './palavra.js';
 import { registrarFase, registrarPalavra, registrarRodada } from './progresso.js';
@@ -51,7 +52,8 @@ export function criarRodada({ jogo, itens, nomeDe, fase = null, treina = true },
     terminar() {
       const estrelas = estrelasDaRodada(acertos, itens.length);
       registrarRodada(jogo, { acertos, total: itens.length }, memoria);
-      if (fase) registrarFase(fase.id, estrelas, memoria);
+      if (fase?.treino) marcarTreino(diaDeHoje(), memoria);
+      else if (fase) registrarFase(fase.id, estrelas, memoria);
       return { jogo, fase, estrelas, novas, nomes: itens.map(nomeDe).filter(Boolean) };
     },
   };
