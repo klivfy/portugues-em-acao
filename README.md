@@ -22,6 +22,10 @@ npm test    # testes automáticos (Node 22 ou mais novo, sem instalar pacotes)
 
 Ao acrescentar ou remover arquivos do jogo, rode `node ferramentas/listar_offline.mjs`.
 
+## Extensões e aplicativos
+
+`node ferramentas/empacotar.mjs` monta as pastas. O GitHub Actions (fluxo "Pacotes") compila as extensões, o APK e o AAB do Android e o programa para Windows.
+
 ## Privacidade e conteúdo infantil
 
 O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso sejam usados, devem funcionar com consentimento responsável e uma política de privacidade apropriada antes de qualquer publicação.
