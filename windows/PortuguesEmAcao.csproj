@@ -4,6 +4,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>icone.ico</ApplicationIcon>
     <Version>1.0.0</Version>
     <Company>Klivfy Tecnologia e Consultoria em TI LTDA</Company>
