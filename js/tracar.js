@@ -2,7 +2,8 @@
 import { acharPalavra } from './conteudo.js';
 import { criarInicio, criarLetra, criarSvg } from './desenho.js';
 import { mostrarFim } from './fim.js';
-import { LETRAS } from './letras.js';
+import { lerLeitura } from './leitura.js';
+import { LETRAS, MINUSCULAS, asDuasFormas } from './letras.js';
 import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
 import { sortearRodada } from './palavra.js';
@@ -14,6 +15,8 @@ const POR_RODADA = 5;
 const DESVIOS_ACEITOS = 2; // mão de criança treme: até aqui ainda vale como acerto
 const PULO_MAXIMO = 4; // dedo rápido: confere também os pontos no meio do caminho
 const PONTOS_POR_TECLA = 6;
+// No jogo livre, as letras seguem a escolha do responsável.
+const LIVRES = { 'as-duas': [...LETRAS, ...MINUSCULAS], maiuscula: LETRAS, minuscula: MINUSCULAS };
 const tela = document.querySelector('[data-tela="tracar"]');
 const el = (nome) => tela.querySelector(`[data-tracar="${nome}"]`);
 const quadro = el('quadro');
@@ -26,8 +29,8 @@ let ultimo = null; // onde o dedo estava; null = não está traçando
 let exemplo = null;
 
 export function iniciarTracado(fase) {
-  const itens = fase ? sortearRodada(fase.itens, fase.itens.length) : sortearRodada(LETRAS, POR_RODADA);
-  rodada = criarRodada({ jogo: 'tracar', itens, nomeDe: (letra) => letra.audio, fase, treina: false });
+  const itens = fase ? sortearRodada(fase.itens, fase.itens.length) : sortearRodada(LIVRES[lerLeitura().caixa], POR_RODADA);
+  rodada = criarRodada({ jogo: 'tracar', itens, nomeDe: (item) => item.letra, fase, treina: false });
   tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   abrirLetra();
 }
@@ -46,9 +49,9 @@ function abrirLetra() {
   desenho.append(riscos);
   quadro.replaceChildren(desenho);
   quadro.classList.remove('certa');
-  quadro.setAttribute('aria-label', `Letra ${item.letra}. Trace com o dedo ou aperte a barra de espaço.`);
+  quadro.setAttribute('aria-label', `Letra ${item.letra} ${item.minuscula ? 'minúscula' : 'maiúscula'}. Trace com o dedo ou aperte a barra de espaço.`);
   el('contador').textContent = `Letra ${rodada.posicao} de ${rodada.total}`;
-  el('modelo').textContent = `${item.letra} ${item.letra.toLowerCase()}`;
+  el('modelo').textContent = asDuasFormas(item);
   el('exemplo').hidden = true;
   el('ver').hidden = false;
   el('proxima').hidden = true;
@@ -103,6 +106,8 @@ quadro.addEventListener('pointerdown', (e) => {
   }
   quadro.setPointerCapture(e.pointerId);
   ultimo = [x, y];
+  tentar(x, y); // o pingo do i é só um toque
+  desenhar();
 });
 
 quadro.addEventListener('pointermove', (e) => {
@@ -142,11 +147,12 @@ function terminarLetra() {
   quadro.classList.add('certa');
   tocarEfeito('acerto');
   const palavra = item.exemplo && acharPalavra(item.exemplo);
+  const escrita = palavra && (item.minuscula ? palavra.palavra.toLowerCase() : palavra.palavra);
   if (palavra) {
     el('exemplo').src = palavra.figura;
     el('exemplo').hidden = false;
   }
-  reagir(tela, 'feliz', palavra ? `Muito bem! ${item.letra} de ${palavra.palavra}!` : `Muito bem! Esta é a letra ${item.letra}!`);
+  reagir(tela, 'feliz', palavra ? `Muito bem! ${item.letra} de ${escrita}!` : `Muito bem! Esta é a letra ${item.letra}!`);
   falar('muito-bem', item.audio, ...(palavra ? [palavra.audio] : []));
   el('ver').hidden = true;
   el('proxima').hidden = false;

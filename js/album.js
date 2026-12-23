@@ -1,4 +1,4 @@
-// O álbum: uma figurinha para cada palavra que a criança domina.
+// O álbum: uma figurinha para cada palavra que a criança acertou em três dias diferentes.
 import { PALAVRAS } from './conteudo.js';
 import { fraseDe } from './frases.js';
 import { reagir } from './mascote.js';
@@ -8,7 +8,7 @@ const tela = document.querySelector('[data-tela="album"]');
 
 function criarFigurinha(item, progresso) {
   const ganhou = progresso?.figurinha ?? false;
-  const falta = PARA_FIGURINHA - Math.min(progresso?.acertos ?? 0, PARA_FIGURINHA - 1);
+  const acertos = Math.min(progresso?.acertos ?? 0, PARA_FIGURINHA - 1);
   const botao = document.createElement('button');
   botao.type = 'button';
   botao.className = ganhou ? 'figurinha' : 'figurinha falta';
@@ -27,10 +27,10 @@ function criarFigurinha(item, progresso) {
     botao.dataset.humor = 'feliz';
   } else {
     texto.textContent = '?';
-    nota.textContent = falta === 1 ? 'falta 1 vez' : `faltam ${falta} vezes`;
-    botao.setAttribute('aria-label', `Figurinha escondida, ${nota.textContent}`);
+    nota.textContent = `${acertos} de ${PARA_FIGURINHA}`;
+    botao.setAttribute('aria-label', `Figurinha escondida, ${nota.textContent} dias`);
     botao.dataset.falar = 'figurinha-falta';
-    botao.dataset.recado = 'Acerte esta palavra de primeira para ganhar a figurinha!';
+    botao.dataset.recado = 'Acerte esta palavra em três dias diferentes, e a figurinha é sua!';
     botao.dataset.humor = 'pensa';
   }
   botao.append(imagem, texto, nota);

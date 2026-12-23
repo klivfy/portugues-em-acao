@@ -1,4 +1,4 @@
-// As 26 letras maiúsculas: o caminho de cada traço, na ordem de escrever, em um quadro de
+// As 26 letras, maiúsculas e minúsculas: o caminho de cada traço, na ordem de escrever, em um quadro de
 // 100 por 120. Os caminhos usam só M, L e C, com coordenadas absolutas.
 const DESENHOS = {
   A: ['M50 12 L18 108', 'M50 12 L82 108', 'M30 74 L70 74'],
@@ -29,6 +29,37 @@ const DESENHOS = {
   Z: ['M22 12 L78 12 L22 108 L78 108'],
 };
 
+// As minúsculas apoiam na mesma linha (86) e têm o corpo da mesma altura (42). O que passa
+// disso é haste: b, d, f, h, k, l e t sobem; g, j, p, q e y descem.
+const DESENHOS_MINUSCULAS = {
+  a: ['M72 52 C64 36 28 36 28 64 C28 92 64 92 72 76', 'M72 42 L72 86'],
+  b: ['M30 10 L30 86', 'M30 54 C38 34 74 36 74 64 C74 92 38 94 30 74'],
+  c: ['M70 50 C60 34 28 38 28 64 C28 90 60 94 70 78'],
+  d: ['M72 52 C64 36 28 36 28 64 C28 92 64 92 72 76', 'M72 10 L72 86'],
+  e: ['M29 62 L72 62 C72 34 28 34 28 64 C28 92 62 92 71 78'],
+  f: ['M68 16 C54 6 44 14 44 32 L44 86', 'M28 42 L62 42'],
+  g: ['M72 52 C64 36 28 36 28 64 C28 92 64 92 72 76', 'M72 42 L72 92 C72 116 40 116 30 104'],
+  h: ['M30 10 L30 86', 'M30 56 C38 38 70 36 70 60 L70 86'],
+  i: ['M50 42 L50 86', 'M50 20 L50 24'],
+  j: ['M58 42 L58 92 C58 114 38 116 30 106', 'M58 20 L58 24'],
+  k: ['M32 10 L32 86', 'M68 42 L34 66', 'M46 58 L70 86'],
+  l: ['M46 10 L46 72 C46 88 56 88 62 84'],
+  m: ['M16 42 L16 86', 'M16 56 C22 38 50 36 50 58 L50 86', 'M50 58 C56 38 84 36 84 58 L84 86'],
+  n: ['M30 42 L30 86', 'M30 56 C38 38 70 36 70 60 L70 86'],
+  o: ['M50 42 C20 42 20 86 50 86 C80 86 80 42 50 42'],
+  p: ['M30 42 L30 114', 'M30 54 C38 34 74 36 74 64 C74 92 38 94 30 74'],
+  q: ['M72 52 C64 36 28 36 28 64 C28 92 64 92 72 76', 'M72 42 L72 114'],
+  r: ['M38 42 L38 86', 'M38 60 C42 42 56 38 68 46'],
+  s: ['M67 50 C60 38 34 38 34 52 C34 66 68 60 68 75 C68 90 38 90 31 78'],
+  t: ['M46 20 L46 72 C46 88 60 90 68 82', 'M30 42 L64 42'],
+  u: ['M30 42 L30 68 C30 92 62 92 70 72', 'M70 42 L70 86'],
+  v: ['M28 42 L50 86 L72 42'],
+  w: ['M14 42 L32 86 L50 46 L68 86 L86 42'],
+  x: ['M30 42 L70 86', 'M70 42 L30 86'],
+  y: ['M28 42 L51 86', 'M74 42 L40 114'],
+  z: ['M30 42 L70 42 L30 86 L70 86'],
+};
+
 // A palavra que lembra a letra. H, K, W, X e Y não começam nenhuma palavra do jogo.
 const EXEMPLOS = {
   A: 'abacaxi', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'foca', G: 'gato', I: 'ilha',
@@ -45,9 +76,17 @@ export const LETRAS = Object.entries(DESENHOS).map(([letra, tracos]) => ({
   audio: audioDaLetra(letra),
   exemplo: EXEMPLOS[letra] ?? null,
 }));
-const porLetra = new Map(LETRAS.map((l) => [l.letra, l]));
+// O nome falado e a palavra são os mesmos da maiúscula.
+export const MINUSCULAS = LETRAS.map((maiuscula) => {
+  const letra = maiuscula.letra.toLowerCase();
+  return { ...maiuscula, letra, tracos: DESENHOS_MINUSCULAS[letra], minuscula: true };
+});
+
+const porLetra = new Map([...LETRAS, ...MINUSCULAS].map((l) => [l.letra, l]));
 export const acharLetra = (letra) => porLetra.get(letra);
-export const acharLetraPorAudio = (audio) => LETRAS.find((l) => l.audio === audio);
+
+// "A a" ou "a A": a que está sendo traçada vem primeiro.
+export const asDuasFormas = ({ letra, minuscula }) => `${letra} ${minuscula ? letra.toUpperCase() : letra.toLowerCase()}`;
 
 const PASSO = 2; // distância entre os pontos de um traço
 

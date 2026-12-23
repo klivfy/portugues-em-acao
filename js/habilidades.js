@@ -47,6 +47,12 @@ export function paraPraticar(habilidades) {
     .sort((a, b) => a.acertos / a.total - b.acertos / b.total)[0] ?? null;
 }
 
+// O que a criança vê no jogo livre: o que ela aprendeu, e não quantas vezes jogou.
+export function aprendidas(memoria) {
+  const vistas = lerPalavras(memoria);
+  return PALAVRAS.filter((p) => vistas[p.audio]?.figurinha).sort((a, b) => vistas[b.audio].dia - vistas[a.audio].dia);
+}
+
 export function separarPalavras(memoria) {
   const vistas = lerPalavras(memoria);
   const jogadas = PALAVRAS.filter((p) => vistas[p.audio]);

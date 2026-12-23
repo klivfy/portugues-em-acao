@@ -1,7 +1,7 @@
 // A tela do fim da rodada, igual para todos os jogos.
 import { acharPalavraPorAudio } from './conteudo.js';
 import { criarLetra } from './desenho.js';
-import { acharLetraPorAudio } from './letras.js';
+import { acharLetra, asDuasFormas } from './letras.js';
 import { festejar, reagir } from './mascote.js';
 import { falar } from './narracao.js';
 import { tocarEfeito } from './sons.js';
@@ -32,9 +32,9 @@ export function criarEstrelas(quantas) {
 
 function criarFeita(nome, nova) {
   const item = document.createElement('li');
-  const letra = acharLetraPorAudio(nome);
+  const letra = acharLetra(nome);
   if (letra) {
-    item.append(criarLetra(letra), `${letra.letra} ${letra.letra.toLowerCase()}`);
+    item.append(criarLetra(letra), asDuasFormas(letra));
     return item;
   }
   const { palavra, figura } = acharPalavraPorAudio(nome);

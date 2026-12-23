@@ -1,6 +1,7 @@
 // Tela de "Caça ao som": ouvir uma palavra e achar as figuras que começam igual.
 import { SONS, faltam, novaCaca, tocarFigura } from './caca.js';
 import { mostrarFim } from './fim.js';
+import { escritaDe } from './leitura.js';
 import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
 import { sortearRodada } from './palavra.js';
@@ -54,7 +55,8 @@ function criarFigura(palavra) {
 }
 
 // Mostra a letra do som só depois do acerto: antes, o jogo é de ouvido.
-function escrever(botao, { palavra }) {
+function escrever(botao, item) {
+  const palavra = escritaDe(item)(item.palavra);
   const nome = document.createElement('span');
   nome.className = 'nome-do-som';
   const letra = document.createElement('b');
@@ -89,7 +91,7 @@ function escolher(botao, palavra) {
   rodada.concluir(caca.erros === 0);
   for (const outra of el('opcoes').children) outra.disabled = !outra.classList.contains('certa');
   tocarEfeito('acerto');
-  reagir(tela, 'feliz', `Muito bem! Todas começam como ${caca.alvo.palavra}.`);
+  reagir(tela, 'feliz', `Muito bem! Todas começam como ${escritaDe(caca.alvo)(caca.alvo.palavra)}.`);
   falar(palavra.audio, 'mesmo-som');
   el('proxima').hidden = false;
   el('proxima').focus();

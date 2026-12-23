@@ -1,29 +1,44 @@
-// Estrelas para a criança e, para os responsáveis, o painel, os jogadores e a pausa.
+// O que a criança aprendeu e, para os responsáveis, o painel, os jogadores e a pausa.
+import { mostrarCopia, mostrarLeitura } from './ajustes.js';
 import { PALAVRAS } from './conteudo.js';
-import { SITUACOES, avaliar, paraPraticar, separarPalavras } from './habilidades.js';
+import { SITUACOES, aprendidas, avaliar, paraPraticar, separarPalavras } from './habilidades.js';
 import {
-  VAGAS, acrescentarJogador, bichosLivres, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
+  IDADES, VAGAS, acrescentarJogador, bichosLivres, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
 } from './jogadores.js';
 import { ligarVoz, vozLigada } from './gravador.js';
+import { apagarLeitura } from './leitura.js';
 import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
-import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
+import { criarPortao } from './portao.js';
+import { apagar, ler, lerPalavras } from './progresso.js';
 import { criarBicho, nomeDoBicho } from './turma.js';
 
 const tela = document.querySelector('[data-tela="responsaveis"]');
 const el = (nome) => tela.querySelector(`[data-adulto="${nome}"]`);
 let vista; // a vaga que o responsável está olhando
-let conta; // a resposta do portão
 let liberado = false;
 
-export function mostrarEstrelas() {
-  const tudo = ler();
-  for (const jogo of JOGOS) {
-    const { rodadas } = tudo[jogo];
-    const lugar = document.querySelector(`[data-estrelas="${jogo}"]`);
-    // Uma estrela por rodada terminada; depois de cinco, um número.
-    lugar.textContent = rodadas > 5 ? `⭐ × ${rodadas}` : '⭐'.repeat(rodadas);
-    lugar.setAttribute('aria-label', rodadas === 1 ? '1 estrela' : `${rodadas} estrelas`);
-  }
+const NA_FILEIRA = 4; // cabem em uma linha no celular
+
+// No jogo livre: as últimas palavras aprendidas, com atalho para o álbum.
+export function mostrarAprendidas() {
+  const lugar = document.querySelector('[data-aprendidas]');
+  const palavras = aprendidas();
+  const titulo = palavras.length
+    ? `Você já aprendeu ${palavras.length === 1 ? '1 palavra' : `${palavras.length} palavras`}!`
+    : 'As palavras que você aprender aparecem aqui.';
+  lugar.replaceChildren(
+    criar('p', '', titulo),
+    criar(
+      'ul',
+      'feitas',
+      ...palavras.slice(0, NA_FILEIRA).map(({ palavra, figura }) => {
+        const imagem = criar('img', '');
+        imagem.src = figura;
+        imagem.alt = '';
+        return criar('li', '', imagem, palavra.toLowerCase());
+      }),
+    ),
+  );
 }
 
 function criar(marca, classe, ...filhos) {
@@ -44,28 +59,17 @@ function criarPerigoso(texto, confirmar, acao) {
   return botao;
 }
 
-// ---- portão: uma conta que a criança de 6 a 8 anos ainda não faz de cabeça
+// ---- portão
+
+const portao = criarPortao({ pergunta: el('conta'), resposta: el('resposta'), recado: el('recado') });
 
 export function fecharPortao() {
   liberado = false;
 }
 
-function mostrarPortao() {
-  const [a, b] = [6, 6].map((n) => n + Math.floor(Math.random() * 4));
-  conta = a * b;
-  el('conta').textContent = `Quanto é ${a} × ${b}?`;
-  el('resposta').value = '';
-  el('recado').textContent = '';
-}
-
 el('portao').addEventListener('submit', (evento) => {
   evento.preventDefault();
-  if (Number(el('resposta').value) !== conta) {
-    mostrarPortao();
-    el('recado').textContent = 'Não é esse o resultado. Tente esta outra conta.';
-    el('resposta').focus();
-    return;
-  }
+  if (!portao.conferir()) return;
   liberado = true;
   mostrarResumo();
   tela.querySelector('h1').focus();
@@ -75,7 +79,7 @@ export function mostrarResumo() {
   el('portao').hidden = liberado;
   el('area').hidden = !liberado;
   if (!liberado) {
-    mostrarPortao();
+    portao.trocar();
     return;
   }
   const { lista, atual } = lerJogadores();
@@ -83,8 +87,14 @@ export function mostrarResumo() {
   mostrarPainel();
   mostrarJogadores();
   mostrarPausa();
+  mostrarLeitura(vista);
+  el('leitura-de-quem').hidden = lista.length === 1;
+  el('leitura-de-quem').textContent = `Estas escolhas valem para o ${nomeDoBicho(lista.find((j) => j.vaga === vista).bicho)}.`;
+  mostrarCopia();
   mostrarVoz();
 }
+
+tela.addEventListener('copia-usada', mostrarResumo);
 
 // ---- painel por habilidade
 
@@ -167,6 +177,17 @@ function escolherBicho(pergunta, aoEscolher) {
   el('bichos').querySelector('button').focus();
 }
 
+function criarIdade(vaga, nome) {
+  const escolha = criar('select', '');
+  escolha.setAttribute('aria-label', `Idade: ${nome}`);
+  const idade = idadeDe(vaga);
+  if (idade === null) escolha.append(new Option('Idade?', ''));
+  // Quem passou dos 10 anos continua no último degrau.
+  escolha.append(...IDADES.map((anos) => new Option(`${anos} anos`, anos, false, anos === Math.min(idade, IDADES.at(-1)))));
+  escolha.addEventListener('change', () => guardarIdade(vaga, Number(escolha.value)));
+  return escolha;
+}
+
 function mostrarJogadores() {
   const { lista } = lerJogadores();
   el('bichos').hidden = true;
@@ -180,12 +201,13 @@ function mostrarJogadores() {
       trocar.type = 'button';
       trocar.setAttribute('aria-label', `Trocar o bichinho: ${nome}`);
       trocar.addEventListener('click', () => escolherBicho(`Qual bichinho entra no lugar do ${nome}?`, (b) => trocarBicho(vaga, b)));
-      const item = criar('li', '', imagem, criar('span', '', nome), trocar);
+      const item = criar('li', '', imagem, criar('span', '', nome), criarIdade(vaga, nome), trocar);
       if (lista.length > 1) {
         item.append(
           criarPerigoso('Tirar', 'Apagar tudo e tirar', () => {
             apagar(memoriaDe(vaga));
             apagarTempo(memoriaDe(vaga));
+            apagarLeitura(memoriaDe(vaga));
             tirarJogador(vaga);
             mostrarResumo();
           }),

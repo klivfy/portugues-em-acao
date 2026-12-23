@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apagar, diaDeHoje, ler, lerFases, lerPalavras, registrarFase, registrarPalavra, registrarRodada } from '../js/progresso.js';
+import { diaDeHoje } from '../js/dia.js';
+import { apagar, ler, lerFases, lerPalavras, registrarFase, registrarPalavra, registrarRodada } from '../js/progresso.js';
 
 const memoria = (inicial) => {
   const dados = new Map(inicial ? [['pea-progresso', inicial]] : []);
@@ -44,24 +45,41 @@ test('apagar zera tudo', () => {
   assert.deepEqual(ler(m).montar, zero);
 });
 
-test('a figurinha vem com dois acertos de primeira seguidos e não se perde', () => {
+test('a figurinha vem com acertos em três dias diferentes e não se perde', () => {
   const m = memoria();
   assert.equal(registrarPalavra('bola', true, 100, m), false);
-  assert.equal(registrarPalavra('bola', false, 100, m), false);
   assert.equal(registrarPalavra('bola', true, 100, m), false);
-  assert.equal(registrarPalavra('bola', true, 100, m), true);
   assert.equal(registrarPalavra('bola', true, 100, m), false);
-  registrarPalavra('bola', false, 100, m);
-  assert.deepEqual(lerPalavras(m).bola, { acertos: 0, proxima: 100, figurinha: true });
+  assert.equal(registrarPalavra('bola', true, 101, m), false);
+  assert.equal(registrarPalavra('bola', true, 104, m), true);
+  assert.equal(registrarPalavra('bola', true, 111, m), false);
+  registrarPalavra('bola', false, 112, m);
+  assert.deepEqual(lerPalavras(m).bola, { acertos: 0, proxima: 112, figurinha: true, dia: 0 });
 });
 
-test('quanto mais acertos, mais tempo até rever', () => {
+test('repetir no mesmo dia não aumenta os acertos nem adia a revisão', () => {
   const m = memoria();
-  const datas = [1, 2, 3, 4, 5].map(() => {
-    registrarPalavra('gato', true, 100, m);
-    return lerPalavras(m).gato.proxima;
+  for (let i = 0; i < 4; i++) registrarPalavra('gato', true, 100, m);
+  assert.deepEqual(lerPalavras(m).gato, { acertos: 1, proxima: 101, figurinha: false, dia: 100 });
+});
+
+test('quanto mais dias de acerto, mais tempo até rever: 1, 3, 7, 15, 30 e 60 dias', () => {
+  const m = memoria();
+  let hoje = 100;
+  const esperas = Array.from({ length: 7 }, () => {
+    registrarPalavra('gato', true, hoje, m);
+    const { proxima } = lerPalavras(m).gato;
+    const espera = proxima - hoje;
+    hoje = proxima;
+    return espera;
   });
-  assert.deepEqual(datas, [100, 101, 103, 107, 107]);
+  assert.deepEqual(esperas, [1, 3, 7, 15, 30, 60, 60]);
+});
+
+test('acertos guardados sem o dia valem um dia só, e a figurinha continua', () => {
+  const m = memoria();
+  m.setItem('pea-palavras', '{"bola":{"acertos":4,"proxima":107,"figurinha":true}}');
+  assert.deepEqual(lerPalavras(m).bola, { acertos: 1, proxima: 107, figurinha: true, dia: 0 });
 });
 
 test('a fase guarda o melhor resultado', () => {

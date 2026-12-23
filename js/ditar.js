@@ -2,6 +2,7 @@
 import { conhecidas } from './conteudo.js';
 import { ajuda, escrever, novoDitado, terminou } from './ditado.js';
 import { mostrarFim } from './fim.js';
+import { escritaDe } from './leitura.js';
 import { audioDaLetra } from './letras.js';
 import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
@@ -16,6 +17,7 @@ const el = (nome) => tela.querySelector(`[data-ditar="${nome}"]`);
 
 let rodada;
 let ditado;
+let naLetra; // escreve em maiúscula ou minúscula, conforme a vez
 
 const nomeDe = (palavra) => palavra.audio;
 
@@ -31,6 +33,7 @@ export function iniciarDitado(fase) {
 
 function abrirPalavra() {
   const { item } = rodada;
+  naLetra = escritaDe(item);
   ditado = novoDitado(item);
   el('contador').textContent = `Palavra ${rodada.posicao} de ${rodada.total}`;
   el('figura').src = item.figura;
@@ -49,7 +52,7 @@ function criarPeca({ id, letra }) {
   peca.type = 'button';
   peca.className = 'peca';
   peca.dataset.peca = id;
-  peca.textContent = letra;
+  peca.textContent = naLetra(letra);
   peca.addEventListener('click', () => jogar(peca, id, letra));
   return peca;
 }
@@ -62,11 +65,11 @@ function desenhar() {
       casa.className = 'casa letreiro';
       casa.classList.toggle('cheia', i < usadas.length);
       casa.classList.toggle('agora', i === usadas.length);
-      casa.textContent = i < usadas.length ? letra : '';
+      casa.textContent = i < usadas.length ? naLetra(letra) : '';
       return casa;
     }),
   );
-  el('casas').setAttribute('aria-label', `Palavra: ${letras.slice(0, usadas.length).join(' ') || 'vazia'}, ${usadas.length} de ${letras.length} letras`);
+  el('casas').setAttribute('aria-label', `Palavra: ${letras.slice(0, usadas.length).map(naLetra).join(' ') || 'vazia'}, ${usadas.length} de ${letras.length} letras`);
   const certa = ajuda(ditado);
   for (const { id } of pecas) {
     const peca = el('pecas').children[id];
@@ -85,7 +88,7 @@ function jogar(peca, id, letra) {
     void peca.offsetWidth; // recomeça o tremor
     peca.classList.add('tremeu');
     tocarEfeito('erro');
-    reagir(tela, 'pensa', ajuda(ditado) === null ? `Essa é a letra ${letra}. Ouça a palavra de novo.` : 'Olhe a letra verde!');
+    reagir(tela, 'pensa', ajuda(ditado) === null ? `Essa é a letra ${naLetra(letra)}. Ouça a palavra de novo.` : 'Olhe a letra verde!');
     falar(audioDaLetra(letra), rodada.item.audio);
     return;
   }
@@ -99,7 +102,7 @@ function jogar(peca, id, letra) {
   rodada.concluir(ditado.erros === 0);
   el('casas').classList.add('certa');
   tocarEfeito('acerto');
-  reagir(tela, 'feliz', `Muito bem! Você escreveu ${item.palavra}!`);
+  reagir(tela, 'feliz', `Muito bem! Você escreveu ${naLetra(item.palavra)}!`);
   falar(audioDaLetra(letra), 'muito-bem', item.audio);
   el('pecas').hidden = true;
   el('proxima').hidden = false;

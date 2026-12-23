@@ -1,4 +1,6 @@
 // Narração com áudios gravados, em audio/ e historias/. Nada é enviado para fora do jogo.
+import { velocidadeDaFala } from './leitura.js';
+
 const RAIZ = new URL('../', import.meta.url);
 const pastaDe = (nome) => (/^historia-\d/.test(nome) ? 'historias' : 'audio');
 const endereco = (nome) => new URL(`${pastaDe(nome)}/${nome}.mp3`, RAIZ).href;
@@ -25,6 +27,7 @@ function tocar(nome) {
       resolver();
     };
     tocador.onended = resolver;
+    tocador.defaultPlaybackRate = velocidadeDaFala(); // vale a partir do próximo arquivo
     tocador.src = endereco(nome);
     tocador.play().catch(rejeitar);
   });

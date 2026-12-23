@@ -1,5 +1,6 @@
 // Progresso guardado só no aparelho, separado por jogador. Se o armazenamento falhar, o
 // jogo segue sem ele.
+import { diaDeHoje } from './dia.js';
 import { memoriaDaVez } from './jogadores.js';
 
 const CHAVE = 'pea-progresso';
@@ -52,15 +53,13 @@ export function lerUltimas(memoria) {
   );
 }
 
-// Palavras: { bola: { acertos, proxima, figurinha } }.
-// acertos = vezes seguidas certas de primeira; proxima = dia em que vale rever.
+// Palavras: { bola: { acertos, proxima, figurinha, dia } }.
+// acertos = dias diferentes, sem erro no meio, em que a criança acertou de primeira;
+// proxima = dia em que vale rever; dia = quando foi o último acerto contado.
 const CHAVE_PALAVRAS = 'pea-palavras';
 const CHAVE_FASES = 'pea-fases'; // { 'fase-silabas-1': estrelas }
-const ESPERA = [0, 0, 1, 3, 7]; // dias até rever, por número de acertos
-export const PARA_FIGURINHA = 2;
-
-export const diaDeHoje = (data = new Date()) =>
-  Math.floor((data.getTime() - data.getTimezoneOffset() * 60000) / 86400000);
+const ESPERA = [0, 1, 3, 7, 15, 30, 60]; // dias até rever, por número de acertos
+export const PARA_FIGURINHA = 3; // acertar três vezes na mesma tarde ainda não é saber
 
 function abrir(chave, memoria) {
   try {
@@ -81,20 +80,23 @@ function guardar(chave, valor, memoria) {
 
 export function lerPalavras(memoria) {
   return Object.fromEntries(
-    Object.entries(abrir(CHAVE_PALAVRAS, memoria)).map(([nome, p]) => [
-      nome,
-      { acertos: numero(p?.acertos), proxima: numero(p?.proxima), figurinha: p?.figurinha === true },
-    ]),
+    Object.entries(abrir(CHAVE_PALAVRAS, memoria)).map(([nome, p]) => {
+      const dia = numero(p?.dia);
+      // Antes o jogo contava acertos do mesmo dia: sem o dia guardado, só um está provado.
+      const acertos = Math.min(numero(p?.acertos), dia ? ESPERA.length - 1 : 1);
+      return [nome, { acertos, proxima: numero(p?.proxima), figurinha: p?.figurinha === true, dia }];
+    }),
   );
 }
 
 // Devolve true quando a criança acaba de ganhar a figurinha. Quem ganhou não perde.
 export function registrarPalavra(nome, semErro, hoje = diaDeHoje(), memoria) {
   const palavras = lerPalavras(memoria);
-  const antes = palavras[nome] ?? { acertos: 0, figurinha: false };
+  const antes = palavras[nome] ?? { acertos: 0, figurinha: false, dia: 0 };
+  if (semErro && antes.dia === hoje) return false; // hoje já contou
   const acertos = semErro ? Math.min(antes.acertos + 1, ESPERA.length - 1) : 0;
   const figurinha = antes.figurinha || acertos >= PARA_FIGURINHA;
-  palavras[nome] = { acertos, proxima: hoje + ESPERA[acertos], figurinha };
+  palavras[nome] = { acertos, proxima: hoje + ESPERA[acertos], figurinha, dia: semErro ? hoje : 0 };
   guardar(CHAVE_PALAVRAS, palavras, memoria);
   return figurinha && !antes.figurinha;
 }

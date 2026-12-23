@@ -26,6 +26,12 @@ export const ILHAS = [
       { jogo: 'tracar', itens: letras('O C U J Q') },
       { jogo: 'tracar', itens: letras('D P B R G S') },
       { jogo: 'tracar', itens: letras('X Z K W Y') },
+      // as minúsculas, por movimento: hastes, redondas, arcos, barrigas e as que mudam de lado
+      { jogo: 'tracar', itens: letras('l i t j f') },
+      { jogo: 'tracar', itens: letras('c o a d g q') },
+      { jogo: 'tracar', itens: letras('n m h r u') },
+      { jogo: 'tracar', itens: letras('b p k v w') },
+      { jogo: 'tracar', itens: letras('e s x y z') },
     ],
   },
   {
@@ -101,9 +107,18 @@ export function faseAberta(fase, estrelas) {
   return fase.numero === 1 || estrelas[anterior] > 0;
 }
 
-// Onde a Bianca espera: a primeira fase ainda não terminada.
-export function faseAtual(estrelas) {
-  return [...FASES.values()].find((f) => !estrelas[f.id]) ?? null;
+// Um palpite para o primeiro dia, pela série em que a criança costuma estar. Todas as ilhas
+// continuam abertas.
+const comecoPorIdade = (idade) =>
+  ({ 7: 'silabas', 8: 'palavras', 9: 'frases' })[idade] ?? (idade > 9 ? 'historias' : 'letras');
+
+// Onde a Bianca espera: a primeira fase por fazer depois da última feita. Quem começou por
+// outra ilha, ou já estava longe quando entraram fases novas, não é puxado para trás.
+export function faseAtual(estrelas, idade = null) {
+  const todas = [...FASES.values()];
+  if (!todas.some((f) => estrelas[f.id])) return FASES.get(`fase-${comecoPorIdade(idade)}-1`);
+  const depois = todas.slice(todas.findLastIndex((f) => estrelas[f.id]) + 1);
+  return [...depois, ...todas].find((f) => !estrelas[f.id]) ?? null;
 }
 
 export function estrelasDaRodada(acertos, total) {

@@ -33,6 +33,26 @@
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
 
+    <section data-tela="perfil" class="texto" hidden>
+      <a class="discreto" href="#inicio">Voltar</a>
+      <h1 tabindex="-1">Antes de jogar</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="perfil" aria-label="Ouvir o recado"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <form data-perfil="formulario">
+        <p><strong>Responsável: quantos anos a criança tem?</strong></p>
+        <div class="limites idades" data-perfil="idades" role="group" aria-label="Idade da criança"></div>
+        <p>A idade fica só neste aparelho e serve para sugerir por onde começar. O jogo já vem com 15 minutos por dia, e você muda isso em "Para os responsáveis".</p>
+        <p><label for="conta-perfil">Para confirmar que é um adulto, responda: <b data-perfil="conta"></b></label></p>
+        <div class="folha-escolha">
+          <input id="conta-perfil" class="resposta-da-conta" data-perfil="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
+          <button type="submit">Começar</button>
+        </div>
+        <p data-perfil="recado" role="status"></p>
+      </form>
+    </section>
+
     <section data-tela="mapa" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Mapa das ilhas</h1>
@@ -64,50 +84,51 @@
         <button type="button" class="capivara" data-falar="instrucao-jogos" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Qual jogo você quer jogar?</p>
       </div>
+      <a class="aprendidas" href="#album" data-aprendidas></a>
       <ol class="jogos">
         <li class="verde">
           <img src="img/fig-abelha.svg" alt="">
-          <div><h2>Caça ao som</h2><p>Ache o mesmo som.</p><p data-estrelas="cacar"></p></div>
+          <div><h2>Caça ao som</h2><p>Ache o mesmo som.</p></div>
           <a class="botao" href="#cacar" aria-label="Jogar Caça ao som">Jogar</a>
         </li>
         <li class="coral">
           <img src="img/fig-abacaxi.svg" alt="">
-          <div><h2>Trace a letra</h2><p>Escreva com o dedo.</p><p data-estrelas="tracar"></p></div>
+          <div><h2>Trace a letra</h2><p>Escreva com o dedo.</p></div>
           <a class="botao" href="#tracar" aria-label="Jogar Trace a letra">Jogar</a>
         </li>
         <li class="amarelo">
           <img src="img/fig-bola.svg" alt="">
-          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p><p data-estrelas="montar"></p></div>
+          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p></div>
           <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
         </li>
         <li class="verde">
           <img src="img/fig-pato.svg" alt="">
-          <div><h2>Troca-sílaba</h2><p>Mude a palavra.</p><p data-estrelas="trocar"></p></div>
+          <div><h2>Troca-sílaba</h2><p>Mude a palavra.</p></div>
           <a class="botao" href="#trocar" aria-label="Jogar Troca-sílaba">Jogar</a>
         </li>
         <li class="coral">
           <img src="img/fig-lapis.svg" alt="">
-          <div><h2>Ditado mágico</h2><p>Ouça e escreva.</p><p data-estrelas="ditar"></p></div>
+          <div><h2>Ditado mágico</h2><p>Ouça e escreva.</p></div>
           <a class="botao" href="#ditar" aria-label="Jogar Ditado mágico">Jogar</a>
         </li>
         <li class="amarelo">
           <img src="img/fig-gato.svg" alt="">
-          <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p><p data-estrelas="ler"></p></div>
+          <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p></div>
           <a class="botao" href="#ler" aria-label="Jogar Leia e escolha">Jogar</a>
         </li>
         <li class="verde">
           <img src="img/fig-sapo.svg" alt="">
-          <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
+          <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p></div>
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
         <li class="coral">
           <img src="img/fig-livro.svg" alt="">
-          <div><h2>Historinhas</h2><p>Leia e responda.</p><p data-estrelas="historia"></p></div>
+          <div><h2>Historinhas</h2><p>Leia e responda.</p></div>
           <a class="botao" href="#historia" aria-label="Ler Historinhas">Ler</a>
         </li>
         <li class="amarelo">
           <img src="img/microfone.svg" alt="">
-          <div><h2>Fale comigo</h2><p>Leia em voz alta.</p><p data-estrelas="voz"></p></div>
+          <div><h2>Fale comigo</h2><p>Leia em voz alta.</p></div>
           <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
         </li>
       </ol>
@@ -306,7 +327,7 @@
         <p>Esta parte é para adultos. Para entrar, responda à conta.</p>
         <p><label for="conta-adulto" data-adulto="conta"></label></p>
         <div class="folha-escolha">
-          <input id="conta-adulto" data-adulto="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
+          <input id="conta-adulto" class="resposta-da-conta" data-adulto="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
           <button type="submit">Entrar</button>
         </div>
         <p data-adulto="recado" role="status"></p>
@@ -323,16 +344,20 @@
         </details>
 
         <h2>Jogadores</h2>
-        <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem o próprio progresso.</p>
+        <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>
         <ul class="jogadores" data-adulto="jogadores"></ul>
         <button type="button" data-adulto="acrescentar">Acrescentar jogador</button>
         <div data-adulto="bichos" hidden></div>
 
         <h2>Pausa combinada</h2>
-        <p>Escolha quanto tempo cada criança joga por dia. A Bianca se despede no fim da rodada, sem interromper.</p>
+        <p>O jogo já vem com 15 minutos por dia. Escolha quanto tempo cada criança joga: a Bianca se despede no fim da rodada, sem interromper. O tempo para de contar depois de um minuto sem toque.</p>
         <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
         <p data-adulto="hoje"></p>
         <button type="button" data-adulto="mais"></button>
+
+        <h2>Para ler melhor</h2>
+        <p data-adulto="leitura-de-quem" hidden></p>
+        <div data-adulto="leitura"></div>
 
         <h2>Fale comigo</h2>
         <p>Neste jogo a criança lê uma frase em voz alta, grava e se ouve. A gravação não é guardada nem enviada: ela some quando a criança passa para outra frase ou sai do jogo.</p>
@@ -340,11 +365,18 @@
         <button type="button" data-adulto="voz"></button>
         <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
 
-        <div data-imprime>
-          <h2>Atividades no papel</h2>
-          <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
-          <p><a href="#folhas">Folhas para imprimir</a></p>
+        <h2>Atividades no papel</h2>
+        <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
+        <p><a href="#folhas">Folhas para imprimir</a></p>
+
+        <h2>Levar o progresso</h2>
+        <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém.</p>
+        <div class="limites">
+          <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
+          <button type="button" data-adulto="copia-abrir">Abrir uma cópia</button>
         </div>
+        <p data-adulto="copia-recado" role="status"></p>
+        <button type="button" data-adulto="copia-usar" hidden>Usar esta cópia</button>
       </div>
       <h2>Sobre o jogo</h2>
       <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças. O progresso fica só neste aparelho.</p>

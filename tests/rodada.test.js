@@ -32,12 +32,16 @@ test('no máximo dois itens voltam', () => {
 
 test('a rodada conta a figurinha ganha', () => {
   const m = memoria();
+  const acertosAntes = (n) => m.setItem('pea-palavras', JSON.stringify({ a: { acertos: n, proxima: 5, dia: 4 } }));
   const jogar = () => {
     const r = criarRodada({ jogo: 'ler', itens: ['a'], nomeDe }, m);
     r.concluir(true);
     return r.terminar().novas;
   };
-  assert.deepEqual([jogar(), jogar(), jogar()], [[], ['a'], []]);
+  acertosAntes(1);
+  assert.deepEqual(jogar(), []);
+  acertosAntes(2);
+  assert.deepEqual([jogar(), jogar()], [['a'], []]);
 });
 
 test('escolhe primeiro o que foi errado, depois o que nunca foi visto, por fim o que já sabe', () => {
@@ -60,4 +64,10 @@ test('jogo que não treina leitura conta a rodada, mas não dá figurinha', () =
   assert.equal(rodada.terminar().estrelas, 3);
   assert.equal(dados.has('pea-palavras'), false);
   assert.equal(JSON.parse(dados.get('pea-progresso')).cacar.rodadas, 1);
+});
+
+test('item que não treina palavra nenhuma não aparece no fim', () => {
+  const r = criarRodada({ jogo: 'historia', itens: ['a', 'b'], nomeDe: (x) => (x === 'a' ? 'a' : null), treina: false }, memoria());
+  do r.concluir(true); while (r.avancar());
+  assert.deepEqual(r.terminar().nomes, ['a']);
 });
