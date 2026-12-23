@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { abrirCopia, fazerCopia, usarCopia } from '../js/copia.js';
 import { acrescentarJogador, lerJogadores, memoriaDe } from '../js/jogadores.js';
+import { guardarLivro, lerEstante } from '../js/estante.js';
+import { cumprirMissao, lerMissoes } from '../js/missoes.js';
 import { guardarLimite, lerLimite } from '../js/pausa.js';
 import { lerPalavras, registrarPalavra } from '../js/progresso.js';
 
@@ -32,8 +34,19 @@ test('o progresso de todos os jogadores vai para outro aparelho', () => {
   assert.equal(lerLimite(novo), 20);
 });
 
+test('a estante e as missões vão junto', () => {
+  const antigo = memoria();
+  const desenho = [{ cor: 1, pontos: '10,10 20,20' }];
+  guardarLivro({ titulo: 'A lagoa', com: 'familia', desenho }, 100, memoriaDe(2, antigo));
+  cumprirMissao(100, memoriaDe(2, antigo));
+  const novo = memoria();
+  usarCopia(abrirCopia(fazerCopia(antigo)), novo);
+  assert.equal(lerEstante(memoriaDe(2, novo)).livros[0].titulo, 'A lagoa');
+  assert.equal(lerMissoes(memoriaDe(2, novo)).feitas, 1);
+});
+
 test('o microfone e o tempo de hoje não vão na cópia', () => {
-  const m = memoria({ 'pea-voz': 'sim', 'pea-tempo': '{"dia":1}', 'pea-tempo-2': '{"dia":1}', 'outro-site': 'x', 'pea-fases': '{}' });
+  const m = memoria({ 'pea-voz': 'sim', 'pea-tempo': '{"dia":1}', 'pea-tempo-2': '{"dia":1}', 'pea-hora': '{}', 'outro-site': 'x', 'pea-fases': '{}' });
   assert.deepEqual(Object.keys(abrirCopia(fazerCopia(m))), ['pea-fases']);
 });
 

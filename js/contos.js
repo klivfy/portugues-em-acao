@@ -4,13 +4,15 @@
 //
 // perguntas: sobre um fato; toda resposta é uma palavra de js/conteudo.js, e cada leitura traz
 // uma delas. porque: a resposta é uma frase, e nem sempre está escrita na história. ordem: as
-// páginas (a primeira é 0) que a criança põe em ordem.
+// páginas (a primeira é 0) que a criança põe em ordem. capa: a página que ilustra a capa do
+// livrinho de dobrar.
 //
 // cena: [desenho, esquerda, base, largura, efeito], em porcentagem do quadro. O desenho é um
 // arquivo de img/. Efeitos: 'vira' (espelha), 'tomba' (de cabeça para baixo), 'inclina'.
 export const CONTOS = [
   {
     titulo: 'O ovo da galinha',
+    capa: 1,
     paginas: [
       { texto: 'A galinha fez um ninho.', fundo: 'campo', cena: [['cena-ninho', 14, 2, 32], ['fig-galinha', 48, 6, 36]] },
       { texto: 'No ninho tem um ovo grande.', fundo: 'campo', cena: [['fig-ovo', 39, 25, 23], ['cena-ninho', 31, 2, 38]] },
@@ -27,6 +29,7 @@ export const CONTOS = [
   },
   {
     titulo: 'O bolo da Bianca',
+    capa: 1,
     paginas: [
       { texto: 'Bianca fez um bolo de banana.', fundo: 'sala', cena: [['capivara-feliz', 8, 5, 38], ['fig-mesa', 54, 3, 38], ['fig-bolo', 63, 38, 21], ['fig-banana', 86, 8, 12]] },
       { texto: 'Ela pôs o bolo na janela.', fundo: 'sala', cena: [['fig-janela', 50, 20, 46], ['fig-bolo', 61, 28, 23], ['capivara-oi', 8, 5, 38]] },
@@ -43,6 +46,7 @@ export const CONTOS = [
   },
   {
     titulo: 'O barco do rato',
+    capa: 1,
     paginas: [
       { texto: 'O rato fez um barco com uma folha.', fundo: 'rio', cena: [['fig-rato', 14, 14, 32], ['fig-folha', 54, 14, 30]] },
       { texto: 'Ele foi passear no rio.', fundo: 'rio', cena: [['fig-rato', 38, 24, 25], ['cena-barco', 30, 0, 42]] },
@@ -59,6 +63,7 @@ export const CONTOS = [
   },
   {
     titulo: 'A estrela no lago',
+    capa: 0,
     paginas: [
       { texto: 'De noite, o sapo viu uma estrela no lago.', fundo: 'noite', cena: [['fig-sapo', 6, 24, 27], ['fig-estrela', 50, 6, 20]] },
       { texto: 'Ele pulou na água para pegar a estrela.', fundo: 'noite', cena: [['fig-sapo', 28, 34, 27, 'inclina'], ['fig-estrela', 56, 6, 20]] },
@@ -75,6 +80,7 @@ export const CONTOS = [
   },
   {
     titulo: 'A chave do leão',
+    capa: 0,
     paginas: [
       { texto: 'O leão morava em um castelo. Um dia, ele perdeu a chave.', fundo: 'campo', cena: [['fig-castelo', 44, 14, 48], ['fig-leao', 10, 4, 34]] },
       { texto: 'Ele procurou na mala, na mesa e até na cama. Nada!', fundo: 'castelo', cena: [['fig-cama', 62, 14, 34], ['fig-mesa', 34, 10, 28], ['fig-mala', 2, 2, 22], ['fig-leao', 18, 22, 26]] },
@@ -91,6 +97,7 @@ export const CONTOS = [
   },
   {
     titulo: 'O foguete do macaco',
+    capa: 1,
     paginas: [
       { texto: 'O macaco queria conhecer a lua. Ele achou uma caixa e teve uma ideia.', fundo: 'quarto', cena: [['fig-macaco', 12, 6, 34], ['cena-caixa', 52, 4, 32]] },
       { texto: 'Três, dois, um! A caixa virou um foguete e subiu.', fundo: 'espaco', cena: [['fig-foguete', 34, 12, 40, 'inclina'], ['cena-terra', 4, 0, 24]] },

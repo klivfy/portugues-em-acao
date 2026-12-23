@@ -64,6 +64,11 @@
         <a class="atalho verde" href="#album">Meu álbum <span data-figurinhas></span></a>
         <a class="atalho amarelo" href="#jogos">Jogo livre</a>
       </nav>
+      <nav class="atalhos papel" aria-label="Longe da tela">
+        <a class="atalho" href="#livro"><img src="img/fig-livro.svg" alt="">Hora do livro</a>
+        <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
+        <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
+      </nav>
       <ol class="ilhas" data-ilhas></ol>
     </section>
 
@@ -294,6 +299,100 @@
       </div>
     </section>
 
+    <section data-tela="livro" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Hora do livro</h1>
+      <div class="mascote" data-livro="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-livro" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-livro="escolha">
+        <p class="contador" id="quanto-tempo">Quanto tempo vamos ler?</p>
+        <div data-livro="minutos" class="opcoes tempos" role="group" aria-labelledby="quanto-tempo"></div>
+        <button type="button" class="botao" data-livro="comecar">Começar</button>
+        <p>Depois, deixe o aparelho de lado. Eu aviso quando o tempo acabar.</p>
+      </div>
+      <div data-livro="lendo" class="lendo" hidden>
+        <img src="img/capivara-livro.svg" alt="A Bianca está lendo o livro dela">
+        <p tabindex="-1" data-livro="recado">Boa leitura!</p>
+        <button type="button" data-livro="parar">Terminei de ler</button>
+      </div>
+      <div data-livro="fim" hidden>
+        <p class="frase" tabindex="-1" data-livro="pergunta">Você gostou do livro?</p>
+        <div data-livro="respostas" class="opcoes respostas" role="group" aria-label="Respostas"></div>
+        <div data-livro="depois" hidden>
+          <a class="botao" href="#estante">Guardar na estante</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-tela="missao" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Missão de hoje</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-missao" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <p data-missao="texto" class="frase"></p>
+      <div class="ajudas">
+        <button type="button" data-missao="ouvir">Ouvir a missão</button>
+        <button type="button" data-missao="fiz">Já fiz!</button>
+      </div>
+      <p>Amanhã tem outra. Se esta não der hoje, tudo bem!</p>
+    </section>
+
+    <section data-tela="estante" hidden>
+      <a class="discreto" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Minha estante</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-estante" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-estante="vista">
+        <button type="button" class="botao" data-estante="novo">Guardar um livro</button>
+        <ul data-estante="livros" class="estante"></ul>
+        <h2>Minhas visitas à biblioteca</h2>
+        <div data-estante="visitas" class="carimbos"></div>
+        <button type="button" data-estante="carimbar">Fui à biblioteca hoje!</button>
+        <h2>Faça o seu livro</h2>
+        <p>As historinhas do jogo viram livrinhos de papel, para dobrar e colorir.</p>
+        <p><a class="atalho verde" href="#livrinho">Livrinhos de dobrar</a></p>
+      </div>
+      <form data-estante="formulario" hidden>
+        <p><label for="titulo-do-livro">Copie da capa o nome do livro:</label></p>
+        <input id="titulo-do-livro" class="titulo-do-livro" data-estante="titulo" autocomplete="off" autocapitalize="sentences" maxlength="60">
+        <p id="com-quem">Com quem você leu?</p>
+        <div data-estante="companhias" class="limites" role="group" aria-labelledby="com-quem"></div>
+        <p id="parte-preferida">Desenhe a parte de que você mais gostou:</p>
+        <div data-estante="papel" class="papel-de-desenho" role="img" aria-labelledby="parte-preferida"></div>
+        <div data-estante="cores" class="cores" role="group" aria-label="Lápis de cor"></div>
+        <p data-estante="recado" role="status"></p>
+        <div class="limites">
+          <button type="submit" class="avancar">Guardar</button>
+          <button type="button" data-estante="desistir">Voltar para a estante</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-tela="livrinho" hidden>
+      <a class="discreto voltar" href="#estante">Voltar</a>
+      <h1 tabindex="-1">Livrinhos de dobrar</h1>
+      <p>Chame um adulto para imprimir. Uma folha A4 vira um livro de oito páginas, para colorir e guardar.</p>
+      <p><label for="qual-livrinho">Qual história você quer?</label></p>
+      <div class="folha-escolha">
+        <select id="qual-livrinho" data-livrinho="escolha"></select>
+        <button type="button" data-livrinho="imprimir">Imprimir</button>
+      </div>
+      <p>Na impressora, escolha o tamanho real (100%), sem ajustar à página.</p>
+      <ol class="dobras">
+        <li><img src="img/dobra-1.svg" alt="">Dobre em oito partes, vinque bem e abra.</li>
+        <li><img src="img/dobra-2.svg" alt="">Dobre ao meio, juntando os lados mais curtos. Corte na linha da tesoura.</li>
+        <li><img src="img/dobra-3.svg" alt="">Abra e dobre ao comprido, com os desenhos para fora.</li>
+        <li><img src="img/dobra-4.svg" alt="">Empurre as pontas até o meio abrir em cruz. Feche com a capa na frente.</li>
+      </ol>
+      <div class="folha livrinho" data-livrinho="folha"></div>
+    </section>
+
     <section data-tela="fim" class="montar" hidden>
       <h1 tabindex="-1">Parabéns!</h1>
       <div class="mascote">
@@ -307,6 +406,8 @@
       <p class="depois">
         <button type="button" data-fim="outra">Jogar de novo</button>
         <a class="discreto" data-fim="album" href="#album">Ver o álbum</a>
+        <a class="discreto" data-fim="livrinho" href="#livrinho">Fazer o livrinho</a>
+        <a class="discreto" href="#livro">Hora do livro</a>
       </p>
     </section>
 
@@ -314,9 +415,13 @@
       <h1 tabindex="-1">Hora da pausa!</h1>
       <div class="mascote grande">
         <button type="button" class="capivara" data-falar="pausa" aria-label="Ouvir o recado"><img src="img/capivara-oi.svg" alt=""></button>
-        <p class="balao" role="status">Você já jogou bastante hoje. Agora vá brincar, e a gente se vê amanhã!</p>
+        <p class="balao" role="status">Você já jogou bastante hoje. Que tal ler um livro? A gente se vê amanhã!</p>
       </div>
-      <a class="botao" href="#album">Ver o álbum</a>
+      <a class="botao" href="#livro">Hora do livro</a>
+      <nav class="atalhos papel" aria-label="Longe da tela">
+        <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
+        <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
+      </nav>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
 
@@ -355,6 +460,11 @@
         <p data-adulto="hoje"></p>
         <button type="button" data-adulto="mais"></button>
 
+        <h2>Leitura no papel</h2>
+        <ul data-adulto="papel"></ul>
+        <p>Deixe os livros à vista e ao alcance da criança, e leia o seu perto dela. Se ela não quiser ler hoje, tudo bem: aqui a leitura é um convite e não vale ponto.</p>
+        <div data-adulto="apagar-estante"></div>
+
         <h2>Para ler melhor</h2>
         <p data-adulto="leitura-de-quem" hidden></p>
         <div data-adulto="leitura"></div>
@@ -368,6 +478,8 @@
         <h2>Atividades no papel</h2>
         <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
         <p><a href="#folhas">Folhas para imprimir</a></p>
+        <p>As historinhas do jogo em livros de oito páginas, feitos com uma folha só.</p>
+        <p><a href="#livrinho">Livrinhos de dobrar</a></p>
 
         <h2>Levar o progresso</h2>
         <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém.</p>

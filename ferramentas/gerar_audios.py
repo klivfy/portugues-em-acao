@@ -2,7 +2,8 @@
 
 Usa a voz "Carla - Children's Story Narrator", do ElevenLabs. Precisa de ffmpeg, numpy, um
 plano pago do ElevenLabs e a chave em ELEVENLABS_API_KEY (nunca a grave no repositório).
-Rode ao acrescentar palavras em js/conteudo.js frases em js/frases.js ou historinhas em js/contos.js, com os nomes dos arquivos novos:
+Rode ao acrescentar palavras em js/conteudo.js, frases em js/frases.js, missões em js/missoes.js
+ou historinhas em js/contos.js, com os nomes dos arquivos novos:
 
     python ferramentas/gerar_audios.py [nomes...]
 
@@ -55,7 +56,12 @@ FRASES = {
     "fim-voz": "Você leu em voz alta!",
     "perfil": "Chame um adulto para começar!",
     "quem-joga": "Quem vai jogar? Toque no seu bichinho!",
-    "pausa": "Hora da pausa! Você já jogou bastante hoje. Agora vá brincar, e a gente se vê amanhã!",
+    "pausa": "Hora da pausa! Você já jogou bastante hoje. Que tal ler um livro? A gente se vê amanhã!",
+    "instrucao-livro": "Pegue um livro de verdade! Eu leio o meu, e você lê o seu.",
+    "fim-livro": "Que leitura boa! Você gostou do livro?",
+    "instrucao-missao": "Missão de hoje! Faça longe da tela.",
+    "missao-feita": "Que legal! Conte para alguém como foi.",
+    "instrucao-estante": "Esta é a sua estante! Guarde aqui os livros que você leu.",
     "instrucao-jogos": "Qual jogo você quer jogar?",
     "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
     "instrucao-cacar": "Ouça a palavra. Depois, toque nas figuras que começam com o mesmo som!",
@@ -126,6 +132,8 @@ def falas():
         textos[arquivo] = frase.replace("___", certa)
     for arquivo, frase in re.findall(r"\['(frase-\w+)', '([^']+)'\]", frases):
         textos[arquivo] = frase
+    missoes = (RAIZ / "js" / "missoes.js").read_text(encoding="utf-8")
+    textos.update(re.findall(r"\['(missao-\d+)', '([^']+)'", missoes))
     contos = (RAIZ / "js" / "contos.js").read_text(encoding="utf-8")
     for n, conto in enumerate(contos.split("titulo: '")[1:], 1):
         textos[f"historia-{n}"] = conto.split("'")[0] + "."

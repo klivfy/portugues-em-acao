@@ -262,7 +262,7 @@ el('ouvir-pergunta').addEventListener('click', async () => {
 });
 el('reler').addEventListener('click', () => virar(0));
 el('proxima').addEventListener('click', () => {
-  if (resultado) mostrarFim(resultado);
+  if (resultado) mostrarFim(resultado, conto);
   else if (rodada.avancar()) abrirPergunta();
   else abrirFavorita();
 });
