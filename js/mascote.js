@@ -1,4 +1,4 @@
-// A capivara: mostra o recado no balão e reage ao que a criança faz.
+// Bianca, a capivara: mostra o recado no balão e reage ao que a criança faz.
 const PULO = [{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }];
 const BALANCO = [{ rotate: '0deg' }, { rotate: '-5deg' }, { rotate: '5deg' }, { rotate: '0deg' }];
 const CORES = ['var(--amarelo)', 'var(--coral)', 'var(--verde)', 'var(--tinta)'];
