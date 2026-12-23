@@ -12,6 +12,7 @@ const JOGO_LIVRE = {
   tracar: ['Você traçou 5 letras!', 'fim-tracar'],
   ditar: ['Você escreveu 5 palavras!', 'fim-ditar'],
   trocar: ['Você trocou 5 palavras!', 'fim-trocar'],
+  historia: ['Você leu uma historinha!', 'fim-historia'],
   voz: ['Você leu em voz alta!', 'fim-voz'],
   ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
   completar: ['Você completou 5 frases!', 'fim-completar'],

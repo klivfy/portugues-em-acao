@@ -1,12 +1,14 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
-const CACHE = 'pea-v7';
+const CACHE = 'pea-v8';
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
     (async () => {
       const arquivos = await (await fetch('offline.json', { cache: 'no-cache' })).json();
       const cache = await caches.open(CACHE);
-      await cache.addAll(['./', ...arquivos].map((a) => new Request(a, { cache: 'no-cache' })));
+      // As historinhas entram aos poucos, quando a criança abre cada uma.
+      const agora = arquivos.filter((a) => !a.startsWith('historias/'));
+      await cache.addAll(['./', ...agora].map((a) => new Request(a, { cache: 'no-cache' })));
       await self.skipWaiting();
     })(),
   );

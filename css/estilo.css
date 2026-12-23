@@ -200,13 +200,9 @@ address { font-style: normal; line-height: 1.6; }
 .ilha:not(:last-child)::after { content: ""; position: absolute; bottom: -1.5rem; left: 72%; width: 5rem; height: 4rem; border: solid 0 #fff; border-style: dashed; border-width: 0 0 0.4rem 0.4rem; border-radius: 0 0 0 4rem; }
 .ilha:nth-child(even):not(:last-child)::after { left: auto; right: 72%; border-width: 0 0.4rem 0.4rem 0; border-radius: 0 0 4rem 0; }
 .ilha h2 { position: relative; z-index: 1; }
-.ilha .desenho { position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; }
+.ilha .desenho { position: relative; }
 .ilha .terra { display: block; width: 100%; aspect-ratio: 260 / 190; }
 .ilha .aqui { position: absolute; width: 34%; right: -4%; bottom: 14%; }
-.em-breve { width: min(12rem, 58%); }
-.em-breve .terra { filter: grayscale(0.8); opacity: 0.55; }
-.em-breve .nuvem { position: absolute; width: 74%; left: 13%; top: 30%; }
-.em-breve p { margin: 0; }
 .fases { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
 .fase { flex: 0 1 calc(25% - 0.4rem); max-width: 4rem; min-width: 0; padding: 0.3rem 0.15rem 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; color: var(--tinta); text-decoration: none; font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.3rem 0 var(--tinta); }
 .fase:active { transform: translateY(0.2rem); box-shadow: 0 0.1rem 0 var(--tinta); }
@@ -323,6 +319,48 @@ address { font-style: normal; line-height: 1.6; }
   main { width: auto; max-width: none; padding: 0; }
   .folha { padding: 0; border: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .folha-cobrir { font-size: 34pt; }
+}
+
+/* historinhas */
+.cena { position: relative; aspect-ratio: 3 / 2; width: min(100%, 78dvh); margin: 0 auto; overflow: hidden; background: center / cover no-repeat; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.cena img { position: absolute; aspect-ratio: 1; }
+.cena .vira { scale: -1 1; }
+.cena .tomba { rotate: 180deg; }
+.cena .inclina { rotate: 14deg; }
+.historinha { font-size: clamp(1.35rem, 5.6vw, 1.9rem); font-weight: 700; line-height: 1.45; margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.historinha:focus, .frase:focus { outline: none; }
+.historinha span { border-radius: 0.3rem; box-shadow: 0 0 0 0.12em transparent; }
+.historinha .falando { background: var(--amarelo); box-shadow: 0 0 0 0.12em var(--amarelo); }
+.paginas { display: flex; justify-content: center; gap: 0.6rem; }
+.paginas button { flex: 0 1 auto; padding-inline: 0.8rem; }
+.paginas button:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+.paginas .avancar { background: var(--tinta); color: #fff; box-shadow: 0 0.35rem 0 #0f2257; }
+.ajudas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+@media (max-height: 800px) and (orientation: portrait) {
+  .cena { width: min(100%, 42dvh); }
+}
+@media (max-width: 360px) {
+  .paginas { gap: 0.4rem; }
+  .paginas button { padding-inline: 0.45rem; font-size: 1rem; }
+  .historinha { font-size: 1.2rem; margin: 0.5rem 0; }
+}
+@media (max-height: 800px) and (orientation: landscape) {
+  [data-historia="leitura"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; padding-top: 0.75rem; }
+  .cena { grid-column: 1; grid-row: 1 / span 3; width: min(100%, 100dvh); }
+  [data-historia="leitura"] .contador { grid-column: 2; }
+  .historinha { font-size: 1.25rem; }
+  .paginas { gap: 0.4rem; }
+  .paginas button { padding-inline: 0.35rem; font-size: 0.95rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  [data-historia="leitura"] { padding-top: 0.25rem; }
+  .historinha { font-size: 1.1rem; line-height: 1.35; margin: 0 0 0.5rem; }
+  [data-historia="leitura"] .contador { margin: 0 0 0.25rem; }
+  .paginas button { padding-inline: 0.6rem; font-size: 1rem; }
+  [data-historia="perguntas"] { padding-top: 0.5rem; }
+  [data-historia="perguntas"] .contador { display: none; }
+  [data-historia="perguntas"] .frase { margin: 0.5rem 0; }
 }
 
 /* jogadores, painel e pausa */

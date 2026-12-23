@@ -1,13 +1,14 @@
-"""Gera os áudios de narração em audio/. O jogo não depende deste script: só dos .mp3.
+"""Gera os áudios de narração em audio/ e, das historinhas, em historias/. O jogo não depende deste script: só dos .mp3.
 
 Usa a voz "Carla - Children's Story Narrator", do ElevenLabs. Precisa de ffmpeg, numpy, um
 plano pago do ElevenLabs e a chave em ELEVENLABS_API_KEY (nunca a grave no repositório).
-Rode ao acrescentar palavras em js/conteudo.js ou frases em js/frases.js, com os nomes dos arquivos novos:
+Rode ao acrescentar palavras em js/conteudo.js frases em js/frases.js ou historinhas em js/contos.js, com os nomes dos arquivos novos:
 
     python ferramentas/gerar_audios.py [nomes...]
 
 Sem nomes, regrava tudo. Cada gravação sai um pouco diferente: ouça antes de publicar.
 """
+import base64
 import json
 import os
 import re
@@ -35,6 +36,8 @@ FRASES = {
     "fim-tracar": "Você traçou cinco letras!",
     "fim-ditar": "Você escreveu cinco palavras!",
     "volte-bolinha": "Volte para a bolinha!",
+    "fim-historia": "Você leu uma historinha!",
+    "reler": "Não foi. Você pode reler a história!",
     "fim-cacar": "Você achou os sons!",
     "fim-trocar": "Você trocou cinco palavras!",
     "outro-som": "Esta começa com outro som.",
@@ -54,12 +57,12 @@ FRASES = {
     "instrucao-cacar": "Ouça a palavra. Depois, toque nas figuras que começam com o mesmo som!",
     "instrucao-tracar": "Comece na bolinha e siga a seta com o dedo!",
     "instrucao-ditar": "Ouça a palavra e escreva, letra por letra!",
+    "instrucao-historia": "Hora da história! Leia a página. Se quiser ajuda, toque em Ouvir.",
     "instrucao-trocar": "Troque um pedaço da palavra, para ela combinar com a figura!",
     "instrucao-ler": "Leia a frase e toque na figura certa.",
     "instrucao-completar": "Leia a frase e toque na palavra que falta.",
     "instrucao-mapa": "Para onde vamos hoje? Toque em um número!",
     "instrucao-album": "Este é o seu álbum! Toque em uma figurinha para ouvir.",
-    "em-breve": "Esta ilha ainda está sendo construída. Volte depois!",
     "fase-trancada": "Termine a fase anterior primeiro!",
     "rever": "Vamos rever esta palavra!",
     "fim-fase": "Você terminou a fase!",
@@ -119,21 +122,34 @@ def falas():
         textos[arquivo] = frase.replace("___", certa)
     for arquivo, frase in re.findall(r"\['(frase-\w+)', '([^']+)'\]", frases):
         textos[arquivo] = frase
+    contos = (RAIZ / "js" / "contos.js").read_text(encoding="utf-8")
+    for n, conto in enumerate(contos.split("titulo: '")[1:], 1):
+        textos[f"historia-{n}"] = conto.split("'")[0] + "."
+        for i, pagina in enumerate(re.findall(r"texto: '([^']+)'", conto), 1):
+            textos[f"historia-{n}-{i}"] = pagina
+        for i, pergunta in enumerate(re.findall(r"frase: '([^']+)'", conto), 1):
+            textos[f"historia-{n}-p{i}"] = pergunta
     return textos
 
 
 def sintetizar(texto):
+    """Devolve o som e o segundo em que cada palavra começa."""
     pedido = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{VOZ}?output_format=pcm_{TAXA}",
+        f"https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=pcm_{TAXA}",
         json.dumps({"text": texto, "model_id": "eleven_v3", "language_code": "pt"}).encode(),
         {"Content-Type": "application/json", "xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
     )
     with urllib.request.urlopen(pedido, timeout=60) as resposta:
-        return np.frombuffer(resposta.read(), "<i2").astype(np.float32) / 32768
+        dados = json.load(resposta)
+    audio = np.frombuffer(base64.b64decode(dados["audio_base64"]), "<i2").astype(np.float32) / 32768
+    letras = dados["alignment"]["characters"]
+    segundos = dados["alignment"]["character_start_times_seconds"]
+    comecos = [s for i, s in enumerate(segundos) if letras[i] != " " and (i == 0 or letras[i - 1] == " ")]
+    return audio, comecos
 
 
 def aparar(audio):
-    """Tira o silêncio das pontas, para o som sair logo que a criança toca."""
+    """Tira o silêncio das pontas, para o som sair logo que a criança toca. Devolve o som e quantos segundos saíram do começo."""
     quadro = TAXA // 100
     quadros = audio[: len(audio) // quadro * quadro].reshape(-1, quadro)
     volume = np.sqrt((quadros**2).mean(axis=1))
@@ -143,17 +159,33 @@ def aparar(audio):
     entrada, saida = TAXA // 200, TAXA // 25
     trecho[:entrada] *= np.linspace(0, 1, entrada)
     trecho[-saida:] *= np.linspace(1, 0, saida)
-    return trecho
+    return trecho, inicio / TAXA
 
 
 def gravar(arquivo, audio):
     # Mesmo volume em todos: nível médio da parte falada, sem estourar o pico.
     falado = audio[np.abs(audio) > 0.02]
     audio = audio * min(0.13 / np.sqrt((falado**2).mean()), 0.95 / np.abs(audio).max())
+    pasta = "historias" if re.match(r"historia-\d", arquivo) else "audio"
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(TAXA), "-ac", "1",
-         "-i", "-", "-b:a", "64k", "-map_metadata", "-1", str(RAIZ / "audio" / f"{arquivo}.mp3")],
+         "-i", "-", "-b:a", "64k", "-map_metadata", "-1", str(RAIZ / pasta / f"{arquivo}.mp3")],
         input=audio.astype(np.float32).tobytes(), check=True,
+    )
+
+
+def guardar_tempos(novos):
+    """js/tempos.js: quando começa cada palavra das páginas, para o jogo destacar a que é falada."""
+    destino = RAIZ / "js" / "tempos.js"
+    tempos = {}
+    if destino.exists():
+        tempos = json.loads(destino.read_text(encoding="utf-8").split("TEMPOS = ")[1].rstrip(";\n"))
+    tempos |= novos
+    linhas = ",\n".join(f'  "{k}": {json.dumps(tempos[k])}' for k in sorted(tempos))
+    destino.write_text(
+        "// Gerado por ferramentas/gerar_audios.py: o segundo em que começa cada palavra.\n"
+        f"export const TEMPOS = {{\n{linhas}\n}};\n",
+        encoding="utf-8",
     )
 
 
@@ -164,13 +196,20 @@ def main(*so_estes):
         if not so_estes or arquivo in so_estes:
             arquivos.setdefault(texto, []).append(arquivo)
 
+    tempos = {}
+
     def produzir(texto):
-        audio = aparar(sintetizar(texto))
+        som, comecos = sintetizar(texto)
+        audio, cortado = aparar(som)
         for arquivo in arquivos[texto]:
             gravar(arquivo, audio)
+            if re.fullmatch(r"historia-\d+-\d+", arquivo):
+                tempos[arquivo] = [round(max(c - cortado, 0), 2) for c in comecos]
 
     with ThreadPoolExecutor(2) as executor:
         list(executor.map(produzir, arquivos))
+    if tempos:
+        guardar_tempos(tempos)
 
 
 if __name__ == "__main__":

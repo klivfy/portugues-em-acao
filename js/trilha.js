@@ -2,6 +2,7 @@
 // menos domina.
 import { SONS } from './caca.js';
 import { acharPalavra } from './conteudo.js';
+import { CONTOS } from './contos.js';
 import { COMPLETAR, LER } from './frases.js';
 import { acharLetra } from './letras.js';
 import { trocas } from './troca.js';
@@ -81,7 +82,11 @@ export const ILHAS = [
       { jogo: 'completar', itens: COMPLETAR.slice(6) },
     ],
   },
-  { id: 'historias', nome: 'Ilha das Histórias', fases: [] },
+  {
+    id: 'historias',
+    nome: 'Ilha das Histórias',
+    fases: CONTOS.map((conto) => ({ jogo: 'historia', conto, itens: conto.perguntas })),
+  },
 ].map((ilha) => ({
   ...ilha,
   fases: ilha.fases.map((fase, i) => ({ ...fase, id: `fase-${ilha.id}-${i + 1}`, numero: i + 1, ilha: ilha.nome })),

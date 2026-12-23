@@ -101,6 +101,11 @@
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
         <li class="coral">
+          <img src="img/fig-livro.svg" alt="">
+          <div><h2>Historinhas</h2><p>Leia e responda.</p><p data-estrelas="historia"></p></div>
+          <a class="botao" href="#historia" aria-label="Ler Historinhas">Ler</a>
+        </li>
+        <li class="amarelo">
           <img src="img/microfone.svg" alt="">
           <div><h2>Fale comigo</h2><p>Leia em voz alta.</p><p data-estrelas="voz"></p></div>
           <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
@@ -218,6 +223,35 @@
       </div>
     </section>
 
+    <section data-tela="historia" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Historinhas</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-historia" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-historia="leitura">
+        <p data-historia="contador" class="contador"></p>
+        <div data-historia="cena" class="cena"></div>
+        <p data-historia="texto" class="historinha" tabindex="-1"></p>
+        <div class="paginas">
+          <button type="button" data-historia="anterior">Anterior</button>
+          <button type="button" data-historia="ouvir">Ouvir</button>
+          <button type="button" data-historia="seguinte" class="avancar">Próxima</button>
+        </div>
+      </div>
+      <div data-historia="perguntas" hidden>
+        <p data-historia="qual" class="contador"></p>
+        <p data-historia="frase" class="frase" tabindex="-1"></p>
+        <div data-historia="opcoes" class="opcoes ler" role="group" aria-label="Respostas"></div>
+        <div class="ajudas">
+          <button type="button" data-historia="ouvir-pergunta">Ouvir a pergunta</button>
+          <button type="button" data-historia="reler">Reler a história</button>
+        </div>
+        <button type="button" class="botao" data-historia="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
     <section data-tela="voz" class="montar" hidden>
       <a class="discreto voltar" href="#jogos">Voltar</a>
       <h1 tabindex="-1">Fale comigo</h1>
@@ -315,7 +349,7 @@
       <h2>Sobre o jogo</h2>
       <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças. O progresso fica só neste aparelho.</p>
       <p>A narração já vem gravada no jogo. A voz foi gerada por computador.</p>
-      <p data-so-web>Depois da primeira visita, o jogo funciona sem internet. No menu do navegador, escolha "Instalar" ou "Adicionar à tela inicial".</p>
+      <p data-so-web>Depois da primeira visita, o jogo funciona sem internet. A narração de cada historinha fica guardada quando a criança a abre. No menu do navegador, escolha "Instalar" ou "Adicionar à tela inicial".</p>
       <p><a href="privacidade.html">Política de privacidade</a></p>
       <h2>Desenvolvedora e mantenedora</h2>
       <address>
