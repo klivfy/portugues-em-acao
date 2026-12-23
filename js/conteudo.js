@@ -16,3 +16,6 @@ export const PALAVRAS = [
 
 const porNome = new Map(PALAVRAS.map((p) => [p.palavra.toLowerCase(), p]));
 export const acharPalavra = (nome) => porNome.get(nome.toLowerCase());
+
+const porAudio = new Map(PALAVRAS.map((p) => [p.audio, p]));
+export const acharPalavraPorAudio = (audio) => porAudio.get(audio);

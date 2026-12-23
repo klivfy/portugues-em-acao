@@ -28,12 +28,36 @@
         <button type="button" class="capivara" data-falar="instrucao-inicio" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!</p>
       </div>
-      <a class="botao" href="#jogos">Jogar</a>
+      <a class="botao" href="#mapa">Jogar</a>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
 
-    <section data-tela="jogos" hidden>
+    <section data-tela="mapa" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
+      <h1 tabindex="-1">Mapa das ilhas</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-mapa" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Para onde vamos hoje? Toque em um número!</p>
+      </div>
+      <nav class="atalhos" aria-label="Outros lugares">
+        <a class="atalho verde" href="#album">Meu álbum <span data-figurinhas></span></a>
+        <a class="atalho amarelo" href="#jogos">Jogo livre</a>
+      </nav>
+      <ol class="ilhas" data-ilhas></ol>
+    </section>
+
+    <section data-tela="album" hidden>
+      <a class="discreto" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Meu álbum</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-album" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Toque em uma figurinha para ouvir.</p>
+      </div>
+      <ul class="album" data-album></ul>
+    </section>
+
+    <section data-tela="jogos" hidden>
+      <a class="discreto" href="#mapa">Voltar</a>
       <h1 tabindex="-1">Escolha um jogo</h1>
       <div class="mascote">
         <button type="button" class="capivara" data-falar="instrucao-jogos" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
@@ -59,7 +83,7 @@
     </section>
 
     <section data-tela="montar" class="montar" hidden>
-      <a class="discreto" href="#jogos">Voltar</a>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
       <h1 tabindex="-1">Monte a palavra</h1>
       <div class="mascote">
         <button type="button" class="capivara" data-falar="instrucao-montar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
@@ -75,15 +99,10 @@
         <div data-montar="pecas" class="pecas" role="group" aria-label="Sílabas"></div>
         <button type="button" class="botao" data-montar="proxima" hidden>Próxima</button>
       </div>
-      <div data-montar="fim" hidden>
-        <h2 tabindex="-1">Você montou 5 palavras!</h2>
-        <ul data-montar="palavras" class="feitas"></ul>
-        <button type="button" class="botao" data-montar="outra">Jogar de novo</button>
-      </div>
     </section>
 
     <section data-tela="escolher" class="montar escolher" hidden>
-      <a class="discreto" href="#jogos">Voltar</a>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
       <h1 tabindex="-1">Leia e escolha</h1>
       <div class="mascote">
         <button type="button" class="capivara" data-falar="instrucao-ler" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
@@ -96,10 +115,22 @@
         <div data-escolher="opcoes" role="group" aria-label="Respostas"></div>
         <button type="button" class="botao" data-escolher="proxima" hidden>Próxima</button>
       </div>
-      <div data-escolher="fim" hidden>
-        <h2 tabindex="-1">Você respondeu 5 perguntas!</h2>
-        <button type="button" class="botao" data-escolher="outra">Jogar de novo</button>
+    </section>
+
+    <section data-tela="fim" class="montar" hidden>
+      <h1 tabindex="-1">Parabéns!</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="fim-fase" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
       </div>
+      <div data-fim="estrelas" class="estrelas" role="img"></div>
+      <h2 data-fim="titulo"></h2>
+      <ul data-fim="palavras" class="feitas"></ul>
+      <a class="botao" data-fim="continuar" href="#mapa">Continuar</a>
+      <p class="depois">
+        <button type="button" data-fim="outra">Jogar de novo</button>
+        <a class="discreto" data-fim="album" href="#album">Ver o álbum</a>
+      </p>
     </section>
 
     <section data-tela="responsaveis" class="texto" hidden>

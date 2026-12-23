@@ -1,0 +1,66 @@
+// A tela do fim da rodada, igual para todos os jogos.
+import { acharPalavraPorAudio } from './conteudo.js';
+import { festejar, reagir } from './mascote.js';
+import { falar } from './narracao.js';
+import { tocarEfeito } from './sons.js';
+
+const JOGO_LIVRE = {
+  montar: ['Você montou 5 palavras!', 'fim'],
+  ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
+  completar: ['Você completou 5 frases!', 'fim-completar'],
+};
+const tela = document.querySelector('[data-tela="fim"]');
+const el = (nome) => tela.querySelector(`[data-fim="${nome}"]`);
+
+export function criarEstrelas(quantas) {
+  return [1, 2, 3].map((n) => {
+    const imagem = document.createElement('img');
+    imagem.src = 'img/estrela.svg';
+    imagem.alt = '';
+    imagem.classList.toggle('apagada', n > quantas);
+    return imagem;
+  });
+}
+
+function criarFeita(nome, nova) {
+  const { palavra, figura } = acharPalavraPorAudio(nome);
+  const item = document.createElement('li');
+  const imagem = document.createElement('img');
+  imagem.src = figura;
+  imagem.alt = '';
+  // As duas formas da letra: maiúscula e minúscula.
+  const minuscula = document.createElement('small');
+  minuscula.textContent = palavra.toLowerCase();
+  item.append(imagem, palavra, minuscula);
+  if (nova) {
+    const selo = document.createElement('b');
+    selo.textContent = 'Nova!';
+    item.append(selo);
+  }
+  return item;
+}
+
+export function mostrarFim({ jogo, fase, estrelas, novas, nomes }) {
+  for (const outra of document.querySelectorAll('[data-tela]')) outra.hidden = outra !== tela;
+  document.documentElement.dataset.lugar = 'fim';
+
+  const [titulo, som] = fase ? [`Você terminou a fase ${fase.numero}!`, 'fim-fase'] : JOGO_LIVRE[jogo];
+  const falas = [som, ...(novas.length ? ['figurinha-nova'] : [])];
+  el('titulo').textContent = titulo;
+  el('estrelas').replaceChildren(...criarEstrelas(estrelas));
+  el('estrelas').setAttribute('aria-label', `${estrelas} de 3 estrelas`);
+  el('palavras').replaceChildren(...nomes.map((n) => criarFeita(n, novas.includes(n))));
+  el('continuar').href = fase ? '#mapa' : '#jogos';
+  el('album').hidden = novas.length === 0;
+  tela.querySelector('.capivara').dataset.falar = falas.join(' ');
+
+  const recado = novas.length === 1 ? 'Você ganhou uma figurinha!' : `Você ganhou ${novas.length} figurinhas!`;
+  reagir(tela, 'feliz', novas.length ? recado : titulo);
+  tocarEfeito('fim');
+  festejar();
+  tela.querySelector('h1').focus();
+  falar(...falas);
+}
+
+// O endereço não mudou: reabrir a mesma tela começa outra rodada.
+el('outra').addEventListener('click', () => window.dispatchEvent(new Event('hashchange')));

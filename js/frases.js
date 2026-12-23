@@ -33,3 +33,19 @@ export const COMPLETAR = [
   ['completar-11', 'No aniversário tem ___.', 'bolo', 'fogo', 'dado'],
   ['completar-12', 'A ___ dá leite.', 'vaca', 'bola', 'cama'],
 ].map(item);
+
+// Frases que só aparecem no álbum, para palavras sem frase nos jogos: [áudio, frase].
+const SO_ALBUM = [
+  ['frase-banana', 'A banana é amarela.'],
+  ['frase-tomate', 'O tomate é vermelho.'],
+  ['frase-dado', 'O dado tem seis lados.'],
+];
+
+// A frase de cada palavra no álbum: { audio, frase }.
+export function fraseDe({ palavra, audio }) {
+  const nome = palavra.toLowerCase();
+  const doJogo = [...LER, ...COMPLETAR].find((i) => i.certa === nome);
+  if (doJogo) return { audio: doJogo.audio, frase: doJogo.frase.replace('___', nome) };
+  const [som, frase] = SO_ALBUM.find(([a]) => a === `frase-${audio}`);
+  return { audio: som, frase };
+}

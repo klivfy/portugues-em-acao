@@ -1,43 +1,56 @@
 import { telaDoHash } from './rotas.js';
 import { calar, falar } from './narracao.js';
-import { encerrarFesta } from './mascote.js';
+import { encerrarFesta, reagir } from './mascote.js';
+import { mostrarAlbum } from './album.js';
+import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarEscolha } from './escolher.js';
+import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
 import { mostrarEstrelas, mostrarResumo } from './resumo.js';
+import { acharFase, faseAberta } from './trilha.js';
 
+const COM_INSTRUCAO = ['mapa', 'album', 'montar', 'ler', 'completar'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 
 function mostrarTela({ focar = true } = {}) {
-  const atual = telaDoHash(location.hash);
+  const fase = acharFase(location.hash.slice(1));
+  let atual = fase?.jogo ?? telaDoHash(location.hash);
+  if (fase && !faseAberta(fase, lerFases())) atual = 'mapa';
   // Os dois jogos de escolha usam a mesma tela.
   const escolha = atual === 'ler' || atual === 'completar';
   const visivel = escolha ? 'escolher' : atual;
   for (const tela of document.querySelectorAll('[data-tela]')) {
     tela.hidden = tela.dataset.tela !== visivel;
   }
+  document.documentElement.dataset.lugar = visivel; // cenário de fundo
   calar();
   encerrarFesta();
   aviso.hidden = true;
-  if (atual === 'montar') iniciarRodada();
+  if (atual === 'montar') iniciarRodada(fase);
   else pararRodada();
-  if (escolha) iniciarEscolha(atual);
+  if (escolha) iniciarEscolha(atual, fase);
+  if (atual === 'mapa') mostrarMapa();
+  if (atual === 'album') mostrarAlbum();
   // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
   // deixa tocar som sem um toque; aí a criança toca na capivara.
-  const jogo = atual === 'montar' || escolha;
-  if (jogo && focar && !explicados.has(atual)) {
+  if (COM_INSTRUCAO.includes(atual) && focar && !explicados.has(atual)) {
     explicados.add(atual);
     falar(`instrucao-${atual}`);
   }
   if (atual === 'jogos') mostrarEstrelas();
   if (atual === 'responsaveis') mostrarResumo();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
+  if (atual === 'mapa') document.querySelector('.fase.atual')?.scrollIntoView({ block: 'center' });
 }
 
 document.addEventListener('click', async (evento) => {
   const botao = evento.target.closest('[data-falar]');
-  if (botao) aviso.hidden = await falar(botao.dataset.falar);
+  if (!botao) return;
+  const { falar: nomes, recado, humor } = botao.dataset;
+  if (recado) reagir(botao.closest('[data-tela]'), humor ?? 'oi', recado);
+  aviso.hidden = await falar(...nomes.split(' '));
 });
 
 const botaoSons = document.querySelector('[data-sons]');
