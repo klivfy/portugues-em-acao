@@ -20,6 +20,8 @@ npm start   # abre em http://localhost:8000
 npm test    # testes automáticos (Node 22 ou mais novo, sem instalar pacotes)
 ```
 
+Ao acrescentar ou remover arquivos do jogo, rode `node ferramentas/listar_offline.mjs`.
+
 ## Privacidade e conteúdo infantil
 
 O projeto deve evitar coletar dados pessoais de crianças. Recursos de voz, caso sejam usados, devem funcionar com consentimento responsável e uma política de privacidade apropriada antes de qualquer publicação.

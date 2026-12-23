@@ -16,6 +16,11 @@ test('a página não carrega nada de fora (privacidade e uso offline)', () => {
   assert.doesNotMatch(html + css, /https?:\/\/(?!www\.w3\.org)/);
 });
 
+test('a política de privacidade só cita arquivos que existem', () => {
+  const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
+  for (const [, a] of politica.matchAll(/(?:src|href)="(?!https:|\.\/)([^"#]+)"/g)) assert.ok(existsSync(new URL(a, raiz)), a);
+});
+
 test('sem script embutido, como as extensões de navegador exigem', () => {
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/);
   assert.doesNotMatch(html, /\son\w+="/);

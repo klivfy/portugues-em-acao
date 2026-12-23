@@ -31,3 +31,6 @@ document.addEventListener('click', async (evento) => {
 
 window.addEventListener('hashchange', () => mostrarTela());
 mostrarTela({ focar: false });
+
+// Uso sem internet. Se o navegador não permitir, o jogo funciona normalmente on-line.
+navigator.serviceWorker?.register('sw.js').catch(() => {});
