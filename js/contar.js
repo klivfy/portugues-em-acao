@@ -244,6 +244,7 @@ function abrirFavorita() {
         reagir(tela, 'feliz', 'Conte essa parte para alguém da sua casa!');
         falar('conte-a-parte');
         el('proxima').hidden = false;
+        el('proxima').focus();
       });
       botao.setAttribute('aria-label', p.texto);
       return botao;

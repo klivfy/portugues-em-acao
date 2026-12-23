@@ -438,6 +438,7 @@ address { font-style: normal; line-height: 1.6; }
 /* preferências de leitura, escolhidas pelo responsável (js/leitura.js) */
 .idades button { min-width: 3.25rem; font-size: 1.3rem; }
 :root[data-tamanho="grande"] { --aumento: 1.25; }
-:root[data-espaco="maior"] :is(.frase, .historinha, .balao, .respostas .opcao, .casa, .peca, .opcao) { letter-spacing: 0.08em; word-spacing: 0.25em; line-height: 1.7; }
+:root[data-espaco="maior"] :is(.frase, .historinha, .balao, .peca, .casa, .opcao) { letter-spacing: 0.08em; word-spacing: 0.25em; }
+:root[data-espaco="maior"] :is(.frase, .historinha) { line-height: 1.7; }
 :root[data-contraste="alto"] { --tinta: #000; --papel: #fff; --pauta: #8a8a8a; --amarelo: #ffe066; --coral: #ffb3a1; --verde: #a5f0cd; --fundo: #fff; background: #fff; }
 :root[data-contraste="alto"] .botao, :root[data-contraste="alto"] .paginas .avancar { box-shadow: 0 0.35rem 0 #555; }
