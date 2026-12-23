@@ -18,10 +18,11 @@ test('toda fala citada na página e no jogo tem narração', () => {
   const nomes = [...html.matchAll(/data-falar="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(nomes.length > 0);
   const doJogo = ['muito-bem', 'quase', 'fim', 'fim-ler', 'fim-completar', 'voce-montou', 'voce-escolheu', 'dica'];
-  doJogo.push('rever', 'fim-fase', 'figurinha-nova', 'figurinha-falta', 'em-breve', 'fase-trancada');
+  doJogo.push('rever', 'fim-fase', 'figurinha-nova', 'figurinha-falta', 'fase-trancada');
   doJogo.push('fim-cacar', 'fim-trocar', 'outro-som', 'mesmo-som', 'virou', 'instrucao-cacar', 'instrucao-trocar');
   doJogo.push('fim-tracar', 'fim-ditar', 'volte-bolinha', 'instrucao-tracar', 'instrucao-ditar');
-  doJogo.push('quem-joga', 'instrucao-voz', 'voz-adulto', 'voz-falhou', 'fim-voz');
+  doJogo.push('fim-historia', 'reler', 'quem-joga', 'instrucao-historia');
+  doJogo.push('instrucao-voz', 'voz-adulto', 'voz-falhou', 'fim-voz');
   doJogo.push('instrucao-montar', 'instrucao-ler', 'instrucao-completar');
   assert.deepEqual([...nomes, ...doJogo, ...BICHOS].filter(falta), []);
 });

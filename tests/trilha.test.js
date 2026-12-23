@@ -12,7 +12,8 @@ test('toda ilha tem desenho e toda fase tem o que jogar', () => {
     for (const fase of ilha.fases) {
       assert.equal(acharFase(fase.id), fase);
       assert.ok(JOGOS.includes(fase.jogo));
-      if (fase.itens) assert.ok(fase.itens.length >= 3 && fase.itens.every(Boolean), fase.id);
+      const minimo = fase.jogo === 'historia' ? 2 : 3;
+      if (fase.itens) assert.ok(fase.itens.length >= minimo && fase.itens.every(Boolean), fase.id);
     }
   }
 });
@@ -32,7 +33,7 @@ test('uma fase abre a seguinte, e a primeira de cada ilha já vem aberta', () =>
 });
 
 test('fase desconhecida não abre nada', () => {
-  assert.equal(acharFase('fase-historias-1'), null);
+  assert.equal(acharFase('fase-historias-99'), null);
   assert.equal(acharFase('constructor'), null);
 });
 

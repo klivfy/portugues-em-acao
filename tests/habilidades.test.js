@@ -17,11 +17,11 @@ test('todo jogo com resposta certa treina uma habilidade, e só uma', () => {
 test('a situação vem dos acertos de primeira', () => {
   const m = memoria();
   assert.equal(de(m, 'Ler frases').situacao, 'nova');
-  registrarRodada('tracar', { acertos: 2, total: 2 }, m);
+  registrarRodada('historia', { acertos: 2, total: 2 }, m);
   registrarRodada('ditar', { acertos: 1, total: 5 }, m);
   registrarRodada('ler', { acertos: 3, total: 5 }, m);
   registrarRodada('cacar', { acertos: 5, total: 5 }, m);
-  assert.equal(de(m, 'Traçar as letras').situacao, 'pouco');
+  assert.equal(de(m, 'Entender histórias').situacao, 'pouco');
   assert.equal(de(m, 'Escrever o que ouve').situacao, 'praticar');
   assert.equal(de(m, 'Ler frases').situacao, 'aprendendo');
   assert.equal(de(m, 'Perceber os sons').situacao, 'domina');

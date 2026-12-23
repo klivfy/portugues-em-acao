@@ -7,7 +7,7 @@ const raiz = new URL('../', import.meta.url);
 const texto = (a) => readFileSync(new URL(a, raiz), 'utf8');
 
 test('a lista para uso sem internet tem todos os arquivos do jogo', () => {
-  const pastas = ['audio', 'css', 'img', 'js'];
+  const pastas = ['audio', 'css', 'historias', 'img', 'js'];
   const noDisco = [
     'index.html',
     'privacidade.html',

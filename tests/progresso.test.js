@@ -13,7 +13,7 @@ const memoria = (inicial) => {
 const zero = { rodadas: 0, acertos: 0, total: 0 };
 
 test('começa zerado', () => {
-  assert.deepEqual(ler(memoria()), { cacar: zero, tracar: zero, montar: zero, trocar: zero, ditar: zero, ler: zero, completar: zero, voz: zero });
+  assert.deepEqual(ler(memoria()), { cacar: zero, tracar: zero, montar: zero, trocar: zero, ditar: zero, ler: zero, completar: zero, historia: zero, voz: zero });
 });
 
 test('soma as rodadas de cada jogo', () => {

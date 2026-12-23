@@ -5,6 +5,7 @@ import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarCaca } from './cacar.js';
+import { iniciarHistoria } from './contar.js';
 import { iniciarDitado } from './ditar.js';
 import { iniciarEscolha } from './escolher.js';
 import { mostrarFolhas } from './folhas.js';
@@ -18,7 +19,7 @@ import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'voz', 'pausa'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'pausa'];
 // Continuam abertas depois da pausa combinada.
 const SEM_JOGO = ['inicio', 'album', 'pausa', 'responsaveis', 'folhas'];
 const explicados = new Set();
@@ -47,6 +48,7 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'tracar') iniciarTracado(fase);
   else pararTracado();
   if (atual === 'ditar') iniciarDitado(fase);
+  if (atual === 'historia') iniciarHistoria(fase);
   if (atual === 'trocar') iniciarTroca(fase);
   if (atual === 'voz') iniciarVoz();
   else pararVoz();
