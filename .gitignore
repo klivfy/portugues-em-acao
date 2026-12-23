@@ -19,3 +19,7 @@ android/app/src/main/assets/
 windows/jogo/
 windows/bin/
 windows/obj/
+
+# Chaves de assinatura: nunca no repositório
+*.jks
+*.keystore
