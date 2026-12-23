@@ -112,6 +112,18 @@ const ALBUM = [
   ['frase-limao', 'O limão é azedo.'],
   ['frase-maca', 'A maçã é vermelha.'],
   ['frase-violao', 'Eu toco violão.'],
+  ['frase-vovo', 'A vovó conta histórias.'],
+  ['frase-bebe', 'O bebê ri muito.'],
+  ['frase-robo', 'O robô anda sozinho.'],
+  ['frase-bau', 'O baú guarda brinquedos.'],
+  ['frase-acai', 'O açaí é roxo.'],
+  ['frase-baloes', 'Os balões são coloridos.'],
+  ['frase-lampada', 'A lâmpada está acesa.'],
+  ['frase-horta', 'A horta tem alface.'],
+  ['frase-nadar', 'Eu gosto de nadar.'],
+  ['frase-dormir', 'É hora de dormir.'],
+  ['frase-feliz', 'Eu estou feliz.'],
+  ['frase-azul', 'O céu é azul.'],
 ];
 
 // A frase de cada palavra no álbum: { audio, frase }.

@@ -5,7 +5,7 @@ import { sortearRodada } from './palavra.js';
 const PARECIDAS = {
   A: 'OE', Á: 'AE', Ã: 'AO', B: 'PD', C: 'GQS', Ç: 'SC', D: 'TB', E: 'IA', É: 'EI', F: 'V', G: 'CJ', H: 'N',
   I: 'EL', J: 'GX', L: 'RU', M: 'N', N: 'M', O: 'UA', P: 'BQ', Q: 'CP', R: 'L', S: 'ZC', T: 'D',
-  U: 'OL', V: 'FU', X: 'SZ', Z: 'SX',
+  U: 'OL', V: 'FU', X: 'SZ', Z: 'SX', Â: 'AÃ', Ê: 'EÉ', Í: 'IE', Ó: 'OÔ', Ô: 'OÓ', Õ: 'OÃ', Ú: 'UO',
 };
 const SOBRAS = 3;
 const ERROS_PARA_AJUDA = 2;

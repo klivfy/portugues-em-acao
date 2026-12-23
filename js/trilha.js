@@ -5,11 +5,14 @@ import { acharPalavra } from './conteudo.js';
 import { CONTOS } from './contos.js';
 import { COMPLETAR, LER } from './frases.js';
 import { acharLetra } from './letras.js';
+import { PONTOS } from './pontos.js';
 import { trocas } from './troca.js';
 
 const palavras = (nomes) => nomes.split(' ').map(acharPalavra);
 const letras = (nomes) => nomes.split(' ').map(acharLetra);
 const sons = (letras) => letras.split(' ').map((letra) => SONS.find((s) => s.letra === letra));
+const historias = (contos) => contos.map((conto) => ({ jogo: 'historia', conto, itens: conto.perguntas }));
+const FACEIS = CONTOS.filter((c) => c.facil); // só com sílabas simples
 
 export const ILHAS = [
   {
@@ -45,6 +48,7 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('foca galo rede roda vela') },
       { jogo: 'ditar', itens: palavras('lua uva ovo bola gato') },
       { jogo: 'ditar', itens: palavras('pato sapo vaca dedo fogo') },
+      ...historias(FACEIS),
     ],
   },
   {
@@ -56,6 +60,7 @@ export const ILHAS = [
       { jogo: 'montar', itens: null },
       { jogo: 'montar', itens: palavras('tatu navio janela tucano urubu') },
       { jogo: 'ditar', itens: palavras('macaco pipoca tomate cavalo janela') },
+      { jogo: 'montar', itens: palavras('vovó bebê robô baú') },
     ],
   },
   {
@@ -76,6 +81,9 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('lápis anel nuvem violão') },
       { jogo: 'ditar', itens: palavras('chuva folha ninho galinha queijo') },
       { jogo: 'ditar', itens: palavras('prato livro porta leão maçã') },
+      { jogo: 'montar', itens: palavras('açaí balões lâmpada horta') },
+      // o que se faz e como se está: nem toda palavra é nome de coisa
+      { jogo: 'montar', itens: palavras('nadar dormir feliz azul') },
     ],
   },
   {
@@ -86,12 +94,13 @@ export const ILHAS = [
       { jogo: 'completar', itens: COMPLETAR.slice(0, 6) },
       { jogo: 'ler', itens: LER.slice(6) },
       { jogo: 'completar', itens: COMPLETAR.slice(6) },
+      { jogo: 'ponto', itens: PONTOS },
     ],
   },
   {
     id: 'historias',
     nome: 'Ilha das Histórias',
-    fases: CONTOS.map((conto) => ({ jogo: 'historia', conto, itens: conto.perguntas })),
+    fases: historias(CONTOS.filter((c) => !c.facil)),
   },
 ].map((ilha) => ({
   ...ilha,
@@ -101,10 +110,11 @@ export const ILHAS = [
 const FASES = new Map(ILHAS.flatMap((ilha) => ilha.fases).map((fase) => [fase.id, fase]));
 export const acharFase = (id) => FASES.get(id) ?? null;
 
-// Cada ilha abre livre; dentro dela, uma fase abre a seguinte.
-export function faseAberta(fase, estrelas) {
+// Cada ilha abre livre; dentro dela, uma fase abre a seguinte. O caminho de cada criança abre
+// outras (liberadas, de js/caminho.js), e a que já foi jogada não volta a trancar.
+export function faseAberta(fase, estrelas, liberadas = []) {
   const anterior = fase.id.replace(/\d+$/, fase.numero - 1);
-  return fase.numero === 1 || estrelas[anterior] > 0;
+  return fase.numero === 1 || estrelas[anterior] > 0 || estrelas[fase.id] > 0 || liberadas.includes(fase.id);
 }
 
 // Um palpite para o primeiro dia, pela série em que a criança costuma estar. Todas as ilhas
@@ -112,10 +122,15 @@ export function faseAberta(fase, estrelas) {
 const comecoPorIdade = (idade) =>
   ({ 7: 'silabas', 8: 'palavras', 9: 'frases' })[idade] ?? (idade > 9 ? 'historias' : 'letras');
 
-// Onde a Bianca espera: a primeira fase por fazer depois da última feita. Quem começou por
+// Onde a Bianca espera. Quem fez a sondagem segue em ordem a partir de onde ela apontou
+// (inicio). Sem ela, vale a primeira fase por fazer depois da última feita: quem começou por
 // outra ilha, ou já estava longe quando entraram fases novas, não é puxado para trás.
-export function faseAtual(estrelas, idade = null) {
+export function faseAtual(estrelas, idade = null, inicio = null) {
   const todas = [...FASES.values()];
+  if (inicio) {
+    const dali = todas.slice(todas.findIndex((f) => f.id === inicio));
+    return [...dali, ...todas].find((f) => !estrelas[f.id]) ?? null;
+  }
   if (!todas.some((f) => estrelas[f.id])) return FASES.get(`fase-${comecoPorIdade(idade)}-1`);
   const depois = todas.slice(todas.findLastIndex((f) => estrelas[f.id]) + 1);
   return [...depois, ...todas].find((f) => !estrelas[f.id]) ?? null;

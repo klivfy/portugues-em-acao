@@ -16,3 +16,11 @@ test('as sílabas de cada palavra formam a palavra, e toda palavra tem figura', 
     assert.ok(existsSync(new URL(`../${figura}`, import.meta.url)), figura);
   }
 });
+
+test('os sinais do português aparecem todos, e nem toda palavra é nome de coisa', () => {
+  const letras = new Set(PALAVRAS.flatMap((p) => [...p.palavra]));
+  assert.deepEqual([...'ÁÂÃÉÊÍÓÔÕÚÇ'].filter((l) => !letras.has(l)), []);
+  assert.ok(PALAVRAS.some((p) => p.palavra.startsWith('H')));
+  for (const palavra of ['NADAR', 'DORMIR', 'FELIZ', 'AZUL']) assert.ok(PALAVRAS.some((p) => p.palavra === palavra), palavra);
+  assert.equal(new Set(PALAVRAS.map((p) => p.audio)).size, PALAVRAS.length); // sem dois arquivos com o mesmo nome
+});

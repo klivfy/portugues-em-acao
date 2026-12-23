@@ -14,6 +14,7 @@ const JOGO_LIVRE = {
   ditar: ['Você escreveu 5 palavras!', 'fim-ditar'],
   trocar: ['Você trocou 5 palavras!', 'fim-trocar'],
   historia: ['Você leu uma historinha!', 'fim-historia'],
+  ponto: ['Você ouviu os pontos cantarem!', 'fim-ponto'],
   voz: ['Você leu em voz alta!', 'fim-voz'],
   ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
   completar: ['Você completou 5 frases!', 'fim-completar'],
@@ -54,18 +55,24 @@ function criarFeita(nome, nova) {
   return item;
 }
 
+function tituloDe(jogo, fase) {
+  if (fase?.treino) return ['Treino feito!', 'muito-bem'];
+  return fase ? [`Você terminou a fase ${fase.numero}!`, 'fim-fase'] : JOGO_LIVRE[jogo];
+}
+
 // conto: a historinha que acabou de ser lida, que também existe em papel.
 export function mostrarFim({ jogo, fase, estrelas, novas, nomes }, conto = null) {
   for (const outra of document.querySelectorAll('[data-tela]')) outra.hidden = outra !== tela;
   document.documentElement.dataset.lugar = 'fim';
 
-  const [titulo, som] = fase ? [`Você terminou a fase ${fase.numero}!`, 'fim-fase'] : JOGO_LIVRE[jogo];
+  const [titulo, som] = tituloDe(jogo, fase);
   const falas = [som, ...(novas.length ? ['figurinha-nova'] : [])];
   el('titulo').textContent = titulo;
   el('estrelas').replaceChildren(...criarEstrelas(estrelas));
   el('estrelas').setAttribute('aria-label', `${estrelas} de 3 estrelas`);
   el('palavras').replaceChildren(...nomes.map((n) => criarFeita(n, novas.includes(n))));
   el('continuar').href = fase ? '#mapa' : '#jogos';
+  el('outra').hidden = Boolean(fase?.treino); // um treino por dia
   el('album').hidden = novas.length === 0;
   el('livrinho').hidden = !conto;
   if (conto) escolherLivrinho(conto.id);

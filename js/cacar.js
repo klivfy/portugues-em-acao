@@ -5,6 +5,7 @@ import { escritaDe } from './leitura.js';
 import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
 import { sortearRodada } from './palavra.js';
+import { registrarSom } from './progresso.js';
 import { criarRodada } from './rodada.js';
 import { tocarEfeito } from './sons.js';
 
@@ -88,6 +89,7 @@ function escolher(botao, palavra) {
     falar(palavra.audio);
     return;
   }
+  if (!rodada.revisao) registrarSom(caca.letra, caca.erros === 0);
   rodada.concluir(caca.erros === 0);
   for (const outra of el('opcoes').children) outra.disabled = !outra.classList.contains('certa');
   tocarEfeito('acerto');

@@ -17,6 +17,12 @@ test('a certa resolve a pergunta', () => {
   assert.deepEqual(r.pergunta.descartadas, []);
 });
 
+test('algumas perguntas têm mais de uma resposta certa', () => {
+  const pistas = { ...novaPergunta({ certa: 'a', erradas: ['b', 'c'] }), certas: ['a', 'b'] };
+  assert.equal(responder(pistas, 'b').acertou, true);
+  assert.equal(responder(pistas, 'c').acertou, false);
+});
+
 test('a errada sai do jogo e a pergunta continua', () => {
   const r = responder(novaPergunta(item), 'b');
   assert.equal(r.acertou, false);

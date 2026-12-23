@@ -4,7 +4,7 @@ import { diaDeHoje } from './dia.js';
 import { memoriaDaVez } from './jogadores.js';
 
 const CHAVE = 'pea-progresso';
-export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz'];
+export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'voz'];
 
 const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 
@@ -51,6 +51,24 @@ export function lerUltimas(memoria) {
       (Array.isArray(salvo[jogo]) ? salvo[jogo] : []).filter(vale).map(([a, total]) => [numero(a), total]),
     ]),
   );
+}
+
+// As últimas vezes de cada som na Caça ao som: { M: [true, false] }, da mais antiga à mais nova.
+const CHAVE_SONS = 'pea-ouvido';
+const VEZES_DO_SOM = 3;
+
+export function lerSons(memoria) {
+  return Object.fromEntries(
+    Object.entries(abrir(CHAVE_SONS, memoria))
+      .map(([letra, vezes]) => [letra, Array.isArray(vezes) ? vezes.filter((v) => typeof v === 'boolean') : []])
+      .filter(([, vezes]) => vezes.length),
+  );
+}
+
+export function registrarSom(letra, certo, memoria) {
+  const sons = lerSons(memoria);
+  sons[letra] = [...(sons[letra] ?? []), certo].slice(-VEZES_DO_SOM);
+  guardar(CHAVE_SONS, sons, memoria);
 }
 
 // Palavras: { bola: { acertos, proxima, figurinha, dia } }.
@@ -116,7 +134,7 @@ export function registrarFase(id, estrelas, memoria) {
 
 export function apagar(memoria) {
   try {
-    for (const chave of [CHAVE, CHAVE_ULTIMAS, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? memoriaDaVez()).removeItem(chave);
+    for (const chave of [CHAVE, CHAVE_ULTIMAS, CHAVE_SONS, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? memoriaDaVez()).removeItem(chave);
   } catch {
     // nada a apagar
   }

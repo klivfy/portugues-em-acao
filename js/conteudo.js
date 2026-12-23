@@ -20,6 +20,10 @@ export const PALAVRAS = [
   'LÁ-PIS', 'A-NEL', 'NU-VEM',
   // til
   'BA-LÃO', 'LE-ÃO', 'A-VI-ÃO', 'LI-MÃO', 'MA-ÇÃ', 'VI-O-LÃO',
+  // os acentos e os sons que faltavam
+  'VO-VÓ', 'BE-BÊ', 'RO-BÔ', 'BA-Ú', 'A-ÇA-Í', 'BA-LÕES', 'LÂM-PA-DA', 'HOR-TA',
+  // o que se faz e como se está
+  'NA-DAR', 'DOR-MIR', 'FE-LIZ', 'A-ZUL',
 ].map((divisao) => {
   const silabas = divisao.split('-');
   const palavra = silabas.join('');

@@ -60,6 +60,7 @@
         <button type="button" class="capivara" data-falar="instrucao-mapa" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Para onde vamos hoje? Toque em um número!</p>
       </div>
+      <div data-sugestao></div>
       <nav class="atalhos" aria-label="Outros lugares">
         <a class="atalho verde" href="#album">Meu álbum <span data-figurinhas></span></a>
         <a class="atalho amarelo" href="#jogos">Jogo livre</a>
@@ -132,6 +133,16 @@
           <a class="botao" href="#historia" aria-label="Ler Historinhas">Ler</a>
         </li>
         <li class="amarelo">
+          <img src="img/pontos.svg" alt="">
+          <div><h2>Ponto que canta</h2><p>Ouça e ache o ponto.</p></div>
+          <a class="botao" href="#ponto" aria-label="Jogar Ponto que canta">Jogar</a>
+        </li>
+        <li class="verde">
+          <img src="img/capivara-livro.svg" alt="">
+          <div><h2>Leitura em dupla</h2><p>Leia para um adulto.</p></div>
+          <a class="botao" href="#dupla" aria-label="Ler em dupla">Ler</a>
+        </li>
+        <li class="coral">
           <img src="img/microfone.svg" alt="">
           <div><h2>Fale comigo</h2><p>Leia em voz alta.</p></div>
           <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
@@ -275,6 +286,72 @@
           <button type="button" data-historia="reler">Reler a história</button>
         </div>
         <button type="button" class="botao" data-historia="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="sondagem" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Brincar com a Bianca</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-sondagem" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-sondagem="jogo">
+        <img data-sondagem="figura" class="figura-da-frase" alt="">
+        <p data-sondagem="frase" class="frase"></p>
+        <div data-sondagem="opcoes" role="group" aria-label="Respostas"></div>
+        <div class="ajudas">
+          <button type="button" data-sondagem="ouvir">Ouvir de novo</button>
+          <button type="button" data-sondagem="nao-sei">Ainda não sei</button>
+        </div>
+      </div>
+      <div data-sondagem="fim" hidden>
+        <img data-sondagem="ilha" class="ilha-do-comeco" alt="">
+        <p class="frase" tabindex="-1" data-sondagem="recado"></p>
+        <a class="botao" data-sondagem="comecar" href="#mapa">Começar</a>
+        <p><a class="discreto" href="#mapa">Ver o mapa</a></p>
+      </div>
+    </section>
+
+    <section data-tela="ponto" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Ponto que canta</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-ponto" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <p data-ponto="contador" class="contador"></p>
+      <p data-ponto="frase" class="frase"></p>
+      <button type="button" data-ponto="ouvir">Ouvir a frase</button>
+      <div data-ponto="opcoes" class="opcoes sinais" role="group" aria-label="Pontos"></div>
+      <div data-ponto="comparar" hidden>
+        <p>Ouça e leia em voz alta do mesmo jeito:</p>
+        <div data-ponto="melodias" class="melodias" role="group" aria-label="A mesma frase com os três pontos"></div>
+      </div>
+      <button type="button" class="botao" data-ponto="proxima" hidden>Próxima</button>
+    </section>
+
+    <section data-tela="dupla" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Leitura em dupla</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-dupla" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-dupla="escolha">
+        <p class="recado-do-adulto"><strong>Para o adulto:</strong> escolham uma história juntos. Enquanto a criança lê em voz alta, toque nas palavras em que ela tropeçar. Dê um tempinho antes de ajudar. O jogo não ouve nem grava.</p>
+        <div data-dupla="historias" class="opcoes cenas" role="group" aria-label="Histórias"></div>
+      </div>
+      <div data-dupla="leitura" hidden>
+        <h2 data-dupla="titulo" tabindex="-1"></h2>
+        <div data-dupla="texto" class="historinha em-dupla"></div>
+        <button type="button" class="botao" data-dupla="terminar">Terminamos</button>
+      </div>
+      <div data-dupla="fim" hidden>
+        <p class="frase" tabindex="-1" data-dupla="convite"></p>
+        <div data-dupla="reler" class="reler"></div>
+        <a class="botao" href="#livro">Hora do livro</a>
+        <p><button type="button" data-dupla="outra">Ler outra história</button></p>
       </div>
     </section>
 
@@ -447,6 +524,19 @@
           <ul data-adulto="palavras"></ul>
           <div data-adulto="apagar"></div>
         </details>
+
+        <h2>Por onde a criança começa</h2>
+        <p data-adulto="inicio"></p>
+        <button type="button" data-adulto="sondar"></button>
+        <p>É uma brincadeira de três a cinco minutos, sem nota. Deixe a criança responder sozinha: não saber também ajuda a Bianca.</p>
+
+        <h2>Letras e sons</h2>
+        <ul data-adulto="familias"></ul>
+
+        <h2>Leitura em dupla</h2>
+        <p>A criança lê uma história em voz alta, e você toca nas palavras em que ela tropeça. O jogo não ouve nem grava. <a href="#dupla">Ler em dupla agora</a></p>
+        <ul data-adulto="duplas"></ul>
+        <p>Compare a criança só com ela mesma, de um mês para o outro. Ler com calma e entender vale mais do que ler depressa.</p>
 
         <h2>Jogadores</h2>
         <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>

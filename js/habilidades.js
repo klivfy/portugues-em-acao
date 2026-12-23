@@ -7,7 +7,7 @@ export const HABILIDADES = [
   { nome: 'Traçar as letras', jogos: ['tracar'], casa: 'Peça para a criança traçar com o dedo a primeira letra do nome dela.' },
   { nome: 'Juntar sílabas', jogos: ['montar', 'trocar'], casa: 'Falem uma palavra batendo uma palma para cada pedaço: ca-va-lo.' },
   { nome: 'Escrever o que ouve', jogos: ['ditar'], casa: 'Dite três palavras curtas da lista de compras para a criança escrever.' },
-  { nome: 'Ler frases', jogos: ['ler', 'completar'], casa: 'Escreva um bilhete curto para a criança ler sozinha.' },
+  { nome: 'Ler frases', jogos: ['ler', 'completar', 'ponto'], casa: 'Escreva um bilhete curto para a criança ler sozinha.' },
   { nome: 'Entender histórias', jogos: ['historia'], casa: 'Leiam um livro e pergunte quem apareceu e o que aconteceu.' },
 ];
 

@@ -6,6 +6,7 @@ import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarCaca } from './cacar.js';
+import { liberadasDaVez, passoDaVez } from './caminho.js';
 import { iniciarHistoria } from './contar.js';
 import { mostrarMissao } from './cumprir.js';
 import { iniciarDitado } from './ditar.js';
@@ -16,16 +17,19 @@ import { horaAberta, iniciarLivro, pararLivro } from './folhear.js';
 import { mostrarEstante } from './guardar.js';
 import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
+import { iniciarDupla } from './parear.js';
 import { emUso, horaDaPausa, somarTempo } from './pausa.js';
 import { faltaIdade, mostrarPerfil } from './perfil.js';
+import { iniciarPonto } from './pontuar.js';
 import { lerFases } from './progresso.js';
+import { iniciarSondagem } from './sondar.js';
 import { ligarSons, sonsLigados } from './sons.js';
 import { fecharPortao, mostrarAprendidas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'dupla', 'voz', 'sondagem', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
 // Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
 const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'livrinho', 'pausa', 'responsaveis', 'folhas'];
 // As telas do adulto, que não fecham o portão.
@@ -35,9 +39,15 @@ const aviso = document.querySelector('#aviso-voz');
 let anterior;
 
 function mostrarTela({ focar = true } = {}) {
-  const fase = acharFase(location.hash.slice(1));
+  let fase = acharFase(location.hash.slice(1));
   let atual = fase?.jogo ?? telaDoHash(location.hash);
-  if (fase && !faseAberta(fase, lerFases())) atual = 'mapa';
+  if (fase && !faseAberta(fase, lerFases(), liberadasDaVez())) atual = 'mapa';
+  if (atual === 'treino') {
+    // O treino é montado na hora, com o que ficou fraco. Sem nada fraco, a criança vai ao mapa.
+    const passo = passoDaVez();
+    fase = passo.tipo === 'treino' ? passo.fase : null;
+    atual = fase?.jogo ?? 'mapa';
+  }
   if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
   if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
   if (!SEM_JOGO.includes(atual) && faltaIdade()) atual = 'perfil';
@@ -60,6 +70,9 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'ditar') iniciarDitado(fase);
   if (atual === 'historia') iniciarHistoria(fase);
   if (atual === 'trocar') iniciarTroca(fase);
+  if (atual === 'ponto') iniciarPonto(fase);
+  if (atual === 'dupla') iniciarDupla();
+  if (atual === 'sondagem') iniciarSondagem();
   if (atual === 'voz') iniciarVoz();
   else pararVoz();
   if (atual === 'livro') iniciarLivro();
@@ -86,7 +99,6 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'responsaveis') mostrarResumo();
   if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
-  if (atual === 'mapa') document.querySelector('.fase.atual')?.scrollIntoView({ block: 'center' });
   anterior = atual;
 }
 

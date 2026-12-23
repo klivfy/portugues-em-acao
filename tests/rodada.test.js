@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { lerCaminho } from '../js/caminho.js';
+import { diaDeHoje } from '../js/dia.js';
 import { ler, lerFases, lerPalavras } from '../js/progresso.js';
 import { criarRodada, escolherItens } from '../js/rodada.js';
 
@@ -22,6 +24,17 @@ test('o item errado volta no fim da rodada, uma vez, e não muda a nota', () => 
   assert.deepEqual(ler(m).montar, { rodadas: 1, acertos: 2, total: 3 });
   assert.deepEqual(lerFases(m), { 'fase-x-1': 2 });
   assert.equal(lerPalavras(m).b.acertos, 0);
+});
+
+test('o treino marca o dia e não vira fase com estrelas', () => {
+  const m = memoria();
+  const r = criarRodada({ jogo: 'montar', itens: ['ninho'], nomeDe, fase: { jogo: 'montar', treino: 'NH' } }, m);
+  r.concluir(true);
+  r.avancar();
+  r.terminar();
+  assert.deepEqual(lerFases(m), {});
+  assert.equal(lerCaminho(m).treino, diaDeHoje());
+  assert.equal(ler(m).montar.rodadas, 1);
 });
 
 test('no máximo dois itens voltam', () => {

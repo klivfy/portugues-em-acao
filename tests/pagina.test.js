@@ -48,3 +48,26 @@ test('do mapa se chega aos livros', () => {
   const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
   for (const lugar of ['livro', 'missao', 'estante']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
 });
+
+test('todo endereço do jogo abre uma tela da página', () => {
+  const telas = [...html.matchAll(/data-tela="([^"]+)"/g)].map((m) => m[1]);
+  // Dois jogos dividem a tela "escolher", o treino abre a tela do jogo sorteado, e "lendo" é a Hora do livro.
+  const semTela = TELAS.filter((t) => !telas.includes(t) && !['ler', 'completar', 'treino'].includes(t));
+  assert.deepEqual(semTela, []);
+});
+
+test('a sugestão da Bianca vem antes das ilhas no mapa', () => {
+  const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
+  assert.ok(mapa.includes('data-sugestao'));
+  assert.ok(mapa.indexOf('data-sugestao') < mapa.indexOf('data-ilhas'));
+});
+
+test('os jogos novos estão na lista do jogo livre', () => {
+  const jogos = html.split('data-tela="jogos"')[1].split('</section>')[0];
+  for (const lugar of ['ponto', 'dupla']) assert.ok(jogos.includes(`href="#${lugar}"`), lugar);
+});
+
+test('a política de privacidade conta o que a sondagem e a leitura em dupla guardam', () => {
+  const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
+  for (const nome of ['Leitura em dupla', 'por onde a criança começa']) assert.ok(politica.includes(nome), nome);
+});

@@ -1,18 +1,24 @@
 // O que a criança aprendeu e, para os responsáveis, o painel, os jogadores e a pausa.
 import { mostrarCopia, mostrarLeitura } from './ajustes.js';
+import { apagarCaminho, lerCaminho } from './caminho.js';
 import { PALAVRAS } from './conteudo.js';
+import { CONTOS } from './contos.js';
+import { dataDoDia } from './dia.js';
+import { apagarDuplas, lerDuplas, medir } from './dupla.js';
+import { FAMILIAS, situacaoDasFamilias, somFraco } from './familias.js';
 import { SITUACOES, aprendidas, avaliar, paraPraticar, separarPalavras } from './habilidades.js';
 import {
-  IDADES, VAGAS, acrescentarJogador, bichosLivres, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
+  IDADES, VAGAS, acrescentarJogador, bichosLivres, escolherJogador, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
 } from './jogadores.js';
 import { apagarEstante, lerEstante } from './estante.js';
 import { ligarVoz, vozLigada } from './gravador.js';
 import { encerrarHora } from './hora.js';
-import { apagarLeitura } from './leitura.js';
+import { apagarLeitura, aplicarLeitura } from './leitura.js';
 import { apagarMissoes, lerMissoes } from './missoes.js';
 import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
 import { criarPortao } from './portao.js';
-import { apagar, ler, lerPalavras } from './progresso.js';
+import { apagar, ler, lerPalavras, lerSons } from './progresso.js';
+import { acharFase } from './trilha.js';
 import { criarBicho, nomeDoBicho } from './turma.js';
 
 const tela = document.querySelector('[data-tela="responsaveis"]');
@@ -88,6 +94,9 @@ export function mostrarResumo() {
   const { lista, atual } = lerJogadores();
   if (!lista.some((j) => j.vaga === vista)) vista = atual;
   mostrarPainel();
+  mostrarInicio();
+  mostrarFamilias();
+  mostrarDuplas();
   mostrarJogadores();
   mostrarPausa();
   mostrarPapel();
@@ -153,8 +162,69 @@ function mostrarPainel() {
   );
   el('apagar').replaceChildren(
     criarPerigoso('Apagar este progresso', 'Tocar de novo para apagar', () => {
-      apagar(memoriaDe(vista));
+      apagarAprendizado(memoriaDe(vista));
       mostrarResumo();
+    }),
+  );
+}
+
+function apagarAprendizado(memoria) {
+  apagar(memoria);
+  apagarCaminho(memoria);
+  apagarDuplas(memoria);
+}
+
+// ---- por onde a criança começa
+
+function mostrarInicio() {
+  const { inicio, dia } = lerCaminho(memoriaDe(vista));
+  el('inicio').textContent = inicio
+    ? `Em ${dataDoDia(dia)}, a Bianca sugeriu começar na ${acharFase(inicio).ilha}, fase ${acharFase(inicio).numero}. Se passou muito tempo, vale brincar de novo.`
+    : 'A Bianca ainda não brincou com a criança para descobrir o que ela já lê. Por enquanto, a sugestão segue a idade.';
+  el('sondar').textContent = inicio ? 'Brincar de novo' : 'Brincar com a Bianca';
+}
+
+el('sondar').addEventListener('click', () => {
+  // A brincadeira vale para quem o responsável está olhando, que passa a ser quem joga.
+  if (vista !== lerJogadores().atual) {
+    escolherJogador(vista);
+    aplicarLeitura();
+    document.dispatchEvent(new Event('trocou-jogador'));
+  }
+  location.hash = '#sondagem';
+});
+
+// ---- letras e sons
+
+function mostrarFamilias() {
+  const memoria = memoriaDe(vista);
+  const situacao = situacaoDasFamilias(lerPalavras(memoria));
+  const nomes = (qual) => FAMILIAS.filter((f) => situacao[f.id] === qual).map((f) => f.nome);
+  const som = somFraco(lerSons(memoria));
+  const fracas = [...nomes('fraca'), ...(som ? [`o som de ${som}`] : [])];
+  const linhas = [['Firmes', nomes('firme')], ['Aprendendo', nomes('aprendendo')], ['Vale voltar', fracas]];
+  const cheias = linhas.filter(([, lista]) => lista.length);
+  el('familias').replaceChildren(
+    ...(cheias.length
+      ? cheias.map(([titulo, lista]) => criar('li', '', criar('strong', '', `${titulo}: `), `${lista.join('; ')}.`))
+      : [criar('li', '', 'Aparecem aqui depois das primeiras rodadas com palavras.')]),
+  );
+}
+
+// ---- leitura em dupla
+
+const LEITURAS = 6; // as mais novas
+
+function mostrarDuplas() {
+  const duplas = lerDuplas(memoriaDe(vista)).slice(-LEITURAS).reverse();
+  el('duplas').hidden = duplas.length === 0;
+  el('duplas').replaceChildren(
+    ...duplas.map(({ dia, conto, palavras, tropecos, segundos }) => {
+      const { certas, porMinuto } = medir({ palavras, tropecos: tropecos.length, segundos });
+      const ritmo = porMinuto === null ? '' : `, ${porMinuto} por minuto`;
+      const quais = tropecos.length ? ` Tropeçou em: ${[...new Set(tropecos)].join(', ')}.` : '';
+      const titulo = CONTOS.find((c) => c.id === conto).titulo;
+      return criar('li', '', criar('strong', '', `${dataDoDia(dia)}, ${titulo}: `), `${certas} de ${palavras} palavras sem tropeço${ritmo}.${quais}`);
     }),
   );
 }
@@ -209,7 +279,7 @@ function mostrarJogadores() {
       if (lista.length > 1) {
         item.append(
           criarPerigoso('Tirar', 'Apagar tudo e tirar', () => {
-            apagar(memoriaDe(vaga));
+            apagarAprendizado(memoriaDe(vaga));
             apagarTempo(memoriaDe(vaga));
             apagarLeitura(memoriaDe(vaga));
             apagarEstante(memoriaDe(vaga));

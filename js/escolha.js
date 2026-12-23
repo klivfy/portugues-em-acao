@@ -6,10 +6,10 @@ export function novaPergunta(item, sortear = Math.random) {
   return { ...item, opcoes: sortearRodada(opcoes, opcoes.length, sortear), descartadas: [], resolvida: false };
 }
 
-// Devolve null quando o toque não vale mais.
+// certas: quando mais de uma opção responde. Devolve null quando o toque não vale mais.
 export function responder(pergunta, opcao) {
   if (pergunta.resolvida || pergunta.descartadas.includes(opcao)) return null;
-  const acertou = opcao === pergunta.certa;
+  const acertou = (pergunta.certas ?? [pergunta.certa]).includes(opcao);
   return {
     acertou,
     pergunta: acertou

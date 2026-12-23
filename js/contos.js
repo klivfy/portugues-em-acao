@@ -5,7 +5,9 @@
 // perguntas: sobre um fato; toda resposta é uma palavra de js/conteudo.js, e cada leitura traz
 // uma delas. porque: a resposta é uma frase, e nem sempre está escrita na história. ordem: as
 // páginas (a primeira é 0) que a criança põe em ordem. capa: a página que ilustra a capa do
-// livrinho de dobrar.
+// livrinho de dobrar. pistas: as páginas em que está a pista do porquê. previsao: depois de qual
+// página a criança imagina o que vem; nenhuma opção é errada. Ela fica depois de porque, senão a
+// narração sai com o nome trocado. facil: só sílabas de consoante e vogal.
 //
 // cena: [desenho, esquerda, base, largura, efeito], em porcentagem do quadro. O desenho é um
 // arquivo de img/. Efeitos: 'vira' (espelha), 'tomba' (de cabeça para baixo), 'inclina'.
@@ -24,7 +26,8 @@ export const CONTOS = [
       { frase: 'Quem fez o ninho?', certa: 'galinha', erradas: ['foca', 'tucano'] },
       { frase: 'O que saiu do ovo?', certa: 'pato', erradas: ['galo', 'tatu'] },
     ],
-    porque: { frase: 'Por que a galinha deu um beijo no pato?', certa: 'Porque ela gostou dele.', erradas: ['Porque ela estava com sono.', 'Porque ele fez um bolo.'] },
+    porque: { frase: 'Por que a galinha deu um beijo no pato?', certa: 'Porque ela gostou dele.', erradas: ['Porque ela estava com sono.', 'Porque ele fez um bolo.'], pistas: [4] },
+    previsao: { depois: 2, frase: 'O que vai sair do ovo?', opcoes: ['pato', 'jacaré', 'cobra'] },
     ordem: [0, 2, 4],
   },
   {
@@ -41,7 +44,8 @@ export const CONTOS = [
       { frase: 'De que fruta era o bolo?', certa: 'banana', erradas: ['maçã', 'limão'] },
       { frase: 'Onde Bianca pôs o bolo?', certa: 'janela', erradas: ['cama', 'barco'] },
     ],
-    porque: { frase: 'Por que o tucano foi até a janela?', certa: 'Porque sentiu o cheiro do bolo.', erradas: ['Porque queria dormir.', 'Porque perdeu o chapéu.'] },
+    porque: { frase: 'Por que o tucano foi até a janela?', certa: 'Porque sentiu o cheiro do bolo.', erradas: ['Porque queria dormir.', 'Porque perdeu o chapéu.'], pistas: [2] },
+    previsao: { depois: 1, frase: 'Quem vai chegar na janela?', opcoes: ['tucano', 'macaco', 'abelha'] },
     ordem: [0, 2, 4],
   },
   {
@@ -58,7 +62,8 @@ export const CONTOS = [
       { frase: 'Com o que o rato fez o barco?', certa: 'folha', erradas: ['livro', 'osso'] },
       { frase: 'Quem ajudou o rato?', certa: 'peixe', erradas: ['gato', 'leão'] },
     ],
-    porque: { frase: 'Por que o barco virou?', certa: 'Porque caiu uma chuva forte.', erradas: ['Porque o peixe empurrou.', 'Porque o rato dormiu.'] },
+    porque: { frase: 'Por que o barco virou?', certa: 'Porque caiu uma chuva forte.', erradas: ['Porque o peixe empurrou.', 'Porque o rato dormiu.'], pistas: [2] },
+    previsao: { depois: 1, frase: 'O que vai aparecer no rio?', opcoes: ['chuva', 'jacaré', 'peixe'] },
     ordem: [0, 2, 3],
   },
   {
@@ -75,7 +80,8 @@ export const CONTOS = [
       { frase: 'O que o sapo viu no lago?', certa: 'estrela', erradas: ['navio', 'bola'] },
       { frase: 'Quem falou para olhar o céu?', certa: 'tatu', erradas: ['leão', 'galinha'] },
     ],
-    porque: { frase: 'Por que o sapo não pegou a estrela?', certa: 'Porque ela estava no céu.', erradas: ['Porque o tatu pegou primeiro.', 'Porque ele não sabia nadar.'] },
+    porque: { frase: 'Por que o sapo não pegou a estrela?', certa: 'Porque ela estava no céu.', erradas: ['Porque o tatu pegou primeiro.', 'Porque ele não sabia nadar.'], pistas: [3, 4] },
+    previsao: { depois: 2, frase: 'A estrela está perto de quê?', opcoes: ['lua', 'nuvem', 'peixe'] },
     ordem: [0, 2, 4],
   },
   {
@@ -92,7 +98,8 @@ export const CONTOS = [
       { frase: 'O que o leão perdeu?', certa: 'chave', erradas: ['sapato', 'dado'] },
       { frase: 'Onde estava a chave?', certa: 'chapéu', erradas: ['mala', 'cama'] },
     ],
-    porque: { frase: 'Por que o leão não achava a chave?', certa: 'Porque ela estava no chapéu.', erradas: ['Porque a aranha levou.', 'Porque ela caiu no rio.'] },
+    porque: { frase: 'Por que o leão não achava a chave?', certa: 'Porque ela estava no chapéu.', erradas: ['Porque a aranha levou.', 'Porque ela caiu no rio.'], pistas: [2, 3] },
+    previsao: { depois: 1, frase: 'Onde a chave está?', opcoes: ['chapéu', 'sapato', 'livro'] },
     ordem: [1, 2, 3],
   },
   {
@@ -109,8 +116,66 @@ export const CONTOS = [
       { frase: 'O que o macaco queria conhecer?', certa: 'lua', erradas: ['ilha', 'igreja'] },
       { frase: 'O que o macaco comeu?', certa: 'banana', erradas: ['pipoca', 'torta'] },
     ],
-    porque: { frase: 'Como o macaco foi até a lua?', certa: 'Brincando com uma caixa.', erradas: ['Voando de avião.', 'Andando de carro.'] },
+    porque: { frase: 'Como o macaco foi até a lua?', certa: 'Brincando com uma caixa.', erradas: ['Voando de avião.', 'Andando de carro.'], pistas: [0, 1] },
+    previsao: { depois: 0, frase: 'O que a caixa vai virar?', opcoes: ['foguete', 'barco', 'castelo'] },
     ordem: [0, 2, 4],
+  },
+  {
+    titulo: 'A bola do gato',
+    facil: true,
+    capa: 0,
+    paginas: [
+      { texto: 'O gato viu a bola.', fundo: 'campo', cena: [['fig-gato', 10, 6, 34], ['fig-bola', 64, 6, 20]] },
+      { texto: 'A bola rola, rola.', fundo: 'campo', cena: [['fig-gato', 4, 8, 28], ['fig-bola', 54, 6, 24, 'inclina']] },
+      { texto: 'A bola bate no pato!', fundo: 'campo', cena: [['fig-pato', 48, 6, 38, 'vira'], ['fig-bola', 34, 14, 19]] },
+      { texto: 'O pato pula e toca a bola.', fundo: 'campo', cena: [['fig-pato', 24, 20, 38], ['fig-bola', 62, 52, 18]] },
+      { texto: 'O gato ri, e o pato ri.', fundo: 'campo', cena: [['fig-gato', 10, 6, 34], ['fig-pato', 56, 6, 35, 'vira'], ['fig-bola', 43, 2, 14]] },
+    ],
+    perguntas: [
+      { frase: 'Quem viu a bola?', certa: 'gato', erradas: ['sapo', 'rato'] },
+      { frase: 'Em quem a bola bateu?', certa: 'pato', erradas: ['galo', 'tatu'] },
+    ],
+    porque: { frase: 'Por que o pato pulou?', certa: 'Porque queria tocar a bola.', erradas: ['Porque viu o lobo.', 'Porque estava na cama.'], pistas: [3] },
+    previsao: { depois: 1, frase: 'Em quem a bola vai bater?', opcoes: ['pato', 'vaca', 'sapo'] },
+    ordem: [0, 2, 3],
+  },
+  {
+    titulo: 'O rato e o bolo',
+    facil: true,
+    capa: 0,
+    paginas: [
+      { texto: 'O rato vê o bolo na mesa.', fundo: 'sala', cena: [['fig-rato', 8, 4, 32], ['fig-mesa', 48, 3, 42], ['fig-bolo', 58, 42, 22]] },
+      { texto: 'Ele come, come e come.', fundo: 'sala', cena: [['fig-rato', 26, 6, 38], ['fig-bolo', 58, 6, 22]] },
+      { texto: 'A vaca vê a mesa. Cadê o bolo?', fundo: 'sala', cena: [['fig-vaca', 6, 4, 40], ['fig-mesa', 50, 3, 42]] },
+      { texto: 'O rato fala: fui eu!', fundo: 'sala', cena: [['fig-rato', 12, 4, 32], ['fig-vaca', 54, 4, 40, 'vira']] },
+      { texto: 'O rato dá uma uva à vaca.', fundo: 'sala', cena: [['fig-rato', 8, 4, 32], ['fig-uva', 40, 16, 18], ['fig-vaca', 57, 4, 39, 'vira']] },
+    ],
+    perguntas: [
+      { frase: 'O que o rato comeu?', certa: 'bolo', erradas: ['tomate', 'milho'] },
+      { frase: 'O que o rato deu à vaca?', certa: 'uva', erradas: ['mala', 'bola'] },
+    ],
+    porque: { frase: 'Por que o bolo sumiu?', certa: 'Porque o rato comeu tudo.', erradas: ['Porque a vaca guardou.', 'Porque caiu no rio.'], pistas: [1, 3] },
+    previsao: { depois: 3, frase: 'O que o rato vai dar à vaca?', opcoes: ['uva', 'pipoca', 'sapato'] },
+    ordem: [0, 2, 4],
+  },
+  {
+    titulo: 'O macaco e a banana',
+    facil: true,
+    capa: 3,
+    paginas: [
+      { texto: 'O macaco vê a banana.', fundo: 'campo', cena: [['fig-macaco', 10, 6, 36], ['fig-banana', 62, 56, 20]] },
+      { texto: 'A banana cai!', fundo: 'campo', cena: [['fig-macaco', 10, 6, 32], ['fig-banana', 58, 24, 24, 'tomba']] },
+      { texto: 'A vaca pega a banana.', fundo: 'campo', cena: [['fig-vaca', 42, 6, 44], ['fig-banana', 28, 8, 20]] },
+      { texto: 'O macaco pede: me dá a metade?', fundo: 'campo', cena: [['fig-macaco', 8, 6, 34], ['fig-banana', 42, 4, 16], ['fig-vaca', 55, 6, 40, 'vira']] },
+      { texto: 'A vaca dá a metade, e o macaco ri.', fundo: 'campo', cena: [['fig-macaco', 10, 6, 34], ['fig-banana', 34, 2, 13], ['fig-vaca', 56, 10, 38, 'vira'], ['fig-banana', 52, 2, 13, 'vira']] },
+    ],
+    perguntas: [
+      { frase: 'O que caiu?', certa: 'banana', erradas: ['bola', 'uva'] },
+      { frase: 'Quem pegou a banana?', certa: 'vaca', erradas: ['gato', 'galo'] },
+    ],
+    porque: { frase: 'Por que o macaco ficou feliz?', certa: 'Porque a vaca deu a metade.', erradas: ['Porque a vaca foi embora.', 'Porque ele achou uma bola.'], pistas: [4] },
+    previsao: { depois: 1, frase: 'Quem vai pegar a banana?', opcoes: ['vaca', 'tucano', 'rato'] },
+    ordem: [0, 2, 3],
   },
 ].map((conto, i) => {
   const id = `historia-${i + 1}`;
@@ -120,14 +185,22 @@ export const CONTOS = [
     paginas: conto.paginas.map((p, n) => ({ ...p, audio: `${id}-${n + 1}` })),
     perguntas: conto.perguntas.map((p, n) => ({ ...p, audio: `${id}-p${n + 1}` })),
     porque: { ...conto.porque, audio: `${id}-p3` },
+    previsao: { ...conto.previsao, audio: `${id}-p4` },
   };
 });
 
-// Um fato, um porquê e a ordem do que aconteceu. Quem relê pode encontrar outro fato.
-export function perguntasDaVez({ perguntas, porque, ordem }, sortear = Math.random) {
+// Um fato, um porquê, a frase que prova esse porquê e a ordem do que aconteceu. Quem relê pode
+// encontrar outro fato.
+export function perguntasDaVez({ paginas, perguntas, porque, ordem }, sortear = Math.random) {
   return [
     { ...perguntas[Math.floor(sortear() * perguntas.length)], tipo: 'figura' },
     { ...porque, tipo: 'texto' },
+    {
+      frase: `${porque.frase} ${porque.certa}`,
+      audio: 'detetive-pista',
+      certas: porque.pistas.map((n) => paginas[n].texto),
+      tipo: 'pista',
+    },
     { frase: 'Toque nas cenas na ordem da história!', audio: 'ordem-historia', paginas: ordem, tipo: 'ordem' },
   ];
 }

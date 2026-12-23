@@ -16,7 +16,7 @@ export function sortearRodada(lista, quantas, sortear = Math.random) {
 // completar uma delas com as que já estão na tela. Ao acrescentar palavras, reveja a lista.
 export const IMPROPRIAS = [
   'CA-GA', 'CA-RA-LHO', 'FO-DA', 'MA-CO-NHA', 'MI-JO', 'PEI-DO', 'PI-CA', 'PI-RO-CA', 'RA-BO',
-  'RO-LA', 'SA-CA-NA', 'TA-RA-DO', 'TE-TA', 'TO-BA', 'VI-A-DO',
+  'RA-BÔ', 'RO-LA', 'SA-CA-NA', 'TA-RA-DA', 'TA-RA-DO', 'TE-TA', 'TO-BA', 'VI-A-DO',
 ].map((p) => p.split('-'));
 
 const completaImpropria = (nova, naTela) =>
