@@ -7,9 +7,13 @@ import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarCaca } from './cacar.js';
 import { iniciarHistoria } from './contar.js';
+import { mostrarMissao } from './cumprir.js';
 import { iniciarDitado } from './ditar.js';
+import { mostrarLivrinho } from './dobrar.js';
 import { iniciarEscolha } from './escolher.js';
 import { mostrarFolhas } from './folhas.js';
+import { horaAberta, iniciarLivro, pararLivro } from './folhear.js';
+import { mostrarEstante } from './guardar.js';
 import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
 import { emUso, horaDaPausa, somarTempo } from './pausa.js';
@@ -21,11 +25,14 @@ import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'pausa', 'perfil'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
 // Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
-const SEM_JOGO = ['inicio', 'album', 'pausa', 'responsaveis', 'folhas'];
+const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'livrinho', 'pausa', 'responsaveis', 'folhas'];
+// As telas do adulto, que não fecham o portão.
+const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
+let anterior;
 
 function mostrarTela({ focar = true } = {}) {
   const fase = acharFase(location.hash.slice(1));
@@ -55,13 +62,19 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'trocar') iniciarTroca(fase);
   if (atual === 'voz') iniciarVoz();
   else pararVoz();
+  if (atual === 'livro') iniciarLivro();
+  else pararLivro();
+  if (atual === 'missao') mostrarMissao();
+  if (atual === 'estante') mostrarEstante();
+  if (atual === 'livrinho') mostrarLivrinho(anterior);
   if (atual === 'perfil') mostrarPerfil();
   if (atual === 'inicio') mostrarTurma();
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
   // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
   // deixa tocar som sem um toque; aí a criança toca na capivara.
-  if (COM_INSTRUCAO.includes(atual) && focar) {
+  const lendo = document.documentElement.dataset.lugar === 'lendo'; // silêncio, por favor
+  if (COM_INSTRUCAO.includes(atual) && focar && !lendo) {
     // A capivara guarda a instrução e, em alguns jogos, a palavra da vez, que se ouve sempre.
     const falas = document.querySelector(`[data-tela="${visivel}"] .capivara`).dataset.falar.split(' ');
     if (explicados.has(atual)) falas.shift();
@@ -69,11 +82,12 @@ function mostrarTela({ focar = true } = {}) {
     if (falas.length) falar(...falas);
   }
   if (atual === 'jogos') mostrarAprendidas();
-  if (atual !== 'responsaveis' && atual !== 'folhas') fecharPortao();
+  if (!DO_ADULTO.includes(atual)) fecharPortao();
   if (atual === 'responsaveis') mostrarResumo();
   if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
   if (atual === 'mapa') document.querySelector('.fase.atual')?.scrollIntoView({ block: 'center' });
+  anterior = atual;
 }
 
 document.addEventListener('click', async (evento) => {
@@ -108,6 +122,8 @@ mostrarSons();
 
 aplicarLeitura();
 window.addEventListener('hashchange', () => mostrarTela());
+// O aparelho fechou o jogo enquanto a criança lia: a Hora do livro continua de onde estava.
+if (!location.hash && horaAberta()) history.replaceState(null, '', '#livro');
 mostrarTela({ focar: false });
 
 // Uso sem internet, só no site: extensões e apps já levam o jogo inteiro.

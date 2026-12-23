@@ -5,8 +5,11 @@ import { SITUACOES, aprendidas, avaliar, paraPraticar, separarPalavras } from '.
 import {
   IDADES, VAGAS, acrescentarJogador, bichosLivres, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
 } from './jogadores.js';
+import { apagarEstante, lerEstante } from './estante.js';
 import { ligarVoz, vozLigada } from './gravador.js';
+import { encerrarHora } from './hora.js';
 import { apagarLeitura } from './leitura.js';
+import { apagarMissoes, lerMissoes } from './missoes.js';
 import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
 import { criarPortao } from './portao.js';
 import { apagar, ler, lerPalavras } from './progresso.js';
@@ -87,6 +90,7 @@ export function mostrarResumo() {
   mostrarPainel();
   mostrarJogadores();
   mostrarPausa();
+  mostrarPapel();
   mostrarLeitura(vista);
   el('leitura-de-quem').hidden = lista.length === 1;
   el('leitura-de-quem').textContent = `Estas escolhas valem para o ${nomeDoBicho(lista.find((j) => j.vaga === vista).bicho)}.`;
@@ -208,6 +212,9 @@ function mostrarJogadores() {
             apagar(memoriaDe(vaga));
             apagarTempo(memoriaDe(vaga));
             apagarLeitura(memoriaDe(vaga));
+            apagarEstante(memoriaDe(vaga));
+            apagarMissoes(memoriaDe(vaga));
+            encerrarHora(memoriaDe(vaga));
             tirarJogador(vaga);
             mostrarResumo();
           }),
@@ -252,6 +259,28 @@ el('mais').addEventListener('click', () => {
   darMais(undefined, memoriaDe(vista));
   mostrarPausa();
 });
+
+// ---- leitura no papel
+
+const contar = (quantos, um, varios) => `${quantos} ${quantos === 1 ? um : varios}`;
+
+function mostrarPapel() {
+  const memoria = memoriaDe(vista);
+  const { livros, visitas, leituras } = lerEstante(memoria);
+  el('papel').replaceChildren(
+    criar('li', '', `Livros na estante: ${livros.length}.`),
+    criar('li', '', `Hora do livro: ${contar(leituras.vezes, 'vez', 'vezes')}, ${contar(leituras.minutos, 'minuto', 'minutos')} ao todo.`),
+    criar('li', '', `Missões de papel feitas: ${lerMissoes(memoria).feitas}.`),
+    criar('li', '', `Visitas à biblioteca: ${visitas.length}.`),
+  );
+  el('apagar-estante').hidden = !(livros.length || visitas.length || leituras.vezes);
+  el('apagar-estante').replaceChildren(
+    criarPerigoso('Apagar a estante', 'Tocar de novo para apagar', () => {
+      apagarEstante(memoria);
+      mostrarPapel();
+    }),
+  );
+}
 
 // ---- microfone: começa desligado
 

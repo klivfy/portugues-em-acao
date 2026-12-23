@@ -36,3 +36,15 @@ test('cada tela do jogo tem um endereço conhecido', () => {
   assert.deepEqual(telas.filter((t) => !TELAS.includes(t) && !['escolher', 'fim', 'perfil'].includes(t)), []);
   assert.ok(telas.includes('perfil'));
 });
+
+test('a pausa leva ao livro, e não a outra tela do jogo', () => {
+  const pausa = html.split('data-tela="pausa"')[1].split('</section>')[0];
+  const [primeiro, ...outros] = [...pausa.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(primeiro, 'livro');
+  assert.deepEqual(outros, ['missao', 'estante', 'responsaveis']);
+});
+
+test('do mapa se chega aos livros', () => {
+  const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
+  for (const lugar of ['livro', 'missao', 'estante']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
+});

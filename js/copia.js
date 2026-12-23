@@ -4,8 +4,9 @@ import { VAGAS } from './jogadores.js';
 
 const JOGO = 'portugues-em-acao';
 const GERAIS = ['pea-jogadores', 'pea-pausa'];
-const DE_CADA_UM = ['pea-progresso', 'pea-ultimas', 'pea-palavras', 'pea-fases', 'pea-leitura'];
-// Ficam de fora o microfone, que um adulto liga em cada aparelho, e o tempo jogado hoje.
+const DE_CADA_UM = ['pea-progresso', 'pea-ultimas', 'pea-palavras', 'pea-fases', 'pea-leitura', 'pea-estante', 'pea-missoes'];
+// Ficam de fora o microfone, que um adulto liga em cada aparelho, o tempo jogado hoje e a
+// leitura em andamento.
 const CHAVES = [
   ...GERAIS,
   ...DE_CADA_UM.flatMap((chave) =>
