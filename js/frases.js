@@ -1,21 +1,22 @@
 // Frases de "Leia e escolha" e "Complete a frase". Uma linha por frase:
 // [áudio, frase, resposta certa, errada, errada]. Depois de mudar, gere a narração
-// com ferramentas/gerar_audios.py.
+// com ferramentas/gerar_audios.py. Toda resposta é uma palavra de js/conteudo.js. Em "Leia e
+// escolha", as erradas têm escrita parecida com a certa, para a criança precisar ler.
 const item = ([audio, frase, certa, ...erradas]) => ({ audio, frase, certa, erradas });
 
 export const LER = [
-  ['ler-01', 'O gato bebe leite.', '🐱', '🐶', '🐟'],
-  ['ler-02', 'A vaca come capim.', '🐄', '🐷', '🐔'],
-  ['ler-03', 'O macaco come banana.', '🐒', '🐘', '🐢'],
-  ['ler-04', 'O pato nada no lago.', '🦆', '🐝', '🐭'],
-  ['ler-05', 'A lua brilha à noite.', '🌙', '☀️', '🌧️'],
-  ['ler-06', 'O sino faz blim-blom.', '🔔', '🥁', '🎸'],
-  ['ler-07', 'A menina chuta a bola.', '⚽', '🪁', '🧸'],
-  ['ler-08', 'O bolo tem velas.', '🎂', '🍕', '🍎'],
-  ['ler-09', 'O jacaré tem dentes grandes.', '🐊', '🦋', '🐌'],
-  ['ler-10', 'A uva é roxa.', '🍇', '🍊', '🍓'],
-  ['ler-11', 'O sapato fica no pé.', '👞', '🧢', '🧤'],
-  ['ler-12', 'O fogo é muito quente.', '🔥', '🧊', '🍦'],
+  ['ler-01', 'O gato bebe leite.', 'gato', 'pato', 'sapo'],
+  ['ler-02', 'A vaca come capim.', 'vaca', 'casa', 'cama'],
+  ['ler-03', 'O macaco come banana.', 'macaco', 'cavalo', 'jacaré'],
+  ['ler-04', 'O pato nada no lago.', 'pato', 'gato', 'sapato'],
+  ['ler-05', 'A lua brilha à noite.', 'lua', 'uva', 'sino'],
+  ['ler-06', 'O sino faz blim-blom.', 'sino', 'sapo', 'dado'],
+  ['ler-07', 'A menina chuta a bola.', 'bola', 'bolo', 'lobo'],
+  ['ler-08', 'O bolo tem velas.', 'bolo', 'bola', 'lobo'],
+  ['ler-09', 'O jacaré tem dentes grandes.', 'jacaré', 'macaco', 'cavalo'],
+  ['ler-10', 'A uva é roxa.', 'uva', 'lua', 'ovo'],
+  ['ler-11', 'O sapato fica no pé.', 'sapato', 'sapo', 'pato'],
+  ['ler-12', 'O fogo é muito quente.', 'fogo', 'lobo', 'dado'],
 ].map(item);
 
 export const COMPLETAR = [

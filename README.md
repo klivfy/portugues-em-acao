@@ -10,7 +10,8 @@ O jogo proporá desafios curtos e lúdicos de leitura, vocabulário, escrita e e
 
 - **Aplicação:** web, totalmente em 2D.
 - **Linguagens:** HTML, CSS e JavaScript (módulos ES), sem engine, bibliotecas ou etapa de build.
-- **Arte e sons:** SVG e Web Audio, gerados em código.
+- **Arte e sons:** SVG e Web Audio, feitos em código. Narração gravada em `audio/`.
+- **Letra:** versão reduzida da Andika (SIL Open Font License, em `css/letra-licenca.txt`).
 - **Plataformas-alvo:** site (PWA), Android, Windows e extensões para Chrome, Edge e Firefox. iOS adiado.
 
 ## Como rodar

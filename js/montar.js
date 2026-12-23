@@ -1,9 +1,12 @@
 import { PALAVRAS } from './conteudo.js';
-import { colocar, conferir, dica, novaPartida, retirar, sortearRodada } from './palavra.js';
+import { festejar, reagir } from './mascote.js';
+import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas, sortearRodada } from './palavra.js';
 import { falar, preparar } from './narracao.js';
 import { registrarRodada } from './progresso.js';
+import { tocarEfeito } from './sons.js';
 
 const POR_RODADA = 5;
+const PECAS = 4; // sílabas da palavra mais as que sobram
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
 const tela = document.querySelector('[data-tela="montar"]');
 const el = (nome) => tela.querySelector(`[data-montar="${nome}"]`);
@@ -31,26 +34,20 @@ export function pararRodada() {
 
 function abrirPalavra() {
   const atual = rodada[numero];
-  partida = novaPartida(atual);
+  partida = novaPartida(atual, sortearIntrusas(atual, PALAVRAS, PECAS - atual.silabas.length));
   travado = false;
   el('contador').textContent = `Palavra ${numero + 1} de ${POR_RODADA}`;
-  el('figura').textContent = atual.figura;
+  el('figura').src = atual.figura;
   el('proxima').hidden = true;
   el('pecas').hidden = false;
-  preparar('muito-bem', 'quase', atual.audio, ...atual.silabas.map((s) => audioDaSilaba(atual, s)));
-  avisar('Arraste ou toque nas sílabas.');
+  preparar('muito-bem', 'quase', 'voce-montou', atual.audio, ...partida.pecas.map((p) => p.audio));
+  reagir(tela, 'oi', 'Monte a palavra. Tem sílaba sobrando!');
   el('casas').replaceChildren(...partida.casas.map((_, i) => criarCasa(i)));
   el('pecas').replaceChildren(...partida.pecas.map(criarPeca));
   desenhar();
 }
 
-function audioDaSilaba({ audio, silabas }, texto) {
-  return `${audio}-${silabas.indexOf(texto) + 1}`;
-}
-
-function avisar(texto) {
-  el('recado').textContent = texto;
-}
+const pecaDe = (id) => partida.pecas.find((p) => p.id === id);
 
 function criarCasa(indice) {
   const casa = document.createElement('button');
@@ -98,12 +95,12 @@ function criarPeca({ id, texto }) {
     if (!inicio) return;
     const casa = arrastou && casaEm(e.clientX, e.clientY);
     soltar();
-    if (casa) jogar(id, texto, Number(casa.dataset.casa));
+    if (casa) jogar(id, Number(casa.dataset.casa));
   });
   peca.addEventListener('pointercancel', soltar);
   // Toque, mouse e teclado chegam aqui; o clique que sobra de um arrasto não conta.
   peca.addEventListener('click', () => {
-    if (!arrastou) jogar(id, texto);
+    if (!arrastou) jogar(id);
     arrastou = false;
   });
   return peca;
@@ -118,16 +115,21 @@ function casaEm(x, y) {
   });
 }
 
-function jogar(id, texto, casa) {
+function jogar(id, casa) {
   if (travado) return;
   partida = colocar(partida, id, casa);
   desenhar();
-  const atual = rodada[numero];
-  const { resultado, partida: depois } = conferir(partida);
-  const comentario = { incompleta: [], certa: ['muito-bem', atual.audio], errada: ['quase'] }[resultado];
-  falar(audioDaSilaba(atual, texto), ...comentario);
-  if (resultado === 'certa') acertou();
-  if (resultado === 'errada') errou(depois);
+  const { audio } = pecaDe(id);
+  const { resultado, certas, partida: depois } = conferir(partida);
+  if (resultado === 'incompleta') {
+    tocarEfeito('encaixe');
+    falar(audio);
+  }
+  if (resultado === 'certa') {
+    falar(audio, 'muito-bem', rodada[numero].audio);
+    acertou();
+  }
+  if (resultado === 'errada') errou(depois, certas);
 }
 
 function acertou() {
@@ -135,29 +137,37 @@ function acertou() {
   if (partida.erros === 0) dePrimeira += 1;
   const { palavra } = rodada[numero];
   el('casas').classList.add('certa');
-  avisar(`Muito bem! ${palavra}`);
+  tocarEfeito('acerto');
+  reagir(tela, 'feliz', `Muito bem! ${palavra}!`);
   el('pecas').hidden = true;
   el('proxima').hidden = false;
   el('proxima').focus();
 }
 
-function errou(depois) {
+// Mostra e fala o que foi montado, para a criança comparar com a figura.
+function errou(depois, certas) {
   travado = true;
+  const montadas = partida.casas.map(pecaDe);
   el('casas').classList.add('errada');
-  avisar('Quase! Tente de novo.');
+  [...el('casas').children].forEach((casa, i) => casa.classList.add(certas[i] ? 'acertou' : 'trocar'));
+  tocarEfeito('erro');
+  reagir(tela, 'pensa', `Você montou ${montadas.map((p) => p.texto).join('')}. Troque o que está marcado.`);
+  falar('voce-montou', ...montadas.map((p) => p.audio), dica(depois) === null ? 'quase' : 'dica');
   espera = setTimeout(() => {
     partida = depois;
     travado = false;
     desenhar();
-  }, 900);
+    if (dica(partida) !== null) reagir(tela, 'pensa', 'Olhe a sílaba verde!');
+  }, 2600);
 }
 
 function desenhar() {
-  const texto = (id) => partida.pecas.find((p) => p.id === id).texto;
+  const texto = (id) => pecaDe(id).texto;
   el('casas').classList.remove('certa', 'errada');
   [...el('casas').children].forEach((casa, i) => {
     const id = partida.casas[i];
     casa.textContent = id === null ? '' : texto(id);
+    casa.classList.remove('acertou', 'trocar');
     casa.classList.toggle('cheia', id !== null);
     casa.setAttribute('aria-label', id === null ? `Casa ${i + 1}, vazia` : `Casa ${i + 1}, ${texto(id)}. Tocar para retirar`);
   });
@@ -167,6 +177,15 @@ function desenhar() {
     peca.classList.toggle('usada', partida.casas.includes(id));
     peca.classList.toggle('dica', id === ajuda);
   }
+}
+
+function criarFeita({ palavra, figura }) {
+  const item = document.createElement('li');
+  const imagem = document.createElement('img');
+  imagem.src = figura;
+  imagem.alt = '';
+  item.append(imagem, palavra);
+  return item;
 }
 
 el('proxima').addEventListener('click', () => {
@@ -179,7 +198,10 @@ el('proxima').addEventListener('click', () => {
   registrarRodada('montar', { acertos: dePrimeira, total: POR_RODADA });
   el('jogo').hidden = true;
   el('fim').hidden = false;
-  el('palavras').textContent = rodada.map((p) => p.palavra).join(', ');
+  el('palavras').replaceChildren(...rodada.map(criarFeita));
+  reagir(tela, 'feliz', 'Parabéns!');
+  tocarEfeito('fim');
+  festejar();
   el('fim').querySelector('h2').focus();
   falar('fim');
 });

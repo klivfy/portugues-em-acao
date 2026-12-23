@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
-const CACHE = 'pea-v1';
+const CACHE = 'pea-v2';
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(

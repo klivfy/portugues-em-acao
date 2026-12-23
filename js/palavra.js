@@ -12,13 +12,27 @@ export function sortearRodada(lista, quantas, sortear = Math.random) {
   return embaralhar(lista, sortear).slice(0, quantas);
 }
 
-export function novaPartida({ silabas }, sortear = Math.random) {
-  let textos = embaralhar(silabas, sortear);
-  // Se saiu pronta, gira até ficar diferente.
-  while (textos.join('') === silabas.join('')) textos = [...textos.slice(1), textos[0]];
+// Sílabas que não são da palavra, tiradas das outras. Vêm primeiro as parecidas, com a
+// mesma consoante ou a mesma vogal, para a criança precisar ler.
+export function sortearIntrusas({ silabas }, lista, quantas, sortear = Math.random) {
+  const outras = new Map();
+  for (const item of embaralhar(lista, sortear)) {
+    item.silabas.forEach((texto, i) => {
+      if (!silabas.includes(texto) && !outras.has(texto)) outras.set(texto, `${item.audio}-${i + 1}`);
+    });
+  }
+  const parecida = (texto) => silabas.some((s) => s[0] === texto[0] || s.at(-1) === texto.at(-1));
+  return [...outras]
+    .map(([texto, audio]) => ({ texto, audio }))
+    .sort((a, b) => parecida(b.texto) - parecida(a.texto))
+    .slice(0, quantas);
+}
+
+export function novaPartida({ silabas, audio }, intrusas = [], sortear = Math.random) {
+  const daPalavra = silabas.map((texto, i) => ({ texto, audio: `${audio}-${i + 1}` }));
   return {
     silabas,
-    pecas: textos.map((texto, id) => ({ id, texto })),
+    pecas: embaralhar([...daPalavra, ...intrusas], sortear).map((peca, id) => ({ id, ...peca })),
     casas: silabas.map(() => null),
     erros: 0,
   };
@@ -40,9 +54,10 @@ export function retirar(partida, casa) {
 export function conferir(partida) {
   if (partida.casas.includes(null)) return { resultado: 'incompleta', partida };
   const certas = partida.casas.map((id, i) => textoDe(partida, id) === partida.silabas[i]);
-  if (certas.every(Boolean)) return { resultado: 'certa', partida };
+  if (certas.every(Boolean)) return { resultado: 'certa', certas, partida };
   return {
     resultado: 'errada',
+    certas,
     partida: {
       ...partida,
       casas: partida.casas.map((id, i) => (certas[i] ? id : null)),

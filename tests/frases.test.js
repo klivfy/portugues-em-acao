@@ -17,10 +17,10 @@ test('cada pergunta tem três opções diferentes', () => {
   }
 });
 
-test('em "Complete a frase" há uma lacuna e toda opção é uma palavra já narrada', () => {
+test('em "Complete a frase" há uma lacuna, e toda opção é uma palavra com som e figura', () => {
   const conhecidas = new Set(PALAVRAS.map((p) => p.palavra.toLowerCase()));
-  for (const { frase, certa, erradas } of COMPLETAR) {
-    assert.equal(frase.split('___').length, 2, frase);
+  for (const { frase } of COMPLETAR) assert.equal(frase.split('___').length, 2, frase);
+  for (const { certa, erradas } of [...LER, ...COMPLETAR]) {
     for (const opcao of [certa, ...erradas]) assert.ok(conhecidas.has(opcao), opcao);
   }
 });

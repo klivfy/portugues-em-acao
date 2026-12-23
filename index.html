@@ -13,6 +13,10 @@
 </head>
 <body>
   <main>
+    <button type="button" class="sons" data-sons aria-label="Efeitos sonoros" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="corte" d="M3 3l18 18"/></svg>
+    </button>
+
     <section data-tela="inicio" class="inicio">
       <h1 tabindex="-1">Português em Ação</h1>
       <div class="blocos" role="group" aria-label="Toque para ouvir as sílabas de Português">
@@ -20,7 +24,10 @@
         <button type="button" data-falar="tu">TU</button>
         <button type="button" data-falar="gues">GUÊS</button>
       </div>
-      <p>Toque nos blocos para ouvir. Depois, vamos brincar!</p>
+      <div class="mascote grande">
+        <button type="button" class="capivara" data-falar="instrucao-inicio" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!</p>
+      </div>
       <a class="botao" href="#jogos">Jogar</a>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
@@ -28,16 +35,23 @@
     <section data-tela="jogos" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Escolha um jogo</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-jogos" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Qual jogo você quer jogar?</p>
+      </div>
       <ol class="jogos">
         <li class="amarelo">
+          <img src="img/fig-bola.svg" alt="">
           <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p><p data-estrelas="montar"></p></div>
           <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
         </li>
         <li class="coral">
+          <img src="img/fig-gato.svg" alt="">
           <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p><p data-estrelas="ler"></p></div>
           <a class="botao" href="#ler" aria-label="Jogar Leia e escolha">Jogar</a>
         </li>
         <li class="verde">
+          <img src="img/fig-sapo.svg" alt="">
           <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
@@ -47,20 +61,23 @@
     <section data-tela="montar" class="montar" hidden>
       <a class="discreto" href="#jogos">Voltar</a>
       <h1 tabindex="-1">Monte a palavra</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-montar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
       <div data-montar="jogo">
-        <p data-montar="contador"></p>
+        <p data-montar="contador" class="contador"></p>
         <div class="figura">
-          <span data-montar="figura" aria-hidden="true"></span>
+          <img data-montar="figura" alt="">
           <button type="button" data-montar="ouvir">Ouvir a palavra</button>
         </div>
         <div data-montar="casas" class="casas" role="group" aria-label="Palavra"></div>
-        <p data-montar="recado" class="recado" role="status"></p>
         <div data-montar="pecas" class="pecas" role="group" aria-label="Sílabas"></div>
         <button type="button" class="botao" data-montar="proxima" hidden>Próxima</button>
       </div>
       <div data-montar="fim" hidden>
         <h2 tabindex="-1">Você montou 5 palavras!</h2>
-        <p data-montar="palavras" class="recado"></p>
+        <ul data-montar="palavras" class="feitas"></ul>
         <button type="button" class="botao" data-montar="outra">Jogar de novo</button>
       </div>
     </section>
@@ -68,12 +85,15 @@
     <section data-tela="escolher" class="montar escolher" hidden>
       <a class="discreto" href="#jogos">Voltar</a>
       <h1 tabindex="-1">Leia e escolha</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-ler" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
       <div data-escolher="jogo">
-        <p data-escolher="contador"></p>
+        <p data-escolher="contador" class="contador"></p>
         <p data-escolher="frase" class="frase"></p>
         <button type="button" data-escolher="ouvir">Ouvir a frase</button>
         <div data-escolher="opcoes" role="group" aria-label="Respostas"></div>
-        <p data-escolher="recado" class="recado" role="status"></p>
         <button type="button" class="botao" data-escolher="proxima" hidden>Próxima</button>
       </div>
       <div data-escolher="fim" hidden>

@@ -30,6 +30,15 @@ FRASES = {
     "fim": "Você montou cinco palavras!",
     "fim-ler": "Você respondeu cinco perguntas!",
     "fim-completar": "Você completou cinco frases!",
+    "voce-montou": "Você montou:",
+    "voce-escolheu": "Você escolheu:",
+    "dica": "Olhe a sílaba verde!",
+    # Instruções: a capivara fala em cada tela.
+    "instrucao-inicio": "Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!",
+    "instrucao-jogos": "Qual jogo você quer jogar?",
+    "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
+    "instrucao-ler": "Leia a frase e toque na figura certa.",
+    "instrucao-completar": "Leia a frase e toque na palavra que falta.",
     # Blocos da página inicial.
     "por": "Pôr.",
     "tu": "Tú.",
@@ -50,7 +59,7 @@ def falas():
     """Texto falado em cada arquivo."""
     textos = dict(FRASES)
     conteudo = (RAIZ / "js" / "conteudo.js").read_text(encoding="utf-8")
-    for divisao in re.findall(r"\['([^']+)', '", conteudo):
+    for divisao in re.findall(r"'([A-ZÀ-Ú]+(?:-[A-ZÀ-Ú]+)+)'", conteudo):
         silabas = divisao.split("-")
         palavra = "".join(silabas)
         textos[nome(palavra)] = f"{palavra.capitalize()}."
