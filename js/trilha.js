@@ -3,9 +3,11 @@
 import { SONS } from './caca.js';
 import { acharPalavra } from './conteudo.js';
 import { COMPLETAR, LER } from './frases.js';
+import { acharLetra } from './letras.js';
 import { trocas } from './troca.js';
 
 const palavras = (nomes) => nomes.split(' ').map(acharPalavra);
+const letras = (nomes) => nomes.split(' ').map(acharLetra);
 const sons = (letras) => letras.split(' ').map((letra) => SONS.find((s) => s.letra === letra));
 
 export const ILHAS = [
@@ -17,6 +19,12 @@ export const ILHAS = [
       { jogo: 'cacar', itens: sons('M F V L S') },
       { jogo: 'cacar', itens: sons('B P T D N') },
       { jogo: 'cacar', itens: sons('C G R CH') },
+      // primeiro as letras de traço reto, depois as de curva
+      { jogo: 'tracar', itens: letras('I L T E F') },
+      { jogo: 'tracar', itens: letras('H A V M N') },
+      { jogo: 'tracar', itens: letras('O C U J Q') },
+      { jogo: 'tracar', itens: letras('D P B R G S') },
+      { jogo: 'tracar', itens: letras('X Z K W Y') },
     ],
   },
   {
@@ -28,6 +36,8 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('dado sino fogo lobo cama') },
       { jogo: 'montar', itens: palavras('bala mala mesa rato dedo') },
       { jogo: 'montar', itens: palavras('foca galo rede roda vela') },
+      { jogo: 'ditar', itens: palavras('lua uva ovo bola gato') },
+      { jogo: 'ditar', itens: palavras('pato sapo vaca dedo fogo') },
     ],
   },
   {
@@ -38,6 +48,7 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('jacaré pipoca sapato') },
       { jogo: 'montar', itens: null },
       { jogo: 'montar', itens: palavras('tatu navio janela tucano urubu') },
+      { jogo: 'ditar', itens: palavras('macaco pipoca tomate cavalo janela') },
     ],
   },
   {
@@ -56,6 +67,8 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('dente tambor osso castelo foguete') },
       { jogo: 'montar', itens: palavras('balão leão avião limão maçã') },
       { jogo: 'montar', itens: palavras('lápis anel nuvem violão') },
+      { jogo: 'ditar', itens: palavras('chuva folha ninho galinha queijo') },
+      { jogo: 'ditar', itens: palavras('prato livro porta leão maçã') },
     ],
   },
   {

@@ -32,6 +32,9 @@ FRASES = {
     "fim-completar": "Você completou cinco frases!",
     "voce-montou": "Você montou:",
     "voce-escolheu": "Você escolheu:",
+    "fim-tracar": "Você traçou cinco letras!",
+    "fim-ditar": "Você escreveu cinco palavras!",
+    "volte-bolinha": "Volte para a bolinha!",
     "fim-cacar": "Você achou os sons!",
     "fim-trocar": "Você trocou cinco palavras!",
     "outro-som": "Esta começa com outro som.",
@@ -43,6 +46,8 @@ FRASES = {
     "instrucao-jogos": "Qual jogo você quer jogar?",
     "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
     "instrucao-cacar": "Ouça a palavra. Depois, toque nas figuras que começam com o mesmo som!",
+    "instrucao-tracar": "Comece na bolinha e siga a seta com o dedo!",
+    "instrucao-ditar": "Ouça a palavra e escreva, letra por letra!",
     "instrucao-trocar": "Troque um pedaço da palavra, para ela combinar com a figura!",
     "instrucao-ler": "Leia a frase e toque na figura certa.",
     "instrucao-completar": "Leia a frase e toque na palavra que falta.",
@@ -58,6 +63,15 @@ FRASES = {
     "por": "Pôr.",
     "tu": "Tú.",
     "gues": "Guês.",
+}
+
+# Nome de cada letra, escrito como se fala.
+LETRAS = {
+    "a": "Á", "b": "Bê", "c": "Cê!", "d": "Dê", "e": "É", "f": "Éfe", "g": "Gê", "h": "Agá", "i": "Í!",
+    "j": "Jóta", "k": "Cá", "l": "Éle", "m": "Ême", "n": "Êne", "o": "Ó", "p": "Pê", "q": "Quê",
+    "r": "Érre", "s": "Ésse", "t": "Tê", "u": "Ú", "v": "Vê", "w": "Dáblio", "x": "Xis",
+    "y": "Ípsilon", "z": "Zê", "a-agudo": "Á, com acento agudo", "e-agudo": "É, com acento agudo",
+    "a-til": "Á, com til", "c-cedilha": "Cê cedilha",
 }
 
 # Sílabas soltas: o acento faz a vogal soar como se escreve.
@@ -86,6 +100,7 @@ def nome(palavra):
 def falas():
     """Texto falado em cada arquivo."""
     textos = dict(FRASES)
+    textos.update({f"letra-{letra}": som if som[-1] == "!" else f"{som}." for letra, som in LETRAS.items()})
     conteudo = (RAIZ / "js" / "conteudo.js").read_text(encoding="utf-8")
     for divisao in re.findall(r"'([A-ZÀ-Ú]+(?:-[A-ZÀ-Ú]+)+)'", conteudo):
         silabas = divisao.split("-")

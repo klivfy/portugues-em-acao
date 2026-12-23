@@ -1,4 +1,4 @@
-import { PALAVRAS, simples } from './conteudo.js';
+import { PALAVRAS, conhecidas, simples } from './conteudo.js';
 import { mostrarFim } from './fim.js';
 import { reagir } from './mascote.js';
 import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas } from './palavra.js';
@@ -20,9 +20,6 @@ let travado = false;
 let espera;
 
 const nomeDe = (palavra) => palavra.audio;
-
-// Fora das fases, palavra difícil só entra depois que a criança a encontrou na trilha.
-const conhecidas = (vistas) => PALAVRAS.filter((p) => simples(p) || vistas[p.audio]);
 
 export function iniciarRodada(fase) {
   clearTimeout(espera);

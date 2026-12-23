@@ -4,8 +4,10 @@ import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
 
 const NOMES = {
   cacar: 'Caça ao som',
+  tracar: 'Trace a letra',
   montar: 'Monte a palavra',
   trocar: 'Troca-sílaba',
+  ditar: 'Ditado mágico',
   ler: 'Leia e escolha',
   completar: 'Complete a frase',
 };
