@@ -1,5 +1,6 @@
 // Mostra o progresso: estrelas para a criança e um resumo para os responsáveis.
-import { JOGOS, apagar, ler } from './progresso.js';
+import { PALAVRAS } from './conteudo.js';
+import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
 
 const NOMES = { montar: 'Monte a palavra', ler: 'Leia e escolha', completar: 'Complete a frase' };
 const lista = document.querySelector('[data-progresso]');
@@ -16,6 +17,13 @@ export function mostrarEstrelas() {
   }
 }
 
+function figurinhas() {
+  const item = document.createElement('li');
+  const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
+  item.textContent = `Figurinhas no álbum: ${ganhas} de ${PALAVRAS.length}.`;
+  return item;
+}
+
 export function mostrarResumo() {
   const tudo = ler();
   lista.replaceChildren(
@@ -27,6 +35,7 @@ export function mostrarResumo() {
         : `${NOMES[jogo]}: ainda não jogado.`;
       return item;
     }),
+    figurinhas(),
   );
   botao.textContent = 'Apagar progresso';
 }

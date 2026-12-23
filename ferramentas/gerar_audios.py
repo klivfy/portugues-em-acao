@@ -30,6 +30,23 @@ FRASES = {
     "fim": "Você montou cinco palavras!",
     "fim-ler": "Você respondeu cinco perguntas!",
     "fim-completar": "Você completou cinco frases!",
+    "voce-montou": "Você montou:",
+    "voce-escolheu": "Você escolheu:",
+    "dica": "Olhe a sílaba verde!",
+    # Instruções: a capivara fala em cada tela.
+    "instrucao-inicio": "Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!",
+    "instrucao-jogos": "Qual jogo você quer jogar?",
+    "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
+    "instrucao-ler": "Leia a frase e toque na figura certa.",
+    "instrucao-completar": "Leia a frase e toque na palavra que falta.",
+    "instrucao-mapa": "Para onde vamos hoje? Toque em um número!",
+    "instrucao-album": "Este é o seu álbum! Toque em uma figurinha para ouvir.",
+    "em-breve": "Esta ilha ainda está sendo construída. Volte depois!",
+    "fase-trancada": "Termine a fase anterior primeiro!",
+    "rever": "Vamos rever esta palavra!",
+    "fim-fase": "Você terminou a fase!",
+    "figurinha-nova": "E ganhou figurinha nova!",
+    "figurinha-falta": "Acerte esta palavra de primeira para ganhar a figurinha!",
     # Blocos da página inicial.
     "por": "Pôr.",
     "tu": "Tú.",
@@ -50,7 +67,7 @@ def falas():
     """Texto falado em cada arquivo."""
     textos = dict(FRASES)
     conteudo = (RAIZ / "js" / "conteudo.js").read_text(encoding="utf-8")
-    for divisao in re.findall(r"\['([^']+)', '", conteudo):
+    for divisao in re.findall(r"'([A-ZÀ-Ú]+(?:-[A-ZÀ-Ú]+)+)'", conteudo):
         silabas = divisao.split("-")
         palavra = "".join(silabas)
         textos[nome(palavra)] = f"{palavra.capitalize()}."
@@ -60,6 +77,8 @@ def falas():
     frases = (RAIZ / "js" / "frases.js").read_text(encoding="utf-8")
     for arquivo, frase, certa in re.findall(r"\['((?:ler|completar)-\d+)', '([^']+)', '([^']+)'", frases):
         textos[arquivo] = frase.replace("___", certa)
+    for arquivo, frase in re.findall(r"\['(frase-\w+)', '([^']+)'\]", frases):
+        textos[arquivo] = frase
     return textos
 
 

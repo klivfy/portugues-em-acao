@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { telaDoHash } from '../js/rotas.js';
 
 test('cada endereço abre a sua tela', () => {
-  assert.equal(telaDoHash('#jogos'), 'jogos');
+  for (const lugar of ['mapa', 'album', 'jogos']) assert.equal(telaDoHash(`#${lugar}`), lugar);
   for (const jogo of ['montar', 'ler', 'completar']) assert.equal(telaDoHash(`#${jogo}`), jogo);
   assert.equal(telaDoHash('#responsaveis'), 'responsaveis');
 });
