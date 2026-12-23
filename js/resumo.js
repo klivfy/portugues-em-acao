@@ -4,6 +4,7 @@ import { SITUACOES, avaliar, paraPraticar, separarPalavras } from './habilidades
 import {
   VAGAS, acrescentarJogador, bichosLivres, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
 } from './jogadores.js';
+import { ligarVoz, vozLigada } from './gravador.js';
 import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
 import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
 import { criarBicho, nomeDoBicho } from './turma.js';
@@ -82,6 +83,7 @@ export function mostrarResumo() {
   mostrarPainel();
   mostrarJogadores();
   mostrarPausa();
+  mostrarVoz();
 }
 
 // ---- painel por habilidade
@@ -133,6 +135,7 @@ function mostrarPainel() {
     criar('li', '', `Está aprendendo: ${aprendendo.length ? minusculas(aprendendo) : 'nenhuma agora'}.`),
     criar('li', '', `Errou na última vez: ${praticar.length ? minusculas(praticar) : 'nenhuma'}.`),
     criar('li', '', `Figurinhas no álbum: ${ganhas} de ${PALAVRAS.length}.`),
+    criar('li', '', `Rodadas de leitura em voz alta: ${ler(memoria).voz.rodadas}.`),
   );
   el('apagar').replaceChildren(
     criarPerigoso('Apagar este progresso', 'Tocar de novo para apagar', () => {
@@ -226,4 +229,16 @@ function mostrarPausa() {
 el('mais').addEventListener('click', () => {
   darMais(undefined, memoriaDe(vista));
   mostrarPausa();
+});
+
+// ---- microfone: começa desligado
+
+function mostrarVoz() {
+  el('voz').textContent = vozLigada() ? 'Desligar o microfone' : 'Ligar o microfone';
+  el('voz-estado').textContent = vozLigada() ? 'O microfone está ligado para este jogo.' : 'O microfone está desligado.';
+}
+
+el('voz').addEventListener('click', () => {
+  ligarVoz(!vozLigada());
+  mostrarVoz();
 });

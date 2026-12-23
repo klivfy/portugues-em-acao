@@ -16,8 +16,9 @@ import { ligarSons, sonsLigados } from './sons.js';
 import { fecharPortao, mostrarEstrelas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
+import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'pausa'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'voz', 'pausa'];
 // Continuam abertas depois da pausa combinada.
 const SEM_JOGO = ['inicio', 'album', 'pausa', 'responsaveis', 'folhas'];
 const explicados = new Set();
@@ -47,6 +48,8 @@ function mostrarTela({ focar = true } = {}) {
   else pararTracado();
   if (atual === 'ditar') iniciarDitado(fase);
   if (atual === 'trocar') iniciarTroca(fase);
+  if (atual === 'voz') iniciarVoz();
+  else pararVoz();
   if (atual === 'inicio') mostrarTurma();
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();

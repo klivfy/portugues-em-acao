@@ -100,6 +100,11 @@
           <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
+        <li class="coral">
+          <img src="img/microfone.svg" alt="">
+          <div><h2>Fale comigo</h2><p>Leia em voz alta.</p><p data-estrelas="voz"></p></div>
+          <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
+        </li>
       </ol>
     </section>
 
@@ -213,6 +218,27 @@
       </div>
     </section>
 
+    <section data-tela="voz" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Fale comigo</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-voz" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <p data-voz="desligada"><a class="botao" href="#responsaveis">Sou adulto</a></p>
+      <div data-voz="jogo" class="leitura-em-voz" hidden>
+        <p data-voz="contador" class="contador"></p>
+        <img data-voz="figura" class="figura-da-frase" alt="">
+        <p data-voz="frase" class="frase"></p>
+        <button type="button" data-voz="gravar" class="gravar">Gravar</button>
+        <div data-voz="depois" class="ouvir-vozes" role="group" aria-label="Ouvir" hidden>
+          <button type="button" data-voz="minha">Minha voz</button>
+          <button type="button" data-voz="bianca">Voz da Bianca</button>
+        </div>
+        <button type="button" class="botao" data-voz="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
     <section data-tela="fim" class="montar" hidden>
       <h1 tabindex="-1">Parabéns!</h1>
       <div class="mascote">
@@ -273,6 +299,12 @@
         <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
         <p data-adulto="hoje"></p>
         <button type="button" data-adulto="mais"></button>
+
+        <h2>Fale comigo</h2>
+        <p>Neste jogo a criança lê uma frase em voz alta, grava e se ouve. A gravação não é guardada nem enviada: ela some quando a criança passa para outra frase ou sai do jogo.</p>
+        <p data-adulto="voz-estado" role="status"></p>
+        <button type="button" data-adulto="voz"></button>
+        <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
 
         <div data-imprime>
           <h2>Atividades no papel</h2>
