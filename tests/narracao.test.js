@@ -34,3 +34,16 @@ test('uma fala nova interrompe a anterior', async () => {
 test('avisa quando o som não toca', async () => {
   assert.equal(await falar('falta-1'), false);
 });
+
+test('a voz fica mais devagar para quem o responsável escolheu', async () => {
+  let ritmo;
+  const tocar = globalThis.Audio.prototype.play;
+  globalThis.Audio.prototype.play = function () { ritmo = this.defaultPlaybackRate; return tocar.call(this); };
+  await falar('bola');
+  assert.equal(ritmo, 1);
+  globalThis.localStorage = { getItem: (k) => (k === 'pea-leitura' ? '{"fala":"devagar"}' : null) };
+  await falar('bola');
+  assert.equal(ritmo, 0.8);
+  delete globalThis.localStorage;
+  globalThis.Audio.prototype.play = tocar;
+});

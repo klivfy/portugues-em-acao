@@ -24,3 +24,10 @@ test('em "Complete a frase" há uma lacuna, e toda opção é uma palavra com so
     for (const opcao of [certa, ...erradas]) assert.ok(conhecidas.has(opcao), opcao);
   }
 });
+
+test('a pista de "Leia e escolha" não traz nenhuma das respostas escrita', () => {
+  for (const { frase, certa, erradas } of LER) {
+    const escritas = frase.toLowerCase().match(/\p{L}+/gu);
+    for (const opcao of [certa, ...erradas]) assert.ok(!escritas.includes(opcao), `${frase} ${opcao}`);
+  }
+});

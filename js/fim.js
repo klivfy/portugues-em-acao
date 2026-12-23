@@ -1,11 +1,20 @@
 // A tela do fim da rodada, igual para todos os jogos.
 import { acharPalavraPorAudio } from './conteudo.js';
+import { criarLetra } from './desenho.js';
+import { escolherLivrinho } from './dobrar.js';
+import { acharLetra, asDuasFormas } from './letras.js';
 import { festejar, reagir } from './mascote.js';
 import { falar } from './narracao.js';
 import { tocarEfeito } from './sons.js';
 
 const JOGO_LIVRE = {
   montar: ['Você montou 5 palavras!', 'fim'],
+  cacar: ['Você achou os sons!', 'fim-cacar'],
+  tracar: ['Você traçou 5 letras!', 'fim-tracar'],
+  ditar: ['Você escreveu 5 palavras!', 'fim-ditar'],
+  trocar: ['Você trocou 5 palavras!', 'fim-trocar'],
+  historia: ['Você leu uma historinha!', 'fim-historia'],
+  voz: ['Você leu em voz alta!', 'fim-voz'],
   ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
   completar: ['Você completou 5 frases!', 'fim-completar'],
 };
@@ -23,8 +32,13 @@ export function criarEstrelas(quantas) {
 }
 
 function criarFeita(nome, nova) {
-  const { palavra, figura } = acharPalavraPorAudio(nome);
   const item = document.createElement('li');
+  const letra = acharLetra(nome);
+  if (letra) {
+    item.append(criarLetra(letra), asDuasFormas(letra));
+    return item;
+  }
+  const { palavra, figura } = acharPalavraPorAudio(nome);
   const imagem = document.createElement('img');
   imagem.src = figura;
   imagem.alt = '';
@@ -40,7 +54,8 @@ function criarFeita(nome, nova) {
   return item;
 }
 
-export function mostrarFim({ jogo, fase, estrelas, novas, nomes }) {
+// conto: a historinha que acabou de ser lida, que também existe em papel.
+export function mostrarFim({ jogo, fase, estrelas, novas, nomes }, conto = null) {
   for (const outra of document.querySelectorAll('[data-tela]')) outra.hidden = outra !== tela;
   document.documentElement.dataset.lugar = 'fim';
 
@@ -52,6 +67,8 @@ export function mostrarFim({ jogo, fase, estrelas, novas, nomes }) {
   el('palavras').replaceChildren(...nomes.map((n) => criarFeita(n, novas.includes(n))));
   el('continuar').href = fase ? '#mapa' : '#jogos';
   el('album').hidden = novas.length === 0;
+  el('livrinho').hidden = !conto;
+  if (conto) escolherLivrinho(conto.id);
   tela.querySelector('.capivara').dataset.falar = falas.join(' ');
 
   const recado = novas.length === 1 ? 'Você ganhou uma figurinha!' : `Você ganhou ${novas.length} figurinhas!`;

@@ -1,51 +1,295 @@
-// Mostra o progresso: estrelas para a criança e um resumo para os responsáveis.
+// O que a criança aprendeu e, para os responsáveis, o painel, os jogadores e a pausa.
+import { mostrarCopia, mostrarLeitura } from './ajustes.js';
 import { PALAVRAS } from './conteudo.js';
-import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
+import { SITUACOES, aprendidas, avaliar, paraPraticar, separarPalavras } from './habilidades.js';
+import {
+  IDADES, VAGAS, acrescentarJogador, bichosLivres, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
+} from './jogadores.js';
+import { apagarEstante, lerEstante } from './estante.js';
+import { ligarVoz, vozLigada } from './gravador.js';
+import { encerrarHora } from './hora.js';
+import { apagarLeitura } from './leitura.js';
+import { apagarMissoes, lerMissoes } from './missoes.js';
+import { LIMITES, MAIS, apagarTempo, darMais, guardarLimite, horaDaPausa, lerLimite, lerTempo } from './pausa.js';
+import { criarPortao } from './portao.js';
+import { apagar, ler, lerPalavras } from './progresso.js';
+import { criarBicho, nomeDoBicho } from './turma.js';
 
-const NOMES = { montar: 'Monte a palavra', ler: 'Leia e escolha', completar: 'Complete a frase' };
-const lista = document.querySelector('[data-progresso]');
-const botao = document.querySelector('[data-apagar]');
+const tela = document.querySelector('[data-tela="responsaveis"]');
+const el = (nome) => tela.querySelector(`[data-adulto="${nome}"]`);
+let vista; // a vaga que o responsável está olhando
+let liberado = false;
 
-export function mostrarEstrelas() {
-  const tudo = ler();
-  for (const jogo of JOGOS) {
-    const { rodadas } = tudo[jogo];
-    const lugar = document.querySelector(`[data-estrelas="${jogo}"]`);
-    // Uma estrela por rodada terminada; depois de cinco, um número.
-    lugar.textContent = rodadas > 5 ? `⭐ × ${rodadas}` : '⭐'.repeat(rodadas);
-    lugar.setAttribute('aria-label', rodadas === 1 ? '1 estrela' : `${rodadas} estrelas`);
-  }
-}
+const NA_FILEIRA = 4; // cabem em uma linha no celular
 
-function figurinhas() {
-  const item = document.createElement('li');
-  const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
-  item.textContent = `Figurinhas no álbum: ${ganhas} de ${PALAVRAS.length}.`;
-  return item;
-}
-
-export function mostrarResumo() {
-  const tudo = ler();
-  lista.replaceChildren(
-    ...JOGOS.map((jogo) => {
-      const { rodadas, acertos, total } = tudo[jogo];
-      const item = document.createElement('li');
-      item.textContent = rodadas
-        ? `${NOMES[jogo]}: ${rodadas} ${rodadas === 1 ? 'rodada' : 'rodadas'}, ${acertos} de ${total} certas de primeira.`
-        : `${NOMES[jogo]}: ainda não jogado.`;
-      return item;
-    }),
-    figurinhas(),
+// No jogo livre: as últimas palavras aprendidas, com atalho para o álbum.
+export function mostrarAprendidas() {
+  const lugar = document.querySelector('[data-aprendidas]');
+  const palavras = aprendidas();
+  const titulo = palavras.length
+    ? `Você já aprendeu ${palavras.length === 1 ? '1 palavra' : `${palavras.length} palavras`}!`
+    : 'As palavras que você aprender aparecem aqui.';
+  lugar.replaceChildren(
+    criar('p', '', titulo),
+    criar(
+      'ul',
+      'feitas',
+      ...palavras.slice(0, NA_FILEIRA).map(({ palavra, figura }) => {
+        const imagem = criar('img', '');
+        imagem.src = figura;
+        imagem.alt = '';
+        return criar('li', '', imagem, palavra.toLowerCase());
+      }),
+    ),
   );
-  botao.textContent = 'Apagar progresso';
+}
+
+function criar(marca, classe, ...filhos) {
+  const novo = document.createElement(marca);
+  novo.className = classe;
+  novo.append(...filhos);
+  return novo;
 }
 
 // Dois toques, para não apagar sem querer.
-botao.addEventListener('click', () => {
-  if (botao.textContent === 'Apagar progresso') {
-    botao.textContent = 'Tocar de novo para apagar';
+function criarPerigoso(texto, confirmar, acao) {
+  const botao = criar('button', '', texto);
+  botao.type = 'button';
+  botao.addEventListener('click', () => {
+    if (botao.textContent === texto) botao.textContent = confirmar;
+    else acao();
+  });
+  return botao;
+}
+
+// ---- portão
+
+const portao = criarPortao({ pergunta: el('conta'), resposta: el('resposta'), recado: el('recado') });
+
+export function fecharPortao() {
+  liberado = false;
+}
+
+el('portao').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  if (!portao.conferir()) return;
+  liberado = true;
+  mostrarResumo();
+  tela.querySelector('h1').focus();
+});
+
+export function mostrarResumo() {
+  el('portao').hidden = liberado;
+  el('area').hidden = !liberado;
+  if (!liberado) {
+    portao.trocar();
     return;
   }
-  apagar();
-  mostrarResumo();
+  const { lista, atual } = lerJogadores();
+  if (!lista.some((j) => j.vaga === vista)) vista = atual;
+  mostrarPainel();
+  mostrarJogadores();
+  mostrarPausa();
+  mostrarPapel();
+  mostrarLeitura(vista);
+  el('leitura-de-quem').hidden = lista.length === 1;
+  el('leitura-de-quem').textContent = `Estas escolhas valem para o ${nomeDoBicho(lista.find((j) => j.vaga === vista).bicho)}.`;
+  mostrarCopia();
+  mostrarVoz();
+}
+
+tela.addEventListener('copia-usada', mostrarResumo);
+
+// ---- painel por habilidade
+
+const minusculas = (palavras) => palavras.map((p) => p.palavra.toLowerCase()).join(', ');
+
+function mostrarPainel() {
+  const { lista } = lerJogadores();
+  const memoria = memoriaDe(vista);
+  const habilidades = avaliar(memoria);
+  const foco = paraPraticar(habilidades);
+  const { domina, aprendendo, praticar } = separarPalavras(memoria);
+
+  el('de-quem').hidden = lista.length === 1;
+  el('de-quem').replaceChildren(
+    ...lista.map(({ vaga, bicho }) => {
+      const botao = criarBicho(bicho, vaga === vista);
+      botao.addEventListener('click', () => {
+        vista = vaga;
+        mostrarResumo();
+        el('de-quem').querySelector('[aria-pressed="true"]').focus();
+      });
+      return botao;
+    }),
+  );
+
+  const jogou = habilidades.some((h) => h.total > 0);
+  const linhas = [];
+  if (!jogou) linhas.push('Ainda não há rodadas para mostrar. Depois de algumas, este painel diz o que praticar.');
+  if (foco) linhas.push(criar('strong', '', `Para praticar agora: ${foco.nome.toLowerCase()}.`), foco.casa);
+  if (praticar.length) linhas.push(criar('strong', '', 'Palavras para ler juntos:'), `${minusculas(praticar.slice(0, 6))}.`);
+  if (jogou && !foco && !praticar.length) linhas.push('Tudo certo por aqui: nenhuma dificuldade apareceu nas últimas rodadas.');
+  el('foco').replaceChildren(...linhas.map((l) => criar('p', '', l)));
+
+  el('habilidades').replaceChildren(
+    ...habilidades.map(({ nome, situacao, acertos, total }) =>
+      criar(
+        'li',
+        `habilidade ${situacao}`,
+        criar('span', '', nome),
+        criar('b', '', SITUACOES[situacao]),
+        criar('small', '', total ? `${acertos} de ${total} certas de primeira` : ''),
+      ),
+    ),
+  );
+  const ganhas = Object.values(lerPalavras(memoria)).filter((p) => p.figurinha).length;
+  el('palavras').replaceChildren(
+    criar('li', '', `Já domina: ${domina.length ? minusculas(domina) : 'nenhuma ainda'}.`),
+    criar('li', '', `Está aprendendo: ${aprendendo.length ? minusculas(aprendendo) : 'nenhuma agora'}.`),
+    criar('li', '', `Errou na última vez: ${praticar.length ? minusculas(praticar) : 'nenhuma'}.`),
+    criar('li', '', `Figurinhas no álbum: ${ganhas} de ${PALAVRAS.length}.`),
+    criar('li', '', `Rodadas de leitura em voz alta: ${ler(memoria).voz.rodadas}.`),
+  );
+  el('apagar').replaceChildren(
+    criarPerigoso('Apagar este progresso', 'Tocar de novo para apagar', () => {
+      apagar(memoriaDe(vista));
+      mostrarResumo();
+    }),
+  );
+}
+
+// ---- jogadores
+
+function escolherBicho(pergunta, aoEscolher) {
+  el('bichos').hidden = false;
+  el('bichos').replaceChildren(
+    criar('p', '', pergunta),
+    criar(
+      'div',
+      'turma',
+      ...bichosLivres().map((bicho) => {
+        const botao = criarBicho(bicho);
+        botao.addEventListener('click', () => {
+          aoEscolher(bicho);
+          mostrarResumo();
+        });
+        return botao;
+      }),
+    ),
+  );
+  el('bichos').querySelector('button').focus();
+}
+
+function criarIdade(vaga, nome) {
+  const escolha = criar('select', '');
+  escolha.setAttribute('aria-label', `Idade: ${nome}`);
+  const idade = idadeDe(vaga);
+  if (idade === null) escolha.append(new Option('Idade?', ''));
+  // Quem passou dos 10 anos continua no último degrau.
+  escolha.append(...IDADES.map((anos) => new Option(`${anos} anos`, anos, false, anos === Math.min(idade, IDADES.at(-1)))));
+  escolha.addEventListener('change', () => guardarIdade(vaga, Number(escolha.value)));
+  return escolha;
+}
+
+function mostrarJogadores() {
+  const { lista } = lerJogadores();
+  el('bichos').hidden = true;
+  el('jogadores').replaceChildren(
+    ...lista.map(({ vaga, bicho }) => {
+      const imagem = criar('img', '');
+      imagem.src = `img/fig-${bicho}.svg`;
+      imagem.alt = '';
+      const nome = nomeDoBicho(bicho);
+      const trocar = criar('button', '', 'Trocar');
+      trocar.type = 'button';
+      trocar.setAttribute('aria-label', `Trocar o bichinho: ${nome}`);
+      trocar.addEventListener('click', () => escolherBicho(`Qual bichinho entra no lugar do ${nome}?`, (b) => trocarBicho(vaga, b)));
+      const item = criar('li', '', imagem, criar('span', '', nome), criarIdade(vaga, nome), trocar);
+      if (lista.length > 1) {
+        item.append(
+          criarPerigoso('Tirar', 'Apagar tudo e tirar', () => {
+            apagar(memoriaDe(vaga));
+            apagarTempo(memoriaDe(vaga));
+            apagarLeitura(memoriaDe(vaga));
+            apagarEstante(memoriaDe(vaga));
+            apagarMissoes(memoriaDe(vaga));
+            encerrarHora(memoriaDe(vaga));
+            tirarJogador(vaga);
+            mostrarResumo();
+          }),
+        );
+      }
+      return item;
+    }),
+  );
+  el('acrescentar').hidden = lista.length >= VAGAS;
+}
+
+el('acrescentar').addEventListener('click', () =>
+  escolherBicho('Qual é o bichinho da outra criança?', (b) => acrescentarJogador(b)),
+);
+
+// ---- pausa combinada
+
+function mostrarPausa() {
+  const limite = lerLimite();
+  const memoria = memoriaDe(vista);
+  el('limites').replaceChildren(
+    ...LIMITES.map((minutos) => {
+      const botao = criar('button', '', minutos ? `${minutos} min` : 'Sem limite');
+      botao.type = 'button';
+      botao.setAttribute('aria-pressed', minutos === limite);
+      botao.addEventListener('click', () => {
+        guardarLimite(minutos);
+        mostrarPausa();
+        el('limites').querySelector('[aria-pressed="true"]').focus();
+      });
+      return botao;
+    }),
+  );
+  const jogados = Math.floor(lerTempo(undefined, memoria).segundos / 60);
+  const quem = lerJogadores().lista.length > 1 ? `O ${nomeDoBicho(lerJogadores().lista.find((j) => j.vaga === vista).bicho)} jogou` : 'A criança jogou';
+  el('hoje').textContent = `${quem} ${jogados === 1 ? '1 minuto' : `${jogados} minutos`} hoje.`;
+  el('mais').hidden = !horaDaPausa(undefined, memoria);
+  el('mais').textContent = `Dar mais ${MAIS} minutos hoje`;
+}
+
+el('mais').addEventListener('click', () => {
+  darMais(undefined, memoriaDe(vista));
+  mostrarPausa();
+});
+
+// ---- leitura no papel
+
+const contar = (quantos, um, varios) => `${quantos} ${quantos === 1 ? um : varios}`;
+
+function mostrarPapel() {
+  const memoria = memoriaDe(vista);
+  const { livros, visitas, leituras } = lerEstante(memoria);
+  el('papel').replaceChildren(
+    criar('li', '', `Livros na estante: ${livros.length}.`),
+    criar('li', '', `Hora do livro: ${contar(leituras.vezes, 'vez', 'vezes')}, ${contar(leituras.minutos, 'minuto', 'minutos')} ao todo.`),
+    criar('li', '', `Missões de papel feitas: ${lerMissoes(memoria).feitas}.`),
+    criar('li', '', `Visitas à biblioteca: ${visitas.length}.`),
+  );
+  el('apagar-estante').hidden = !(livros.length || visitas.length || leituras.vezes);
+  el('apagar-estante').replaceChildren(
+    criarPerigoso('Apagar a estante', 'Tocar de novo para apagar', () => {
+      apagarEstante(memoria);
+      mostrarPapel();
+    }),
+  );
+}
+
+// ---- microfone: começa desligado
+
+function mostrarVoz() {
+  el('voz').textContent = vozLigada() ? 'Desligar o microfone' : 'Ligar o microfone';
+  el('voz-estado').textContent = vozLigada() ? 'O microfone está ligado para este jogo.' : 'O microfone está desligado.';
+}
+
+el('voz').addEventListener('click', () => {
+  ligarVoz(!vozLigada());
+  mostrarVoz();
 });

@@ -15,13 +15,15 @@ const JOGOS = {
   ler: {
     titulo: 'Leia e escolha',
     itens: LER,
-    instrucao: 'Leia a frase e toque na figura.',
+    instrucao: 'O que é, o que é? Leia a pista e toque na figura!',
+    rever: 'Vamos rever esta pista!',
     figuras: true,
   },
   completar: {
     titulo: 'Complete a frase',
     itens: COMPLETAR,
     instrucao: 'Toque na palavra que falta.',
+    rever: 'Vamos rever esta palavra!',
     figuras: false,
   },
 };
@@ -39,8 +41,9 @@ export function iniciarEscolha(nome, fase) {
   jogo = { nome, ...JOGOS[nome] };
   const itens = fase
     ? escolherItens(fase.itens, fase.itens.length, nomeDe, {})
-    : escolherItens(jogo.itens, POR_RODADA, nomeDe, lerPalavras());
-  rodada = criarRodada({ jogo: nome, itens, nomeDe, fase });
+    : escolherItens(jogo.itens, POR_RODADA, nomeDe, jogo.figuras ? {} : lerPalavras());
+  // Quem acerta a figura entendeu a pista, mas não leu a palavra: não conta para o domínio.
+  rodada = criarRodada({ jogo: nome, itens, nomeDe, fase, treina: !jogo.figuras });
   tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   tela.querySelector('h1').textContent = jogo.titulo;
   tela.querySelector('.capivara').dataset.falar = `instrucao-${nome}`;
@@ -54,8 +57,8 @@ function abrirPergunta() {
   el('frase').textContent = pergunta.frase;
   el('ouvir').hidden = true; // primeiro a criança tenta ler
   el('proxima').hidden = true;
-  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta palavra!' : jogo.instrucao);
-  if (rodada.revisao) falar('rever');
+  reagir(tela, 'oi', rodada.revisao ? jogo.rever : jogo.instrucao);
+  if (rodada.revisao && !jogo.figuras) falar('rever');
   el('opcoes').replaceChildren(...pergunta.opcoes.map(criarOpcao));
   const palavras = pergunta.opcoes.map((o) => acharPalavra(o).audio);
   preparar('muito-bem', 'quase', 'voce-escolheu', pergunta.audio, ...palavras);

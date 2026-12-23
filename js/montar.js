@@ -1,5 +1,6 @@
-import { PALAVRAS } from './conteudo.js';
+import { PALAVRAS, conhecidas, simples } from './conteudo.js';
 import { mostrarFim } from './fim.js';
+import { escritaDe } from './leitura.js';
 import { reagir } from './mascote.js';
 import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas } from './palavra.js';
 import { falar, preparar } from './narracao.js';
@@ -8,7 +9,7 @@ import { criarRodada, escolherItens } from './rodada.js';
 import { tocarEfeito } from './sons.js';
 
 const POR_RODADA = 5;
-const SOBRAS = [1, 2, 2, 3, 3]; // sílabas a mais, por acertos seguidos da palavra
+const SOBRAS = [1, 2, 3]; // sílabas a mais, por dias de acerto da palavra
 const MAXIMO_DE_PECAS = 5;
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
 const tela = document.querySelector('[data-tela="montar"]');
@@ -16,6 +17,7 @@ const el = (nome) => tela.querySelector(`[data-montar="${nome}"]`);
 
 let rodada;
 let partida;
+let escrever; // na letra maiúscula ou minúscula da vez
 let travado = false;
 let espera;
 
@@ -23,9 +25,10 @@ const nomeDe = (palavra) => palavra.audio;
 
 export function iniciarRodada(fase) {
   clearTimeout(espera);
+  const vistas = lerPalavras();
   const itens = fase?.itens
     ? escolherItens(fase.itens, fase.itens.length, nomeDe, {})
-    : escolherItens(PALAVRAS, POR_RODADA, nomeDe, lerPalavras());
+    : escolherItens(conhecidas(vistas), POR_RODADA, nomeDe, vistas);
   rodada = criarRodada({ jogo: 'montar', itens, nomeDe, fase });
   tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   abrirPalavra();
@@ -37,9 +40,12 @@ export function pararRodada() {
 
 function abrirPalavra() {
   const atual = rodada.item;
-  const sobras = SOBRAS[lerPalavras()[atual.audio]?.acertos ?? 0];
+  escrever = escritaDe(atual);
+  const sobras = SOBRAS[Math.min(lerPalavras()[atual.audio]?.acertos ?? 0, SOBRAS.length - 1)];
   const quantas = Math.min(sobras, MAXIMO_DE_PECAS - atual.silabas.length);
-  partida = novaPartida(atual, sortearIntrusas(atual, PALAVRAS, quantas));
+  const fonte = simples(atual) ? PALAVRAS.filter(simples) : PALAVRAS;
+  partida = novaPartida(atual, sortearIntrusas(atual, fonte, quantas));
+  el('jogo').classList.toggle('longas', partida.pecas.some((p) => p.texto.length > 2));
   travado = false;
   el('contador').textContent = `Palavra ${rodada.posicao} de ${rodada.total}`;
   el('figura').src = atual.figura;
@@ -73,7 +79,7 @@ function criarPeca({ id, texto }) {
   peca.type = 'button';
   peca.className = 'peca';
   peca.dataset.peca = id;
-  peca.textContent = texto;
+  peca.textContent = escrever(texto);
   let inicio = null;
   let arrastou = false;
 
@@ -144,7 +150,7 @@ function acertou() {
   const { palavra } = rodada.item;
   el('casas').classList.add('certa');
   tocarEfeito('acerto');
-  reagir(tela, 'feliz', `Muito bem! ${palavra}!`);
+  reagir(tela, 'feliz', `Muito bem! ${escrever(palavra)}!`);
   el('pecas').hidden = true;
   el('proxima').hidden = false;
   el('proxima').focus();
@@ -157,7 +163,7 @@ function errou(depois, certas) {
   el('casas').classList.add('errada');
   [...el('casas').children].forEach((casa, i) => casa.classList.add(certas[i] ? 'acertou' : 'trocar'));
   tocarEfeito('erro');
-  reagir(tela, 'pensa', `Você montou ${montadas.map((p) => p.texto).join('')}. Troque o que está marcado.`);
+  reagir(tela, 'pensa', `Você montou ${montadas.map((p) => escrever(p.texto)).join('')}. Troque o que está marcado.`);
   falar('voce-montou', ...montadas.map((p) => p.audio), dica(depois) === null ? 'quase' : 'dica');
   espera = setTimeout(() => {
     partida = depois;
@@ -168,7 +174,7 @@ function errou(depois, certas) {
 }
 
 function desenhar() {
-  const texto = (id) => pecaDe(id).texto;
+  const texto = (id) => escrever(pecaDe(id).texto);
   el('casas').classList.remove('certa', 'errada');
   [...el('casas').children].forEach((casa, i) => {
     const id = partida.casas[i];

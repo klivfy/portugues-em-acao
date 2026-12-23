@@ -1,6 +1,7 @@
 // Uma rodada de qualquer jogo, sem tela: a fila de itens, os acertos e a volta dos erros.
+import { diaDeHoje } from './dia.js';
 import { sortearRodada } from './palavra.js';
-import { diaDeHoje, registrarFase, registrarPalavra, registrarRodada } from './progresso.js';
+import { registrarFase, registrarPalavra, registrarRodada } from './progresso.js';
 import { estrelasDaRodada } from './trilha.js';
 
 const VOLTAS = 2; // quantos itens errados voltam no fim da mesma rodada
@@ -19,7 +20,8 @@ export function escolherItens(lista, quantas, nomeDe, palavras, hoje = diaDeHoje
   return sortearRodada(escolhidos, quantas, sortear);
 }
 
-export function criarRodada({ jogo, itens, nomeDe, fase = null }, memoria) {
+// treina = false: o jogo não pede leitura, então não conta para o domínio da palavra.
+export function criarRodada({ jogo, itens, nomeDe, fase = null, treina = true }, memoria) {
   const fila = itens.map((item) => ({ item, revisao: false }));
   const novas = [];
   let numero = 0;
@@ -33,7 +35,7 @@ export function criarRodada({ jogo, itens, nomeDe, fase = null }, memoria) {
     // Chame quando a criança acerta o item. semErro = acertou de primeira.
     concluir(semErro) {
       const { item, revisao } = fila[numero];
-      if (registrarPalavra(nomeDe(item), semErro, diaDeHoje(), memoria)) novas.push(nomeDe(item));
+      if (treina && registrarPalavra(nomeDe(item), semErro, diaDeHoje(), memoria)) novas.push(nomeDe(item));
       if (revisao) return;
       if (semErro) acertos += 1;
       else if (voltas < VOLTAS) {
@@ -50,7 +52,7 @@ export function criarRodada({ jogo, itens, nomeDe, fase = null }, memoria) {
       const estrelas = estrelasDaRodada(acertos, itens.length);
       registrarRodada(jogo, { acertos, total: itens.length }, memoria);
       if (fase) registrarFase(fase.id, estrelas, memoria);
-      return { jogo, fase, estrelas, novas, nomes: itens.map(nomeDe) };
+      return { jogo, fase, estrelas, novas, nomes: itens.map(nomeDe).filter(Boolean) };
     },
   };
 }

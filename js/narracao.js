@@ -1,6 +1,9 @@
-// Narração com áudios gravados, em audio/. Nada é enviado para fora do jogo.
-const PASTA = new URL('../audio/', import.meta.url);
-const endereco = (nome) => new URL(`${nome}.mp3`, PASTA).href;
+// Narração com áudios gravados, em audio/ e historias/. Nada é enviado para fora do jogo.
+import { velocidadeDaFala } from './leitura.js';
+
+const RAIZ = new URL('../', import.meta.url);
+const pastaDe = (nome) => (/^historia-\d/.test(nome) ? 'historias' : 'audio');
+const endereco = (nome) => new URL(`${pastaDe(nome)}/${nome}.mp3`, RAIZ).href;
 let tocador;
 let vez = 0;
 let encerrar = null;
@@ -24,6 +27,7 @@ function tocar(nome) {
       resolver();
     };
     tocador.onended = resolver;
+    tocador.defaultPlaybackRate = velocidadeDaFala(); // vale a partir do próximo arquivo
     tocador.src = endereco(nome);
     tocador.play().catch(rejeitar);
   });
@@ -42,4 +46,18 @@ export async function falar(...nomes) {
   } catch {
     return vez !== minha; // interrompida de propósito não é falha
   }
+}
+
+// Toca um áudio e avisa, a cada quadro, em que segundo ele está.
+export async function acompanhar(nome, aoAndar) {
+  const tocando = falar(nome);
+  let quadro;
+  const passo = () => {
+    aoAndar(tocador.currentTime);
+    quadro = requestAnimationFrame(passo);
+  };
+  quadro = requestAnimationFrame(passo);
+  const deuCerto = await tocando;
+  cancelAnimationFrame(quadro);
+  return deuCerto;
 }

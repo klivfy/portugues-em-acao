@@ -12,6 +12,16 @@ export function sortearRodada(lista, quantas, sortear = Math.random) {
   return embaralhar(lista, sortear).slice(0, quantas);
 }
 
+// Palavras que a criança não deve montar por acaso no jogo. Uma sílaba a mais não entra se
+// completar uma delas com as que já estão na tela. Ao acrescentar palavras, reveja a lista.
+export const IMPROPRIAS = [
+  'CA-GA', 'CA-RA-LHO', 'FO-DA', 'MA-CO-NHA', 'MI-JO', 'PEI-DO', 'PI-CA', 'PI-RO-CA', 'RA-BO',
+  'RO-LA', 'SA-CA-NA', 'TA-RA-DO', 'TE-TA', 'TO-BA', 'VI-A-DO',
+].map((p) => p.split('-'));
+
+const completaImpropria = (nova, naTela) =>
+  IMPROPRIAS.some((p) => p.includes(nova) && p.every((s) => s === nova || naTela.includes(s)));
+
 // Sílabas que não são da palavra, tiradas das outras. Vêm primeiro as parecidas, com a
 // mesma consoante ou a mesma vogal, para a criança precisar ler.
 export function sortearIntrusas({ silabas }, lista, quantas, sortear = Math.random) {
@@ -22,10 +32,16 @@ export function sortearIntrusas({ silabas }, lista, quantas, sortear = Math.rand
     });
   }
   const parecida = (texto) => silabas.some((s) => s[0] === texto[0] || s.at(-1) === texto.at(-1));
-  return [...outras]
+  const candidatas = [...outras]
     .map(([texto, audio]) => ({ texto, audio }))
-    .sort((a, b) => parecida(b.texto) - parecida(a.texto))
-    .slice(0, quantas);
+    .sort((a, b) => parecida(b.texto) - parecida(a.texto));
+  const escolhidas = [];
+  for (const candidata of candidatas) {
+    if (escolhidas.length === quantas) break;
+    const naTela = [...silabas, ...escolhidas.map((e) => e.texto)];
+    if (!completaImpropria(candidata.texto, naTela)) escolhidas.push(candidata);
+  }
+  return escolhidas;
 }
 
 export function novaPartida({ silabas, audio }, intrusas = [], sortear = Math.random) {

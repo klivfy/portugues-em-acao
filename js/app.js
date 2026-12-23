@@ -1,23 +1,46 @@
 import { telaDoHash } from './rotas.js';
 import { calar, falar } from './narracao.js';
+import { aplicarLeitura } from './leitura.js';
 import { encerrarFesta, reagir } from './mascote.js';
 import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
+import { iniciarCaca } from './cacar.js';
+import { iniciarHistoria } from './contar.js';
+import { mostrarMissao } from './cumprir.js';
+import { iniciarDitado } from './ditar.js';
+import { mostrarLivrinho } from './dobrar.js';
 import { iniciarEscolha } from './escolher.js';
+import { mostrarFolhas } from './folhas.js';
+import { horaAberta, iniciarLivro, pararLivro } from './folhear.js';
+import { mostrarEstante } from './guardar.js';
+import { iniciarTracado, pararTracado } from './tracar.js';
+import { iniciarTroca } from './trocar.js';
+import { emUso, horaDaPausa, somarTempo } from './pausa.js';
+import { faltaIdade, mostrarPerfil } from './perfil.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
-import { mostrarEstrelas, mostrarResumo } from './resumo.js';
+import { fecharPortao, mostrarAprendidas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
+import { mostrarTurma } from './turma.js';
+import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'montar', 'ler', 'completar'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
+// Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
+const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'livrinho', 'pausa', 'responsaveis', 'folhas'];
+// As telas do adulto, que não fecham o portão.
+const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
+let anterior;
 
 function mostrarTela({ focar = true } = {}) {
   const fase = acharFase(location.hash.slice(1));
   let atual = fase?.jogo ?? telaDoHash(location.hash);
   if (fase && !faseAberta(fase, lerFases())) atual = 'mapa';
+  if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
+  if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
+  if (!SEM_JOGO.includes(atual) && faltaIdade()) atual = 'perfil';
   // Os dois jogos de escolha usam a mesma tela.
   const escolha = atual === 'ler' || atual === 'completar';
   const visivel = escolha ? 'escolher' : atual;
@@ -31,18 +54,40 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'montar') iniciarRodada(fase);
   else pararRodada();
   if (escolha) iniciarEscolha(atual, fase);
+  if (atual === 'cacar') iniciarCaca(fase);
+  if (atual === 'tracar') iniciarTracado(fase);
+  else pararTracado();
+  if (atual === 'ditar') iniciarDitado(fase);
+  if (atual === 'historia') iniciarHistoria(fase);
+  if (atual === 'trocar') iniciarTroca(fase);
+  if (atual === 'voz') iniciarVoz();
+  else pararVoz();
+  if (atual === 'livro') iniciarLivro();
+  else pararLivro();
+  if (atual === 'missao') mostrarMissao();
+  if (atual === 'estante') mostrarEstante();
+  if (atual === 'livrinho') mostrarLivrinho(anterior);
+  if (atual === 'perfil') mostrarPerfil();
+  if (atual === 'inicio') mostrarTurma();
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
   // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
   // deixa tocar som sem um toque; aí a criança toca na capivara.
-  if (COM_INSTRUCAO.includes(atual) && focar && !explicados.has(atual)) {
+  const lendo = document.documentElement.dataset.lugar === 'lendo'; // silêncio, por favor
+  if (COM_INSTRUCAO.includes(atual) && focar && !lendo) {
+    // A capivara guarda a instrução e, em alguns jogos, a palavra da vez, que se ouve sempre.
+    const falas = document.querySelector(`[data-tela="${visivel}"] .capivara`).dataset.falar.split(' ');
+    if (explicados.has(atual)) falas.shift();
     explicados.add(atual);
-    falar(`instrucao-${atual}`);
+    if (falas.length) falar(...falas);
   }
-  if (atual === 'jogos') mostrarEstrelas();
+  if (atual === 'jogos') mostrarAprendidas();
+  if (!DO_ADULTO.includes(atual)) fecharPortao();
   if (atual === 'responsaveis') mostrarResumo();
+  if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
   if (atual === 'mapa') document.querySelector('.fase.atual')?.scrollIntoView({ block: 'center' });
+  anterior = atual;
 }
 
 document.addEventListener('click', async (evento) => {
@@ -53,6 +98,20 @@ document.addEventListener('click', async (evento) => {
   aviso.hidden = await falar(...nomes.split(' '));
 });
 
+// Outra criança pegou o aparelho: ela também precisa ouvir as instruções.
+document.addEventListener('trocou-jogador', () => explicados.clear());
+
+// Conta o tempo só com o jogo à vista e em uso. O lugar muda para 'fim' sem mudar o endereço.
+const PASSO = 5;
+let ultimoToque = Date.now();
+for (const gesto of ['pointerdown', 'pointermove', 'keydown', 'wheel']) {
+  document.addEventListener(gesto, () => { ultimoToque = Date.now(); }, { passive: true });
+}
+setInterval(() => {
+  const { lugar } = document.documentElement.dataset;
+  if (!document.hidden && !SEM_JOGO.includes(lugar) && emUso(ultimoToque, Date.now())) somarTempo(PASSO);
+}, PASSO * 1000);
+
 const botaoSons = document.querySelector('[data-sons]');
 const mostrarSons = () => botaoSons.setAttribute('aria-pressed', sonsLigados());
 botaoSons.addEventListener('click', () => {
@@ -61,7 +120,10 @@ botaoSons.addEventListener('click', () => {
 });
 mostrarSons();
 
+aplicarLeitura();
 window.addEventListener('hashchange', () => mostrarTela());
+// O aparelho fechou o jogo enquanto a criança lia: a Hora do livro continua de onde estava.
+if (!location.hash && horaAberta()) history.replaceState(null, '', '#livro');
 mostrarTela({ focar: false });
 
 // Uso sem internet, só no site: extensões e apps já levam o jogo inteiro.

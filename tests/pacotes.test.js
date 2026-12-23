@@ -11,7 +11,7 @@ test('o pacote das extensões e apps leva o jogo inteiro, sem a parte só do sit
   const destino = mkdtempSync(join(tmpdir(), 'pea-'));
   execFileSync('node', ['ferramentas/empacotar.mjs', destino], { cwd: raiz });
   for (const pasta of ['web/jogo', 'chromium', 'firefox', 'windows/jogo']) {
-    for (const a of ['index.html', 'privacidade.html', 'js/app.js', 'css/estilo.css', 'audio/ler-01.mp3']) {
+    for (const a of ['index.html', 'privacidade.html', 'js/app.js', 'css/estilo.css', 'audio/pista-01.mp3', 'historias/historia-1.mp3']) {
       assert.ok(existsSync(join(destino, pasta, a)), `${pasta}/${a}`);
     }
     assert.ok(!existsSync(join(destino, pasta, 'sw.js')));

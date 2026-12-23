@@ -28,8 +28,29 @@
         <button type="button" class="capivara" data-falar="instrucao-inicio" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!</p>
       </div>
+      <div class="turma" data-turma role="group" aria-label="Quem vai jogar?" hidden></div>
       <a class="botao" href="#mapa">Jogar</a>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
+    </section>
+
+    <section data-tela="perfil" class="texto" hidden>
+      <a class="discreto" href="#inicio">Voltar</a>
+      <h1 tabindex="-1">Antes de jogar</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="perfil" aria-label="Ouvir o recado"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <form data-perfil="formulario">
+        <p><strong>Responsável: quantos anos a criança tem?</strong></p>
+        <div class="limites idades" data-perfil="idades" role="group" aria-label="Idade da criança"></div>
+        <p>A idade fica só neste aparelho e serve para sugerir por onde começar. O jogo já vem com 15 minutos por dia, e você muda isso em "Para os responsáveis".</p>
+        <p><label for="conta-perfil">Para confirmar que é um adulto, responda: <b data-perfil="conta"></b></label></p>
+        <div class="folha-escolha">
+          <input id="conta-perfil" class="resposta-da-conta" data-perfil="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
+          <button type="submit">Começar</button>
+        </div>
+        <p data-perfil="recado" role="status"></p>
+      </form>
     </section>
 
     <section data-tela="mapa" hidden>
@@ -42,6 +63,11 @@
       <nav class="atalhos" aria-label="Outros lugares">
         <a class="atalho verde" href="#album">Meu álbum <span data-figurinhas></span></a>
         <a class="atalho amarelo" href="#jogos">Jogo livre</a>
+      </nav>
+      <nav class="atalhos papel" aria-label="Longe da tela">
+        <a class="atalho" href="#livro"><img src="img/fig-livro.svg" alt="">Hora do livro</a>
+        <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
+        <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
       </nav>
       <ol class="ilhas" data-ilhas></ol>
     </section>
@@ -63,23 +89,129 @@
         <button type="button" class="capivara" data-falar="instrucao-jogos" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Qual jogo você quer jogar?</p>
       </div>
+      <a class="aprendidas" href="#album" data-aprendidas></a>
       <ol class="jogos">
-        <li class="amarelo">
-          <img src="img/fig-bola.svg" alt="">
-          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p><p data-estrelas="montar"></p></div>
-          <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
+        <li class="verde">
+          <img src="img/fig-abelha.svg" alt="">
+          <div><h2>Caça ao som</h2><p>Ache o mesmo som.</p></div>
+          <a class="botao" href="#cacar" aria-label="Jogar Caça ao som">Jogar</a>
         </li>
         <li class="coral">
+          <img src="img/fig-abacaxi.svg" alt="">
+          <div><h2>Trace a letra</h2><p>Escreva com o dedo.</p></div>
+          <a class="botao" href="#tracar" aria-label="Jogar Trace a letra">Jogar</a>
+        </li>
+        <li class="amarelo">
+          <img src="img/fig-bola.svg" alt="">
+          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p></div>
+          <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
+        </li>
+        <li class="verde">
+          <img src="img/fig-pato.svg" alt="">
+          <div><h2>Troca-sílaba</h2><p>Mude a palavra.</p></div>
+          <a class="botao" href="#trocar" aria-label="Jogar Troca-sílaba">Jogar</a>
+        </li>
+        <li class="coral">
+          <img src="img/fig-lapis.svg" alt="">
+          <div><h2>Ditado mágico</h2><p>Ouça e escreva.</p></div>
+          <a class="botao" href="#ditar" aria-label="Jogar Ditado mágico">Jogar</a>
+        </li>
+        <li class="amarelo">
           <img src="img/fig-gato.svg" alt="">
-          <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p><p data-estrelas="ler"></p></div>
+          <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p></div>
           <a class="botao" href="#ler" aria-label="Jogar Leia e escolha">Jogar</a>
         </li>
         <li class="verde">
           <img src="img/fig-sapo.svg" alt="">
-          <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
+          <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p></div>
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
+        <li class="coral">
+          <img src="img/fig-livro.svg" alt="">
+          <div><h2>Historinhas</h2><p>Leia e responda.</p></div>
+          <a class="botao" href="#historia" aria-label="Ler Historinhas">Ler</a>
+        </li>
+        <li class="amarelo">
+          <img src="img/microfone.svg" alt="">
+          <div><h2>Fale comigo</h2><p>Leia em voz alta.</p></div>
+          <a class="botao" href="#voz" aria-label="Jogar Fale comigo">Jogar</a>
+        </li>
       </ol>
+    </section>
+
+    <section data-tela="cacar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Caça ao som</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-cacar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-cacar="jogo" class="lado-a-lado">
+        <p data-cacar="contador" class="contador"></p>
+        <div class="figura">
+          <img data-cacar="figura" alt="">
+          <button type="button" data-cacar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-cacar="opcoes" class="opcoes caca" role="group" aria-label="Figuras"></div>
+        <button type="button" class="botao" data-cacar="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="trocar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Troca-sílaba</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-trocar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-trocar="jogo" class="lado-a-lado">
+        <p data-trocar="contador" class="contador"></p>
+        <div class="figura">
+          <img data-trocar="figura" alt="">
+          <button type="button" data-trocar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-trocar="casas" class="casas" role="group" aria-label="Palavra"></div>
+        <div data-trocar="pecas" class="pecas" role="group" aria-label="Sílabas"></div>
+        <button type="button" class="botao" data-trocar="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="tracar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Trace a letra</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-tracar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-tracar="jogo" class="lado-a-lado">
+        <p data-tracar="contador" class="contador"></p>
+        <div class="figura">
+          <span data-tracar="modelo" class="modelo"></span>
+          <img data-tracar="exemplo" alt="" hidden>
+          <button type="button" data-tracar="ver">Ver como se faz</button>
+        </div>
+        <div data-tracar="quadro" class="quadro" role="button" tabindex="0"></div>
+        <button type="button" class="botao" data-tracar="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="ditar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Ditado mágico</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-ditar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-ditar="jogo" class="lado-a-lado letrinhas">
+        <p data-ditar="contador" class="contador"></p>
+        <div class="figura">
+          <img data-ditar="figura" alt="">
+          <button type="button" data-ditar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-ditar="casas" class="casas" role="img"></div>
+        <div data-ditar="pecas" class="pecas" role="group" aria-label="Letras"></div>
+        <button type="button" class="botao" data-ditar="proxima" hidden>Próxima</button>
+      </div>
     </section>
 
     <section data-tela="montar" class="montar" hidden>
@@ -89,7 +221,7 @@
         <button type="button" class="capivara" data-falar="instrucao-montar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status"></p>
       </div>
-      <div data-montar="jogo">
+      <div data-montar="jogo" class="lado-a-lado">
         <p data-montar="contador" class="contador"></p>
         <div class="figura">
           <img data-montar="figura" alt="">
@@ -117,6 +249,150 @@
       </div>
     </section>
 
+    <section data-tela="historia" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Historinhas</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-historia" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-historia="leitura">
+        <p data-historia="contador" class="contador"></p>
+        <div data-historia="cena" class="cena"></div>
+        <p data-historia="texto" class="historinha" tabindex="-1"></p>
+        <div class="paginas">
+          <button type="button" data-historia="anterior">Anterior</button>
+          <button type="button" data-historia="ouvir">Ouvir</button>
+          <button type="button" data-historia="seguinte" class="avancar">Próxima</button>
+        </div>
+      </div>
+      <div data-historia="perguntas" hidden>
+        <p data-historia="qual" class="contador"></p>
+        <p data-historia="frase" class="frase" tabindex="-1"></p>
+        <div data-historia="opcoes" class="opcoes ler" role="group" aria-label="Respostas"></div>
+        <div class="ajudas">
+          <button type="button" data-historia="ouvir-pergunta">Ouvir a pergunta</button>
+          <button type="button" data-historia="reler">Reler a história</button>
+        </div>
+        <button type="button" class="botao" data-historia="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="voz" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Fale comigo</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-voz" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <p data-voz="desligada"><a class="botao" href="#responsaveis">Sou adulto</a></p>
+      <div data-voz="jogo" class="leitura-em-voz" hidden>
+        <p data-voz="contador" class="contador"></p>
+        <img data-voz="figura" class="figura-da-frase" alt="">
+        <p data-voz="frase" class="frase"></p>
+        <button type="button" data-voz="gravar" class="gravar">Gravar</button>
+        <div data-voz="depois" class="ouvir-vozes" role="group" aria-label="Ouvir" hidden>
+          <button type="button" data-voz="minha">Minha voz</button>
+          <button type="button" data-voz="bianca">Voz da Bianca</button>
+        </div>
+        <button type="button" class="botao" data-voz="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="livro" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Hora do livro</h1>
+      <div class="mascote" data-livro="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-livro" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-livro="escolha">
+        <p class="contador" id="quanto-tempo">Quanto tempo vamos ler?</p>
+        <div data-livro="minutos" class="opcoes tempos" role="group" aria-labelledby="quanto-tempo"></div>
+        <button type="button" class="botao" data-livro="comecar">Começar</button>
+        <p>Depois, deixe o aparelho de lado. Eu aviso quando o tempo acabar.</p>
+      </div>
+      <div data-livro="lendo" class="lendo" hidden>
+        <img src="img/capivara-livro.svg" alt="A Bianca está lendo o livro dela">
+        <p tabindex="-1" data-livro="recado">Boa leitura!</p>
+        <button type="button" data-livro="parar">Terminei de ler</button>
+      </div>
+      <div data-livro="fim" hidden>
+        <p class="frase" tabindex="-1" data-livro="pergunta">Você gostou do livro?</p>
+        <div data-livro="respostas" class="opcoes respostas" role="group" aria-label="Respostas"></div>
+        <div data-livro="depois" hidden>
+          <a class="botao" href="#estante">Guardar na estante</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-tela="missao" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Missão de hoje</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-missao" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <p data-missao="texto" class="frase"></p>
+      <div class="ajudas">
+        <button type="button" data-missao="ouvir">Ouvir a missão</button>
+        <button type="button" data-missao="fiz">Já fiz!</button>
+      </div>
+      <p>Amanhã tem outra. Se esta não der hoje, tudo bem!</p>
+    </section>
+
+    <section data-tela="estante" hidden>
+      <a class="discreto" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Minha estante</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-estante" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-estante="vista">
+        <button type="button" class="botao" data-estante="novo">Guardar um livro</button>
+        <ul data-estante="livros" class="estante"></ul>
+        <h2>Minhas visitas à biblioteca</h2>
+        <div data-estante="visitas" class="carimbos"></div>
+        <button type="button" data-estante="carimbar">Fui à biblioteca hoje!</button>
+        <h2>Faça o seu livro</h2>
+        <p>As historinhas do jogo viram livrinhos de papel, para dobrar e colorir.</p>
+        <p><a class="atalho verde" href="#livrinho">Livrinhos de dobrar</a></p>
+      </div>
+      <form data-estante="formulario" hidden>
+        <p><label for="titulo-do-livro">Copie da capa o nome do livro:</label></p>
+        <input id="titulo-do-livro" class="titulo-do-livro" data-estante="titulo" autocomplete="off" autocapitalize="sentences" maxlength="60">
+        <p id="com-quem">Com quem você leu?</p>
+        <div data-estante="companhias" class="limites" role="group" aria-labelledby="com-quem"></div>
+        <p id="parte-preferida">Desenhe a parte de que você mais gostou:</p>
+        <div data-estante="papel" class="papel-de-desenho" role="img" aria-labelledby="parte-preferida"></div>
+        <div data-estante="cores" class="cores" role="group" aria-label="Lápis de cor"></div>
+        <p data-estante="recado" role="status"></p>
+        <div class="limites">
+          <button type="submit" class="avancar">Guardar</button>
+          <button type="button" data-estante="desistir">Voltar para a estante</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-tela="livrinho" hidden>
+      <a class="discreto voltar" href="#estante">Voltar</a>
+      <h1 tabindex="-1">Livrinhos de dobrar</h1>
+      <p>Chame um adulto para imprimir. Uma folha A4 vira um livro de oito páginas, para colorir e guardar.</p>
+      <p><label for="qual-livrinho">Qual história você quer?</label></p>
+      <div class="folha-escolha">
+        <select id="qual-livrinho" data-livrinho="escolha"></select>
+        <button type="button" data-livrinho="imprimir">Imprimir</button>
+      </div>
+      <p>Na impressora, escolha o tamanho real (100%), sem ajustar à página.</p>
+      <ol class="dobras">
+        <li><img src="img/dobra-1.svg" alt="">Dobre em oito partes, vinque bem e abra.</li>
+        <li><img src="img/dobra-2.svg" alt="">Dobre ao meio, juntando os lados mais curtos. Corte na linha da tesoura.</li>
+        <li><img src="img/dobra-3.svg" alt="">Abra e dobre ao comprido, com os desenhos para fora.</li>
+        <li><img src="img/dobra-4.svg" alt="">Empurre as pontas até o meio abrir em cruz. Feche com a capa na frente.</li>
+      </ol>
+      <div class="folha livrinho" data-livrinho="folha"></div>
+    </section>
+
     <section data-tela="fim" class="montar" hidden>
       <h1 tabindex="-1">Parabéns!</h1>
       <div class="mascote">
@@ -130,19 +406,95 @@
       <p class="depois">
         <button type="button" data-fim="outra">Jogar de novo</button>
         <a class="discreto" data-fim="album" href="#album">Ver o álbum</a>
+        <a class="discreto" data-fim="livrinho" href="#livrinho">Fazer o livrinho</a>
+        <a class="discreto" href="#livro">Hora do livro</a>
       </p>
+    </section>
+
+    <section data-tela="pausa" class="inicio" hidden>
+      <h1 tabindex="-1">Hora da pausa!</h1>
+      <div class="mascote grande">
+        <button type="button" class="capivara" data-falar="pausa" aria-label="Ouvir o recado"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Você já jogou bastante hoje. Que tal ler um livro? A gente se vê amanhã!</p>
+      </div>
+      <a class="botao" href="#livro">Hora do livro</a>
+      <nav class="atalhos papel" aria-label="Longe da tela">
+        <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
+        <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
+      </nav>
+      <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
 
     <section data-tela="responsaveis" class="texto" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Para os responsáveis</h1>
-      <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças.</p>
+      <form data-adulto="portao">
+        <p>Esta parte é para adultos. Para entrar, responda à conta.</p>
+        <p><label for="conta-adulto" data-adulto="conta"></label></p>
+        <div class="folha-escolha">
+          <input id="conta-adulto" class="resposta-da-conta" data-adulto="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
+          <button type="submit">Entrar</button>
+        </div>
+        <p data-adulto="recado" role="status"></p>
+      </form>
+      <div data-adulto="area" hidden>
+        <h2>Como a criança está indo</h2>
+        <div class="turma" data-adulto="de-quem" role="group" aria-label="De quem é o painel"></div>
+        <div class="foco" data-adulto="foco"></div>
+        <ul class="habilidades" data-adulto="habilidades"></ul>
+        <details>
+          <summary>Palavra por palavra</summary>
+          <ul data-adulto="palavras"></ul>
+          <div data-adulto="apagar"></div>
+        </details>
+
+        <h2>Jogadores</h2>
+        <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>
+        <ul class="jogadores" data-adulto="jogadores"></ul>
+        <button type="button" data-adulto="acrescentar">Acrescentar jogador</button>
+        <div data-adulto="bichos" hidden></div>
+
+        <h2>Pausa combinada</h2>
+        <p>O jogo já vem com 15 minutos por dia. Escolha quanto tempo cada criança joga: a Bianca se despede no fim da rodada, sem interromper. O tempo para de contar depois de um minuto sem toque.</p>
+        <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
+        <p data-adulto="hoje"></p>
+        <button type="button" data-adulto="mais"></button>
+
+        <h2>Leitura no papel</h2>
+        <ul data-adulto="papel"></ul>
+        <p>Deixe os livros à vista e ao alcance da criança, e leia o seu perto dela. Se ela não quiser ler hoje, tudo bem: aqui a leitura é um convite e não vale ponto.</p>
+        <div data-adulto="apagar-estante"></div>
+
+        <h2>Para ler melhor</h2>
+        <p data-adulto="leitura-de-quem" hidden></p>
+        <div data-adulto="leitura"></div>
+
+        <h2>Fale comigo</h2>
+        <p>Neste jogo a criança lê uma frase em voz alta, grava e se ouve. A gravação não é guardada nem enviada: ela some quando a criança passa para outra frase ou sai do jogo.</p>
+        <p data-adulto="voz-estado" role="status"></p>
+        <button type="button" data-adulto="voz"></button>
+        <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
+
+        <h2>Atividades no papel</h2>
+        <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
+        <p><a href="#folhas">Folhas para imprimir</a></p>
+        <p>As historinhas do jogo em livros de oito páginas, feitos com uma folha só.</p>
+        <p><a href="#livrinho">Livrinhos de dobrar</a></p>
+
+        <h2>Levar o progresso</h2>
+        <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém.</p>
+        <div class="limites">
+          <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
+          <button type="button" data-adulto="copia-abrir">Abrir uma cópia</button>
+        </div>
+        <p data-adulto="copia-recado" role="status"></p>
+        <button type="button" data-adulto="copia-usar" hidden>Usar esta cópia</button>
+      </div>
+      <h2>Sobre o jogo</h2>
+      <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças. O progresso fica só neste aparelho.</p>
       <p>A narração já vem gravada no jogo. A voz foi gerada por computador.</p>
-      <p data-so-web>Depois da primeira visita, o jogo funciona sem internet. No menu do navegador, escolha "Instalar" ou "Adicionar à tela inicial".</p>
+      <p data-so-web>Depois da primeira visita, o jogo funciona sem internet. A narração de cada historinha fica guardada quando a criança a abre. No menu do navegador, escolha "Instalar" ou "Adicionar à tela inicial".</p>
       <p><a href="privacidade.html">Política de privacidade</a></p>
-      <h2>Progresso neste aparelho</h2>
-      <ul data-progresso></ul>
-      <button type="button" data-apagar>Apagar progresso</button>
       <h2>Desenvolvedora e mantenedora</h2>
       <address>
         Klivfy Tecnologia e Consultoria em TI LTDA<br>
@@ -150,6 +502,17 @@
         Rua Pais Leme, 215, Conj 1713<br>
         Pinheiros, São Paulo/SP, CEP 05424-150
       </address>
+    </section>
+
+    <section data-tela="folhas" hidden>
+      <a class="discreto" href="#responsaveis">Voltar</a>
+      <h1 tabindex="-1">Folhas para imprimir</h1>
+      <p><label for="qual-folha">Qual folha você quer?</label></p>
+      <div class="folha-escolha">
+        <select id="qual-folha" data-folhas="escolha"></select>
+        <button type="button" data-folhas="imprimir">Imprimir</button>
+      </div>
+      <div class="folha" data-folhas="folha"></div>
     </section>
 
     <p id="aviso-voz" role="status" hidden>Não foi possível tocar o som. Verifique a internet e tente de novo.</p>

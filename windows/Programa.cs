@@ -35,8 +35,15 @@ internal static class Programa
                 nucleo.SetVirtualHostNameToFolderMapping(
                     "jogo.local", Path.Combine(AppContext.BaseDirectory, "jogo"), CoreWebView2HostResourceAccessKind.Deny);
                 // Nada leva a criança para fora do jogo.
-                nucleo.NavigationStarting += (_, e) => e.Cancel = !e.Uri.StartsWith(Endereco, StringComparison.Ordinal);
+                // "blob:" é o arquivo com a cópia do progresso, feito pelo próprio jogo.
+                nucleo.NavigationStarting += (_, e) => e.Cancel =
+                    !e.Uri.StartsWith(Endereco, StringComparison.Ordinal) && !e.Uri.StartsWith("blob:" + Endereco, StringComparison.Ordinal);
                 nucleo.NewWindowRequested += (_, e) => e.Handled = true;
+                // O adulto já ligou o microfone dentro do jogo; qualquer outro pedido é negado.
+                nucleo.PermissionRequested += (_, e) => e.State =
+                    e.PermissionKind == CoreWebView2PermissionKind.Microphone && e.Uri.StartsWith(Endereco, StringComparison.Ordinal)
+                        ? CoreWebView2PermissionState.Allow
+                        : CoreWebView2PermissionState.Deny;
                 nucleo.Settings.AreDevToolsEnabled = false;
                 nucleo.Settings.AreDefaultContextMenusEnabled = false;
                 nucleo.Navigate(Endereco + "index.html");

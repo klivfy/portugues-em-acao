@@ -1,6 +1,7 @@
 // O mapa das ilhas: a trilha que a criança segue.
 import { PALAVRAS } from './conteudo.js';
 import { criarEstrelas } from './fim.js';
+import { idadeDe, lerJogadores } from './jogadores.js';
 import { reagir } from './mascote.js';
 import { lerFases, lerPalavras } from './progresso.js';
 import { ILHAS, faseAberta, faseAtual } from './trilha.js';
@@ -40,25 +41,8 @@ function criarIlha(ilha, estrelas, atual) {
   const item = criar('li', 'ilha');
   const titulo = criar('h2', '');
   titulo.textContent = ilha.nome;
-  const pronta = ilha.fases.length > 0;
-  const desenho = pronta
-    ? criar('div', 'desenho')
-    : criar('button', 'desenho', {
-        type: 'button',
-        'aria-label': `${ilha.nome}, em breve`,
-        'data-falar': 'em-breve',
-        'data-recado': 'Esta ilha ainda está sendo construída. Volte depois!',
-        'data-humor': 'pensa',
-      });
+  const desenho = criar('div', 'desenho');
   desenho.append(criar('img', 'terra', { src: `img/ilha-${ilha.id}.svg`, alt: '' }));
-  if (!pronta) {
-    item.classList.add('em-breve');
-    desenho.append(criar('img', 'nuvem', { src: 'img/nuvem.svg', alt: '' }));
-    const aviso = criar('p', '');
-    aviso.textContent = 'Em breve';
-    item.append(desenho, titulo, aviso);
-    return item;
-  }
   if (ilha.fases.includes(atual)) desenho.append(criar('img', 'aqui', { src: 'img/capivara-feliz.svg', alt: '' }));
   const fases = criar('div', 'fases');
   fases.append(...ilha.fases.map((f) => criarFase(f, estrelas, atual)));
@@ -68,7 +52,7 @@ function criarIlha(ilha, estrelas, atual) {
 
 export function mostrarMapa() {
   const estrelas = lerFases();
-  const atual = faseAtual(estrelas);
+  const atual = faseAtual(estrelas, idadeDe(lerJogadores().atual));
   tela.querySelector('[data-ilhas]').replaceChildren(...ILHAS.map((i) => criarIlha(i, estrelas, atual)));
   const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
   tela.querySelector('[data-figurinhas]').textContent = `${ganhas}/${PALAVRAS.length}`;

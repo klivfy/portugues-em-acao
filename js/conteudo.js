@@ -6,6 +6,20 @@ export const PALAVRAS = [
   'DA-DO', 'SI-NO', 'FO-GO', 'LO-BO', 'CA-MA',
   'MA-CA-CO', 'BA-NA-NA', 'TO-MA-TE', 'CA-VA-LO',
   'JA-CA-RÉ', 'PI-PO-CA', 'SA-PA-TO',
+  // consoante e vogal
+  'BA-LA', 'MA-LA', 'ME-SA', 'RA-TO', 'DE-DO', 'FO-CA', 'GA-LO', 'RE-DE', 'RO-DA', 'VE-LA',
+  'TA-TU', 'NA-VI-O', 'JA-NE-LA', 'TU-CA-NO', 'U-RU-BU',
+  // CH, X, LH, NH, QU e GU
+  'CHA-VE', 'CHU-VA', 'CHA-PÉU', 'PEI-XE', 'A-BA-CA-XI', 'FO-LHA', 'MI-LHO', 'O-LHO', 'I-LHA',
+  'CO-E-LHO', 'NI-NHO', 'GA-LI-NHA', 'A-RA-NHA', 'A-BE-LHA', 'QUEI-JO', 'FO-GUE-TE',
+  // duas consoantes juntas
+  'PRA-TO', 'LI-VRO', 'ZE-BRA', 'CO-BRA', 'TI-GRE', 'GLO-BO', 'PLAN-TA', 'I-GRE-JA', 'I-GLU',
+  'ES-TRE-LA',
+  // sílaba que termina em consoante
+  'POR-TA', 'TOR-TA', 'BAR-CO', 'UR-SO', 'CAR-RO', 'DEN-TE', 'TAM-BOR', 'OS-SO', 'CAS-TE-LO',
+  'LÁ-PIS', 'A-NEL', 'NU-VEM',
+  // til
+  'BA-LÃO', 'LE-ÃO', 'A-VI-ÃO', 'LI-MÃO', 'MA-ÇÃ', 'VI-O-LÃO',
 ].map((divisao) => {
   const silabas = divisao.split('-');
   const palavra = silabas.join('');
@@ -13,6 +27,12 @@ export const PALAVRAS = [
   const audio = palavra.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   return { palavra, silabas, audio, figura: `img/fig-${audio}.svg` };
 });
+
+// Palavra simples: só sílabas de uma ou duas letras, sem til nem cedilha.
+export const simples = ({ silabas }) => silabas.every((s) => /^[^ÃÇ]{1,2}$/.test(s));
+
+// Fora das fases, palavra difícil só entra depois que a criança a encontrou na trilha.
+export const conhecidas = (vistas) => PALAVRAS.filter((p) => simples(p) || vistas[p.audio]);
 
 const porNome = new Map(PALAVRAS.map((p) => [p.palavra.toLowerCase(), p]));
 export const acharPalavra = (nome) => porNome.get(nome.toLowerCase());

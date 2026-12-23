@@ -1,13 +1,17 @@
-// Progresso guardado só no aparelho. Se o armazenamento falhar, o jogo segue sem ele.
+// Progresso guardado só no aparelho, separado por jogador. Se o armazenamento falhar, o
+// jogo segue sem ele.
+import { diaDeHoje } from './dia.js';
+import { memoriaDaVez } from './jogadores.js';
+
 const CHAVE = 'pea-progresso';
-export const JOGOS = ['montar', 'ler', 'completar'];
+export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz'];
 
 const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 
 export function ler(memoria) {
   let salvo;
   try {
-    salvo = JSON.parse((memoria ?? localStorage).getItem(CHAVE));
+    salvo = JSON.parse((memoria ?? memoriaDaVez()).getItem(CHAVE));
   } catch {
     salvo = null;
   }
@@ -25,25 +29,41 @@ export function registrarRodada(jogo, { acertos, total }, memoria) {
   const antes = tudo[jogo];
   tudo[jogo] = { rodadas: antes.rodadas + 1, acertos: antes.acertos + acertos, total: antes.total + total };
   try {
-    (memoria ?? localStorage).setItem(CHAVE, JSON.stringify(tudo));
+    (memoria ?? memoriaDaVez()).setItem(CHAVE, JSON.stringify(tudo));
   } catch {
     // sem espaço ou navegação privada
   }
+  const ultimas = lerUltimas(memoria);
+  ultimas[jogo] = [...ultimas[jogo], [acertos, total]].slice(-ULTIMAS);
+  guardar(CHAVE_ULTIMAS, ultimas, memoria);
 }
 
-// Palavras: { bola: { acertos, proxima, figurinha } }.
-// acertos = vezes seguidas certas de primeira; proxima = dia em que vale rever.
+// As últimas rodadas de cada jogo: { ler: [[acertos, total], ...] }.
+const CHAVE_ULTIMAS = 'pea-ultimas';
+const ULTIMAS = 4;
+
+export function lerUltimas(memoria) {
+  const salvo = abrir(CHAVE_ULTIMAS, memoria);
+  const vale = (r) => Array.isArray(r) && numero(r[1]) > 0 && numero(r[0]) <= r[1];
+  return Object.fromEntries(
+    JOGOS.map((jogo) => [
+      jogo,
+      (Array.isArray(salvo[jogo]) ? salvo[jogo] : []).filter(vale).map(([a, total]) => [numero(a), total]),
+    ]),
+  );
+}
+
+// Palavras: { bola: { acertos, proxima, figurinha, dia } }.
+// acertos = dias diferentes, sem erro no meio, em que a criança acertou de primeira;
+// proxima = dia em que vale rever; dia = quando foi o último acerto contado.
 const CHAVE_PALAVRAS = 'pea-palavras';
 const CHAVE_FASES = 'pea-fases'; // { 'fase-silabas-1': estrelas }
-const ESPERA = [0, 0, 1, 3, 7]; // dias até rever, por número de acertos
-export const PARA_FIGURINHA = 2;
-
-export const diaDeHoje = (data = new Date()) =>
-  Math.floor((data.getTime() - data.getTimezoneOffset() * 60000) / 86400000);
+const ESPERA = [0, 1, 3, 7, 15, 30, 60]; // dias até rever, por número de acertos
+export const PARA_FIGURINHA = 3; // acertar três vezes na mesma tarde ainda não é saber
 
 function abrir(chave, memoria) {
   try {
-    const salvo = JSON.parse((memoria ?? localStorage).getItem(chave));
+    const salvo = JSON.parse((memoria ?? memoriaDaVez()).getItem(chave));
     return salvo && typeof salvo === 'object' ? salvo : {};
   } catch {
     return {};
@@ -52,7 +72,7 @@ function abrir(chave, memoria) {
 
 function guardar(chave, valor, memoria) {
   try {
-    (memoria ?? localStorage).setItem(chave, JSON.stringify(valor));
+    (memoria ?? memoriaDaVez()).setItem(chave, JSON.stringify(valor));
   } catch {
     // sem espaço ou navegação privada
   }
@@ -60,20 +80,23 @@ function guardar(chave, valor, memoria) {
 
 export function lerPalavras(memoria) {
   return Object.fromEntries(
-    Object.entries(abrir(CHAVE_PALAVRAS, memoria)).map(([nome, p]) => [
-      nome,
-      { acertos: numero(p?.acertos), proxima: numero(p?.proxima), figurinha: p?.figurinha === true },
-    ]),
+    Object.entries(abrir(CHAVE_PALAVRAS, memoria)).map(([nome, p]) => {
+      const dia = numero(p?.dia);
+      // Antes o jogo contava acertos do mesmo dia: sem o dia guardado, só um está provado.
+      const acertos = Math.min(numero(p?.acertos), dia ? ESPERA.length - 1 : 1);
+      return [nome, { acertos, proxima: numero(p?.proxima), figurinha: p?.figurinha === true, dia }];
+    }),
   );
 }
 
 // Devolve true quando a criança acaba de ganhar a figurinha. Quem ganhou não perde.
 export function registrarPalavra(nome, semErro, hoje = diaDeHoje(), memoria) {
   const palavras = lerPalavras(memoria);
-  const antes = palavras[nome] ?? { acertos: 0, figurinha: false };
+  const antes = palavras[nome] ?? { acertos: 0, figurinha: false, dia: 0 };
+  if (semErro && antes.dia === hoje) return false; // hoje já contou
   const acertos = semErro ? Math.min(antes.acertos + 1, ESPERA.length - 1) : 0;
   const figurinha = antes.figurinha || acertos >= PARA_FIGURINHA;
-  palavras[nome] = { acertos, proxima: hoje + ESPERA[acertos], figurinha };
+  palavras[nome] = { acertos, proxima: hoje + ESPERA[acertos], figurinha, dia: semErro ? hoje : 0 };
   guardar(CHAVE_PALAVRAS, palavras, memoria);
   return figurinha && !antes.figurinha;
 }
@@ -93,7 +116,7 @@ export function registrarFase(id, estrelas, memoria) {
 
 export function apagar(memoria) {
   try {
-    for (const chave of [CHAVE, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? localStorage).removeItem(chave);
+    for (const chave of [CHAVE, CHAVE_ULTIMAS, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? memoriaDaVez()).removeItem(chave);
   } catch {
     // nada a apagar
   }
