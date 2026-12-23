@@ -9,6 +9,7 @@
   --amarelo: #ffc933;
   --coral: #ff8a70;
   --verde: #6fd3a6;
+  --aumento: 1; /* dos textos para ler; ver js/leitura.js */
   font-family: "Letra PEA", ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   color: var(--tinta);
@@ -107,9 +108,8 @@ address { font-style: normal; line-height: 1.6; }
 @keyframes tremer { 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
 @keyframes pular { 40% { translate: 0 -12px; } }
 
-.jogos p[data-estrelas]:empty { display: none; }
 
-.frase { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 800; line-height: 1.35; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; padding: 1rem; }
+.frase { font-size: calc(clamp(1.5rem, 6vw, 2rem) * var(--aumento)); font-weight: 800; line-height: 1.35; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; padding: 1rem; }
 .opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.25rem 0; }
 .opcao { background: var(--amarelo); min-width: 6rem; min-height: 4.5rem; font-size: 1.5rem; }
 .opcoes.ler { flex-wrap: nowrap; }
@@ -137,7 +137,7 @@ address { font-style: normal; line-height: 1.6; }
 .capivara { flex: none; width: 5.5rem; height: 5.5rem; padding: 0; background: none; border: 0; box-shadow: none; }
 .capivara:active { box-shadow: none; }
 .capivara img { display: block; width: 100%; height: 100%; }
-.balao { position: relative; flex: 1; margin: 0; padding: 0.6rem 0.9rem; min-height: 3.2em; display: flex; align-items: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; font-weight: 700; line-height: 1.3; }
+.balao { position: relative; flex: 1; font-size: calc(1rem * var(--aumento)); margin: 0; padding: 0.6rem 0.9rem; min-height: 3.2em; display: flex; align-items: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; font-weight: 700; line-height: 1.3; }
 .balao::before { content: ""; position: absolute; left: -0.6rem; top: calc(50% - 0.5rem); width: 1rem; height: 1rem; background: inherit; border: solid var(--tinta); border-width: 0 0 3px 3px; rotate: 45deg; }
 .mascote.grande { flex-direction: column-reverse; gap: 0.9rem; margin: 0; text-align: center; }
 .mascote.grande .capivara, .mascote.grande .capivara img { width: min(12rem, 24dvh); height: min(12rem, 24dvh); }
@@ -180,7 +180,7 @@ address { font-style: normal; line-height: 1.6; }
   .casas { grid-column: 2; grid-row: 1 / span 2; margin: 0.25rem 0; }
   .pecas, .lado-a-lado > .botao { grid-column: 2; grid-row: 3; margin: 0.25rem 0; }
   .casa, .peca { height: 3.4rem; }
-  .frase { padding: 0.25rem 1rem; font-size: 1.4rem; }
+  .frase { padding: 0.25rem 1rem; font-size: calc(1.4rem * var(--aumento)); }
   .opcoes { margin: 0.5rem 0; }
   .opcoes.ler .opcao { flex-basis: 6rem; }
   .opcoes.caca { grid-column: 2; grid-row: 1 / span 3; max-width: 22rem; width: 100%; margin: 0.9rem auto 0; }
@@ -328,7 +328,7 @@ address { font-style: normal; line-height: 1.6; }
 .cena .vira { scale: -1 1; }
 .cena .tomba { rotate: 180deg; }
 .cena .inclina { rotate: 14deg; }
-.historinha { font-size: clamp(1.35rem, 5.6vw, 1.9rem); font-weight: 700; line-height: 1.45; margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.historinha { font-size: calc(clamp(1.35rem, 5.6vw, 1.9rem) * var(--aumento)); font-weight: 700; line-height: 1.45; margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
 .historinha:focus, .frase:focus { outline: none; }
 .historinha span { border-radius: 0.3rem; box-shadow: 0 0 0 0.12em transparent; }
 .historinha .falando { background: var(--amarelo); box-shadow: 0 0 0 0.12em var(--amarelo); }
@@ -338,7 +338,7 @@ address { font-style: normal; line-height: 1.6; }
 .paginas .avancar { background: var(--tinta); color: #fff; box-shadow: 0 0.35rem 0 #0f2257; }
 /* respostas escritas, uma embaixo da outra */
 .opcoes.respostas { flex-direction: column; }
-.respostas .opcao { min-height: 3.5rem; font-size: clamp(1.15rem, 5vw, 1.5rem); line-height: 1.3; background: #fff; }
+.respostas .opcao { min-height: 3.5rem; font-size: calc(clamp(1.15rem, 5vw, 1.5rem) * var(--aumento)); line-height: 1.3; background: #fff; }
 /* cenas da história como botões */
 .opcoes.cenas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 42%), 1fr)); max-width: 34rem; margin-inline: auto; }
 .cenas .opcao { position: relative; min-width: 0; min-height: 0; padding: 0.4rem; background: #fff; }
@@ -352,19 +352,19 @@ address { font-style: normal; line-height: 1.6; }
 @media (max-width: 360px) {
   .paginas { gap: 0.4rem; }
   .paginas button { padding-inline: 0.45rem; font-size: 1rem; }
-  .historinha { font-size: 1.2rem; margin: 0.5rem 0; }
+  .historinha { font-size: calc(1.2rem * var(--aumento)); margin: 0.5rem 0; }
 }
 @media (max-height: 800px) and (orientation: landscape) {
   [data-historia="leitura"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; align-items: center; padding-top: 0.75rem; }
   .cena { grid-column: 1; grid-row: 1 / span 3; width: min(100%, 100dvh); }
   [data-historia="leitura"] .contador { grid-column: 2; }
-  .historinha { font-size: 1.25rem; }
+  .historinha { font-size: calc(1.25rem * var(--aumento)); }
   .paginas { gap: 0.4rem; }
   .paginas button { padding-inline: 0.35rem; font-size: 0.95rem; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   [data-historia="leitura"] { padding-top: 0.25rem; }
-  .historinha { font-size: 1.1rem; line-height: 1.35; margin: 0 0 0.5rem; }
+  .historinha { font-size: calc(1.1rem * var(--aumento)); line-height: 1.35; margin: 0 0 0.5rem; }
   [data-historia="leitura"] .contador { margin: 0 0 0.25rem; }
   .paginas button { padding-inline: 0.6rem; font-size: 1rem; }
   [data-historia="perguntas"] { padding-top: 0.5rem; }
@@ -392,9 +392,10 @@ address { font-style: normal; line-height: 1.6; }
 .jogadores li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.5rem 0; }
 .jogadores img { width: 2.8rem; height: 2.8rem; }
 .jogadores span { flex: 1; font-weight: 700; }
-.jogadores button { padding-inline: 0.6rem; }
+.jogadores button, .jogadores select { padding-inline: 0.6rem; }
+.jogadores select { min-height: 3rem; font: inherit; color: var(--tinta); background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
 .limites { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
-[data-adulto="resposta"] { font: inherit; font-weight: 700; color: var(--tinta); width: 6rem; min-height: 3rem; padding: 0 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.resposta-da-conta { font: inherit; font-weight: 700; color: var(--tinta); width: 6rem; min-height: 3rem; padding: 0 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
 [data-tela="pausa"] .botao { padding-inline: 1.5rem; }
 /* com vários jogadores, a Bianca encolhe para o botão Jogar caber na tela */
 .com-turma .mascote.grande { flex-direction: row; gap: 1.1rem; text-align: left; }
@@ -426,3 +427,17 @@ address { font-style: normal; line-height: 1.6; }
   .leitura-em-voz .frase { padding-block: 0.4rem; }
   .figura-da-frase, .leitura-em-voz .contador { display: none; }
 }
+
+/* as palavras aprendidas, no jogo livre */
+.aprendidas { display: block; margin-bottom: 1rem; padding: 0.5rem 0.75rem; text-align: center; color: var(--tinta); text-decoration: none; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.aprendidas p { margin: 0; font-weight: 700; }
+.aprendidas ul { margin: 0.35rem 0 0; }
+.aprendidas ul:empty { display: none; }
+.aprendidas .feitas img { width: 3rem; }
+
+/* preferências de leitura, escolhidas pelo responsável (js/leitura.js) */
+.idades button { min-width: 3.25rem; font-size: 1.3rem; }
+:root[data-tamanho="grande"] { --aumento: 1.25; }
+:root[data-espaco="maior"] :is(.frase, .historinha, .balao, .respostas .opcao, .casa, .peca, .opcao) { letter-spacing: 0.08em; word-spacing: 0.25em; line-height: 1.7; }
+:root[data-contraste="alto"] { --tinta: #000; --papel: #fff; --pauta: #8a8a8a; --amarelo: #ffe066; --coral: #ffb3a1; --verde: #a5f0cd; --fundo: #fff; background: #fff; }
+:root[data-contraste="alto"] .botao, :root[data-contraste="alto"] .paginas .avancar { box-shadow: 0 0.35rem 0 #555; }

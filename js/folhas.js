@@ -1,4 +1,5 @@
 // Folhas para imprimir: traçado de uma letra ou escrita de cinco palavras.
+import { imprimir } from './aparelho.js';
 import { acharPalavra } from './conteudo.js';
 import { criarLetra } from './desenho.js';
 import { LETRAS, MINUSCULAS, acharLetra, asDuasFormas } from './letras.js';
@@ -77,4 +78,4 @@ export function mostrarFolhas() {
 }
 
 escolha.addEventListener('change', mostrarFolha);
-tela.querySelector('[data-folhas="imprimir"]').addEventListener('click', () => window.print());
+tela.querySelector('[data-folhas="imprimir"]').addEventListener('click', imprimir);

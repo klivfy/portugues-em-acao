@@ -13,15 +13,16 @@ import { mostrarFolhas } from './folhas.js';
 import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
 import { emUso, horaDaPausa, somarTempo } from './pausa.js';
+import { faltaIdade, mostrarPerfil } from './perfil.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
-import { fecharPortao, mostrarEstrelas, mostrarResumo } from './resumo.js';
+import { fecharPortao, mostrarAprendidas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'pausa'];
-// Continuam abertas depois da pausa combinada.
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'voz', 'pausa', 'perfil'];
+// Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
 const SEM_JOGO = ['inicio', 'album', 'pausa', 'responsaveis', 'folhas'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
@@ -32,6 +33,7 @@ function mostrarTela({ focar = true } = {}) {
   if (fase && !faseAberta(fase, lerFases())) atual = 'mapa';
   if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
   if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
+  if (!SEM_JOGO.includes(atual) && faltaIdade()) atual = 'perfil';
   // Os dois jogos de escolha usam a mesma tela.
   const escolha = atual === 'ler' || atual === 'completar';
   const visivel = escolha ? 'escolher' : atual;
@@ -53,6 +55,7 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'trocar') iniciarTroca(fase);
   if (atual === 'voz') iniciarVoz();
   else pararVoz();
+  if (atual === 'perfil') mostrarPerfil();
   if (atual === 'inicio') mostrarTurma();
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
@@ -65,7 +68,7 @@ function mostrarTela({ focar = true } = {}) {
     explicados.add(atual);
     if (falas.length) falar(...falas);
   }
-  if (atual === 'jogos') mostrarEstrelas();
+  if (atual === 'jogos') mostrarAprendidas();
   if (atual !== 'responsaveis' && atual !== 'folhas') fecharPortao();
   if (atual === 'responsaveis') mostrarResumo();
   if (atual === 'folhas') mostrarFolhas();
@@ -113,5 +116,3 @@ const site =
   !['appassets.androidplatform.net', 'jogo.local'].includes(location.hostname);
 if (site) navigator.serviceWorker?.register('sw.js').catch(() => {});
 else for (const e of document.querySelectorAll('[data-so-web]')) e.hidden = true;
-// O navegador embutido do Android não imprime.
-if (location.hostname === 'appassets.androidplatform.net') document.querySelector('[data-imprime]').hidden = true;

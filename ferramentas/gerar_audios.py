@@ -53,6 +53,7 @@ FRASES = {
     "voz-adulto": "Este jogo usa o microfone. Chame um adulto para ligar!",
     "voz-falhou": "Não consegui usar o microfone. Chame um adulto!",
     "fim-voz": "Você leu em voz alta!",
+    "perfil": "Chame um adulto para começar!",
     "quem-joga": "Quem vai jogar? Toque no seu bichinho!",
     "pausa": "Hora da pausa! Você já jogou bastante hoje. Agora vá brincar, e a gente se vê amanhã!",
     "instrucao-jogos": "Qual jogo você quer jogar?",

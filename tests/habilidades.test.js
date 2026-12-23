@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { HABILIDADES, avaliar, paraPraticar, separarPalavras } from '../js/habilidades.js';
+import { HABILIDADES, aprendidas, avaliar, paraPraticar, separarPalavras } from '../js/habilidades.js';
 import { JOGOS, registrarPalavra, registrarRodada } from '../js/progresso.js';
 
 const memoria = (inicial = {}) => {
@@ -48,4 +48,15 @@ test('as palavras são separadas por domínio', () => {
   registrarPalavra('pato', false, 1, m);
   const nomes = Object.fromEntries(Object.entries(separarPalavras(m)).map(([k, v]) => [k, v.map((p) => p.audio)]));
   assert.deepEqual(nomes, { domina: ['bola'], aprendendo: ['gato'], praticar: ['pato'] });
+});
+
+test('a criança vê as palavras que aprendeu, das mais recentes às mais antigas', () => {
+  const m = memoria();
+  assert.deepEqual(aprendidas(m), []);
+  for (const dia of [1, 2, 5]) registrarPalavra('bola', true, dia, m);
+  for (const dia of [3, 4, 7]) registrarPalavra('gato', true, dia, m);
+  registrarPalavra('pato', true, 8, m);
+  assert.deepEqual(aprendidas(m).map((p) => p.audio), ['gato', 'bola']);
+  registrarPalavra('gato', false, 9, m); // errar não tira do lugar o que ela já ganhou
+  assert.deepEqual(aprendidas(m).map((p) => p.audio), ['bola', 'gato']);
 });
