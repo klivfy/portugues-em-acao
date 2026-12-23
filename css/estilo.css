@@ -158,7 +158,7 @@ address { font-style: normal; line-height: 1.6; }
   .montar > .mascote { position: absolute; top: 0.25rem; left: 6rem; right: 5.5rem; margin: 0; }
   .capivara, .capivara img { width: 3.25rem; height: 3.25rem; }
   .balao { min-height: 0; padding-block: 0.3rem; }
-  [data-montar="jogo"] { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: center; }
+  [data-montar="jogo"] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
   .contador { grid-column: 1; font-size: 1rem; margin: 0; white-space: nowrap; }
   .figura { grid-column: 1; grid-row: 2 / span 2; flex-direction: column; gap: 0.25rem; }
   .casas { grid-column: 2; grid-row: 1 / span 2; margin: 0.25rem 0; }
