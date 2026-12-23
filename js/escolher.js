@@ -2,10 +2,11 @@
 import { acharPalavra } from './conteudo.js';
 import { COMPLETAR, LER } from './frases.js';
 import { novaPergunta, responder } from './escolha.js';
-import { festejar, reagir } from './mascote.js';
-import { sortearRodada } from './palavra.js';
+import { mostrarFim } from './fim.js';
+import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
-import { registrarRodada } from './progresso.js';
+import { lerPalavras } from './progresso.js';
+import { criarRodada, escolherItens } from './rodada.js';
 import { tocarEfeito } from './sons.js';
 
 const POR_RODADA = 5;
@@ -29,31 +30,32 @@ const tela = document.querySelector('[data-tela="escolher"]');
 const el = (nome) => tela.querySelector(`[data-escolher="${nome}"]`);
 
 let jogo;
-let rodada = [];
-let numero = 0;
+let rodada;
 let pergunta;
-let dePrimeira = 0;
 
-export function iniciarEscolha(nome) {
+const nomeDe = (item) => acharPalavra(item.certa).audio;
+
+export function iniciarEscolha(nome, fase) {
   jogo = { nome, ...JOGOS[nome] };
-  rodada = sortearRodada(jogo.itens, POR_RODADA);
-  numero = 0;
-  dePrimeira = 0;
+  const itens = fase
+    ? escolherItens(fase.itens, fase.itens.length, nomeDe, {})
+    : escolherItens(jogo.itens, POR_RODADA, nomeDe, lerPalavras());
+  rodada = criarRodada({ jogo: nome, itens, nomeDe, fase });
+  tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   tela.querySelector('h1').textContent = jogo.titulo;
   tela.querySelector('.capivara').dataset.falar = `instrucao-${nome}`;
   el('opcoes').className = `opcoes ${nome}`;
-  el('jogo').hidden = false;
-  el('fim').hidden = true;
   abrirPergunta();
 }
 
 function abrirPergunta() {
-  pergunta = novaPergunta(rodada[numero]);
-  el('contador').textContent = `Pergunta ${numero + 1} de ${POR_RODADA}`;
+  pergunta = novaPergunta(rodada.item);
+  el('contador').textContent = `Pergunta ${rodada.posicao} de ${rodada.total}`;
   el('frase').textContent = pergunta.frase;
   el('ouvir').hidden = true; // primeiro a criança tenta ler
   el('proxima').hidden = true;
-  reagir(tela, 'oi', jogo.instrucao);
+  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta palavra!' : jogo.instrucao);
+  if (rodada.revisao) falar('rever');
   el('opcoes').replaceChildren(...pergunta.opcoes.map(criarOpcao));
   const palavras = pergunta.opcoes.map((o) => acharPalavra(o).audio);
   preparar('muito-bem', 'quase', 'voce-escolheu', pergunta.audio, ...palavras);
@@ -97,7 +99,7 @@ function escolher(botao, opcao) {
     return;
   }
 
-  if (pergunta.descartadas.length === 0) dePrimeira += 1;
+  rodada.concluir(pergunta.descartadas.length === 0);
   for (const outra of el('opcoes').children) outra.disabled = outra !== botao;
   botao.classList.add('certa');
   el('frase').textContent = pergunta.frase.replace('___', opcao);
@@ -114,23 +116,10 @@ el('ouvir').addEventListener('click', async () => {
 });
 
 el('proxima').addEventListener('click', () => {
-  numero += 1;
-  if (numero < POR_RODADA) {
-    abrirPergunta();
-    el('opcoes').firstElementChild.focus();
+  if (!rodada.avancar()) {
+    mostrarFim(rodada.terminar());
     return;
   }
-  registrarRodada(jogo.nome, { acertos: dePrimeira, total: POR_RODADA });
-  el('jogo').hidden = true;
-  el('fim').hidden = false;
-  reagir(tela, 'feliz', 'Parabéns!');
-  tocarEfeito('fim');
-  festejar();
-  el('fim').querySelector('h2').focus();
-  falar(`fim-${jogo.nome}`);
-});
-
-el('outra').addEventListener('click', () => {
-  iniciarEscolha(jogo.nome);
-  tela.querySelector('h1').focus();
+  abrirPergunta();
+  el('opcoes').firstElementChild.focus();
 });

@@ -168,3 +168,63 @@ address { font-style: normal; line-height: 1.6; }
   .opcoes { margin: 0.5rem 0; }
   .opcoes.ler .opcao { flex-basis: 6rem; }
 }
+
+/* o mapa das ilhas */
+:root[data-lugar="mapa"] { background: #bfe6ff url("../img/onda.svg") 0 0 / 7.5rem 5rem; }
+.atalhos { display: flex; gap: 0.75rem; }
+.atalho { flex: 1; min-height: 3rem; padding: 0.5rem 0.75rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; color: var(--tinta); font-weight: 800; text-decoration: none; border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.35rem 0 var(--tinta); }
+.atalho:active { transform: translateY(0.25rem); box-shadow: 0 0.1rem 0 var(--tinta); }
+.ilhas { list-style: none; max-width: 32rem; margin: 1.5rem auto 0; padding: 0; display: flex; flex-direction: column; }
+.ilha { position: relative; width: min(17rem, 80%); text-align: center; padding-bottom: 2.75rem; }
+.ilha:nth-child(even) { align-self: flex-end; }
+/* o caminho tracejado até a próxima ilha */
+.ilha:not(:last-child)::after { content: ""; position: absolute; bottom: -1.5rem; left: 72%; width: 5rem; height: 4rem; border: solid 0 #fff; border-style: dashed; border-width: 0 0 0.4rem 0.4rem; border-radius: 0 0 0 4rem; }
+.ilha:nth-child(even):not(:last-child)::after { left: auto; right: 72%; border-width: 0 0.4rem 0.4rem 0; border-radius: 0 0 4rem 0; }
+.ilha h2 { position: relative; z-index: 1; }
+.ilha .desenho { position: relative; display: block; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; }
+.ilha .terra { display: block; width: 100%; aspect-ratio: 260 / 190; }
+.ilha .aqui { position: absolute; width: 34%; right: -4%; bottom: 14%; }
+.em-breve { width: min(12rem, 58%); }
+.em-breve .terra { filter: grayscale(0.8); opacity: 0.55; }
+.em-breve .nuvem { position: absolute; width: 74%; left: 13%; top: 30%; }
+.em-breve p { margin: 0; }
+.fases { position: relative; z-index: 1; display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
+.fase { flex: 0 1 4rem; min-width: 0; padding: 0.3rem 0.15rem 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; color: var(--tinta); text-decoration: none; font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.3rem 0 var(--tinta); }
+.fase:active { transform: translateY(0.2rem); box-shadow: 0 0.1rem 0 var(--tinta); }
+.fase .numero { font-size: 1.5rem; line-height: 1.2; }
+.fase.atual { background: var(--amarelo); }
+.fase.trancada { background: #dfeaf7; border-style: dashed; box-shadow: none; justify-content: center; }
+.fase.trancada .estrelas { display: none; }
+.estrelas { display: flex; justify-content: center; }
+.estrelas img { width: 3.5rem; }
+.fase .estrelas img { width: 33%; max-width: 1.05rem; }
+.estrelas .apagada { filter: grayscale(1) brightness(1.5); opacity: 0.45; }
+
+/* o álbum */
+:root[data-lugar="mapa"] .mascote, :root[data-lugar="album"] .mascote { position: sticky; top: 0.5rem; z-index: 2; }
+.album { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 0.75rem; }
+.figurinha { width: 100%; height: 100%; padding: 0.5rem 0.25rem; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.figurinha img { width: 4.25rem; height: 4.25rem; }
+.figurinha small, .feitas small { font-weight: 400; font-size: 0.9rem; }
+.album li:nth-child(3n + 1) .figurinha { background: var(--amarelo); }
+.album li:nth-child(3n + 2) .figurinha { background: #ffc4b5; }
+.album li:nth-child(3n) .figurinha { background: #b5ead1; }
+.album li .figurinha.falta { background: #fff; border-style: dashed; box-shadow: none; }
+.falta img { filter: brightness(0); opacity: 0.16; }
+
+/* o fim da rodada */
+.feitas li { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.feitas b { position: absolute; top: -0.4rem; right: -0.5rem; padding: 0 0.4rem; font-size: 0.85rem; background: var(--coral); border: 2px solid var(--tinta); border-radius: 0.5rem; rotate: 8deg; }
+.depois { display: flex; justify-content: center; align-items: center; gap: 1.25rem; margin-top: 1rem; }
+
+/* tablet e computador: cenário dos lados */
+@media (min-width: 1000px) and (min-height: 600px) {
+  body::before, body::after { content: ""; position: fixed; z-index: -1; bottom: 0; left: 0; width: min(16rem, 24vw); aspect-ratio: 220 / 240; background: url("../img/lateral.svg") bottom / contain no-repeat; }
+  body::after { left: auto; right: 0; scale: -1 1; }
+  main { max-width: calc(100vw - 14rem); }
+}
+
+/* a Bianca acompanha a rolagem, com fundo liso para o texto de trás não atrapalhar */
+:root[data-lugar="mapa"] { --fundo: #bfe6ff; }
+:root[data-lugar="album"] { --fundo: var(--papel); }
+:root[data-lugar="mapa"] .mascote, :root[data-lugar="album"] .mascote { background: var(--fundo); box-shadow: 0 0 0 0.5rem var(--fundo); border-radius: 0.8rem; }

@@ -1,30 +1,33 @@
 import { PALAVRAS } from './conteudo.js';
-import { festejar, reagir } from './mascote.js';
-import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas, sortearRodada } from './palavra.js';
+import { mostrarFim } from './fim.js';
+import { reagir } from './mascote.js';
+import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas } from './palavra.js';
 import { falar, preparar } from './narracao.js';
-import { registrarRodada } from './progresso.js';
+import { lerPalavras } from './progresso.js';
+import { criarRodada, escolherItens } from './rodada.js';
 import { tocarEfeito } from './sons.js';
 
 const POR_RODADA = 5;
-const PECAS = 4; // sílabas da palavra mais as que sobram
+const SOBRAS = [1, 2, 2, 3, 3]; // sílabas a mais, por acertos seguidos da palavra
+const MAXIMO_DE_PECAS = 5;
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
 const tela = document.querySelector('[data-tela="montar"]');
 const el = (nome) => tela.querySelector(`[data-montar="${nome}"]`);
 
-let rodada = [];
-let numero = 0;
-let dePrimeira = 0;
+let rodada;
 let partida;
 let travado = false;
 let espera;
 
-export function iniciarRodada() {
+const nomeDe = (palavra) => palavra.audio;
+
+export function iniciarRodada(fase) {
   clearTimeout(espera);
-  rodada = sortearRodada(PALAVRAS, POR_RODADA);
-  numero = 0;
-  dePrimeira = 0;
-  el('jogo').hidden = false;
-  el('fim').hidden = true;
+  const itens = fase?.itens
+    ? escolherItens(fase.itens, fase.itens.length, nomeDe, {})
+    : escolherItens(PALAVRAS, POR_RODADA, nomeDe, lerPalavras());
+  rodada = criarRodada({ jogo: 'montar', itens, nomeDe, fase });
+  tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   abrirPalavra();
 }
 
@@ -33,15 +36,18 @@ export function pararRodada() {
 }
 
 function abrirPalavra() {
-  const atual = rodada[numero];
-  partida = novaPartida(atual, sortearIntrusas(atual, PALAVRAS, PECAS - atual.silabas.length));
+  const atual = rodada.item;
+  const sobras = SOBRAS[lerPalavras()[atual.audio]?.acertos ?? 0];
+  const quantas = Math.min(sobras, MAXIMO_DE_PECAS - atual.silabas.length);
+  partida = novaPartida(atual, sortearIntrusas(atual, PALAVRAS, quantas));
   travado = false;
-  el('contador').textContent = `Palavra ${numero + 1} de ${POR_RODADA}`;
+  el('contador').textContent = `Palavra ${rodada.posicao} de ${rodada.total}`;
   el('figura').src = atual.figura;
   el('proxima').hidden = true;
   el('pecas').hidden = false;
   preparar('muito-bem', 'quase', 'voce-montou', atual.audio, ...partida.pecas.map((p) => p.audio));
-  reagir(tela, 'oi', 'Monte a palavra. Tem sílaba sobrando!');
+  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta palavra!' : 'Monte a palavra. Tem sílaba sobrando!');
+  if (rodada.revisao) falar('rever');
   el('casas').replaceChildren(...partida.casas.map((_, i) => criarCasa(i)));
   el('pecas').replaceChildren(...partida.pecas.map(criarPeca));
   desenhar();
@@ -126,7 +132,7 @@ function jogar(id, casa) {
     falar(audio);
   }
   if (resultado === 'certa') {
-    falar(audio, 'muito-bem', rodada[numero].audio);
+    falar(audio, 'muito-bem', rodada.item.audio);
     acertou();
   }
   if (resultado === 'errada') errou(depois, certas);
@@ -134,8 +140,8 @@ function jogar(id, casa) {
 
 function acertou() {
   travado = true;
-  if (partida.erros === 0) dePrimeira += 1;
-  const { palavra } = rodada[numero];
+  rodada.concluir(partida.erros === 0);
+  const { palavra } = rodada.item;
   el('casas').classList.add('certa');
   tocarEfeito('acerto');
   reagir(tela, 'feliz', `Muito bem! ${palavra}!`);
@@ -179,36 +185,14 @@ function desenhar() {
   }
 }
 
-function criarFeita({ palavra, figura }) {
-  const item = document.createElement('li');
-  const imagem = document.createElement('img');
-  imagem.src = figura;
-  imagem.alt = '';
-  item.append(imagem, palavra);
-  return item;
-}
-
 el('proxima').addEventListener('click', () => {
-  numero += 1;
-  if (numero < POR_RODADA) {
-    abrirPalavra();
-    el('pecas').firstElementChild.focus();
+  if (!rodada.avancar()) {
+    mostrarFim(rodada.terminar());
     return;
   }
-  registrarRodada('montar', { acertos: dePrimeira, total: POR_RODADA });
-  el('jogo').hidden = true;
-  el('fim').hidden = false;
-  el('palavras').replaceChildren(...rodada.map(criarFeita));
-  reagir(tela, 'feliz', 'Parabéns!');
-  tocarEfeito('fim');
-  festejar();
-  el('fim').querySelector('h2').focus();
-  falar('fim');
-});
-el('outra').addEventListener('click', () => {
-  iniciarRodada();
-  tela.querySelector('h1').focus();
+  abrirPalavra();
+  el('pecas').firstElementChild.focus();
 });
 el('ouvir').addEventListener('click', async () => {
-  document.querySelector('#aviso-voz').hidden = await falar(rodada[numero].audio);
+  document.querySelector('#aviso-voz').hidden = await falar(rodada.item.audio);
 });

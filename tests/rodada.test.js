@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ler, lerFases, lerPalavras } from '../js/progresso.js';
+import { criarRodada, escolherItens } from '../js/rodada.js';
+
+const memoria = () => {
+  const dados = new Map();
+  return { getItem: (k) => dados.get(k) ?? null, setItem: (k, v) => dados.set(k, v) };
+};
+const nomeDe = (x) => x;
+
+test('o item errado volta no fim da rodada, uma vez, e não muda a nota', () => {
+  const m = memoria();
+  const r = criarRodada({ jogo: 'montar', itens: ['a', 'b', 'c'], nomeDe, fase: { id: 'fase-x-1' } }, m);
+  const vistos = [];
+  do {
+    vistos.push(r.item + (r.revisao ? '*' : ''));
+    r.concluir(r.item !== 'b');
+  } while (r.avancar());
+  assert.deepEqual(vistos, ['a', 'b', 'c', 'b*']);
+  assert.equal(r.terminar().estrelas, 2);
+  assert.deepEqual(ler(m).montar, { rodadas: 1, acertos: 2, total: 3 });
+  assert.deepEqual(lerFases(m), { 'fase-x-1': 2 });
+  assert.equal(lerPalavras(m).b.acertos, 0);
+});
+
+test('no máximo dois itens voltam', () => {
+  const r = criarRodada({ jogo: 'ler', itens: ['a', 'b', 'c', 'd'], nomeDe }, memoria());
+  do r.concluir(false); while (r.avancar());
+  assert.equal(r.total, 6);
+});
+
+test('a rodada conta a figurinha ganha', () => {
+  const m = memoria();
+  const jogar = () => {
+    const r = criarRodada({ jogo: 'ler', itens: ['a'], nomeDe }, m);
+    r.concluir(true);
+    return r.terminar().novas;
+  };
+  assert.deepEqual([jogar(), jogar(), jogar()], [[], ['a'], []]);
+});
+
+test('escolhe primeiro o que foi errado, depois o que nunca foi visto, por fim o que já sabe', () => {
+  const palavras = {
+    errada: { acertos: 0, proxima: 100 },
+    paraRever: { acertos: 3, proxima: 99 },
+    sabe: { acertos: 4, proxima: 107 },
+  };
+  const lista = ['sabe', 'nova1', 'errada', 'nova2', 'paraRever'];
+  assert.deepEqual(escolherItens(lista, 2, nomeDe, palavras, 100).sort(), ['errada', 'paraRever']);
+  assert.ok(!escolherItens(lista, 4, nomeDe, palavras, 100).includes('sabe'));
+});
