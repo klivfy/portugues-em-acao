@@ -360,3 +360,22 @@ address { font-style: normal; line-height: 1.6; }
 @media (max-height: 480px) and (orientation: landscape) {
   .com-turma .blocos { display: none; }
 }
+
+/* fale comigo */
+.leitura-em-voz { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.leitura-em-voz p { margin: 0; }
+.leitura-em-voz .frase { width: 100%; }
+.figura-da-frase { width: min(6.5rem, 16dvh); height: min(6.5rem, 16dvh); }
+.gravar { background: var(--coral); font-size: 1.3rem; padding-inline: 1.75rem; }
+.gravar::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; background: var(--tinta); border-radius: 50%; }
+.gravar.gravando { background: var(--amarelo); }
+.gravar.gravando::before { border-radius: 0.1em; animation: ouvindo 1s ease-in-out infinite; }
+.ouvir-vozes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+@keyframes ouvindo { 50% { scale: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .gravar.gravando::before { animation: none; } }
+@media (max-height: 480px) and (orientation: landscape) {
+  .leitura-em-voz { gap: 0.4rem; padding-top: 0.75rem; }
+  .leitura-em-voz .botao { margin-top: 0; padding-block: 0.4rem; }
+  .leitura-em-voz .frase { padding-block: 0.4rem; }
+  .figura-da-frase, .leitura-em-voz .contador { display: none; }
+}

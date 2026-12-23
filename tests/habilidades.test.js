@@ -9,8 +9,9 @@ const memoria = (inicial = {}) => {
 };
 const de = (m, nome) => avaliar(m).find((h) => h.nome === nome);
 
-test('todo jogo treina uma habilidade, e só uma', () => {
-  assert.deepEqual(HABILIDADES.flatMap((h) => h.jogos).sort(), [...JOGOS].sort());
+// Em "Fale comigo" ninguém dá nota, então ele não entra no painel.
+test('todo jogo com resposta certa treina uma habilidade, e só uma', () => {
+  assert.deepEqual(HABILIDADES.flatMap((h) => h.jogos).sort(), JOGOS.filter((j) => j !== 'voz').sort());
 });
 
 test('a situação vem dos acertos de primeira', () => {

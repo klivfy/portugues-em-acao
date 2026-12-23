@@ -3,7 +3,7 @@
 import { memoriaDaVez } from './jogadores.js';
 
 const CHAVE = 'pea-progresso';
-export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar'];
+export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'voz'];
 
 const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 
