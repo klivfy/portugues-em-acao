@@ -19,7 +19,8 @@ export function escolherItens(lista, quantas, nomeDe, palavras, hoje = diaDeHoje
   return sortearRodada(escolhidos, quantas, sortear);
 }
 
-export function criarRodada({ jogo, itens, nomeDe, fase = null }, memoria) {
+// treina = false: o jogo não pede leitura, então não conta para o domínio da palavra.
+export function criarRodada({ jogo, itens, nomeDe, fase = null, treina = true }, memoria) {
   const fila = itens.map((item) => ({ item, revisao: false }));
   const novas = [];
   let numero = 0;
@@ -33,7 +34,7 @@ export function criarRodada({ jogo, itens, nomeDe, fase = null }, memoria) {
     // Chame quando a criança acerta o item. semErro = acertou de primeira.
     concluir(semErro) {
       const { item, revisao } = fila[numero];
-      if (registrarPalavra(nomeDe(item), semErro, diaDeHoje(), memoria)) novas.push(nomeDe(item));
+      if (treina && registrarPalavra(nomeDe(item), semErro, diaDeHoje(), memoria)) novas.push(nomeDe(item));
       if (revisao) return;
       if (semErro) acertos += 1;
       else if (voltas < VOLTAS) {

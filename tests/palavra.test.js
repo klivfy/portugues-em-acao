@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PALAVRAS } from '../js/conteudo.js';
-import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas, sortearRodada } from '../js/palavra.js';
+import { IMPROPRIAS, colocar, conferir, dica, novaPartida, retirar, sortearIntrusas, sortearRodada } from '../js/palavra.js';
 
 const banana = { palavra: 'BANANA', silabas: ['BA', 'NA', 'NA'] };
 const texto = (p, id) => p.pecas.find((x) => x.id === id).texto;
@@ -86,4 +86,16 @@ test('a rodada sorteia palavras sem repetir', () => {
   const rodada = sortearRodada(lista, 5);
   assert.equal(new Set(rodada).size, 5);
   assert.ok(rodada.every((x) => lista.includes(x)));
+});
+
+test('as sílabas a mais nunca completam uma palavra imprópria', () => {
+  const nasPecas = (textos) =>
+    IMPROPRIAS.find((p) => p.every((s) => textos.includes(s)) && !p.every((s) => alvo.silabas.includes(s)));
+  let alvo;
+  for (alvo of PALAVRAS) {
+    for (let i = 0; i < 200; i++) {
+      const pecas = [...alvo.silabas, ...sortearIntrusas(alvo, PALAVRAS, 3).map((s) => s.texto)];
+      assert.equal(nasPecas(pecas), undefined, pecas.join(' '));
+    }
+  }
 });

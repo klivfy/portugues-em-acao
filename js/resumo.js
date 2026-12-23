@@ -2,7 +2,13 @@
 import { PALAVRAS } from './conteudo.js';
 import { JOGOS, apagar, ler, lerPalavras } from './progresso.js';
 
-const NOMES = { montar: 'Monte a palavra', ler: 'Leia e escolha', completar: 'Complete a frase' };
+const NOMES = {
+  cacar: 'Caça ao som',
+  montar: 'Monte a palavra',
+  trocar: 'Troca-sílaba',
+  ler: 'Leia e escolha',
+  completar: 'Complete a frase',
+};
 const lista = document.querySelector('[data-progresso]');
 const botao = document.querySelector('[data-apagar]');
 

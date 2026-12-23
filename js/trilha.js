@@ -1,12 +1,24 @@
 // A trilha: ilhas e fases, sem tela. Fase sem lista de itens usa as palavras que a criança
 // menos domina.
+import { SONS } from './caca.js';
 import { acharPalavra } from './conteudo.js';
 import { COMPLETAR, LER } from './frases.js';
+import { trocas } from './troca.js';
 
 const palavras = (nomes) => nomes.split(' ').map(acharPalavra);
+const sons = (letras) => letras.split(' ').map((letra) => SONS.find((s) => s.letra === letra));
 
 export const ILHAS = [
-  { id: 'letras', nome: 'Ilha das Letras', fases: [] },
+  {
+    id: 'letras',
+    nome: 'Ilha das Letras',
+    fases: [
+      { jogo: 'cacar', itens: sons('A I O U') },
+      { jogo: 'cacar', itens: sons('M F V L S') },
+      { jogo: 'cacar', itens: sons('B P T D N') },
+      { jogo: 'cacar', itens: sons('C G R CH') },
+    ],
+  },
   {
     id: 'silabas',
     nome: 'Ilha das Sílabas',
@@ -14,6 +26,8 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('bola gato pato casa sapo') },
       { jogo: 'montar', itens: palavras('bolo vaca lua uva ovo') },
       { jogo: 'montar', itens: palavras('dado sino fogo lobo cama') },
+      { jogo: 'montar', itens: palavras('bala mala mesa rato dedo') },
+      { jogo: 'montar', itens: palavras('foca galo rede roda vela') },
     ],
   },
   {
@@ -23,9 +37,27 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('macaco banana tomate cavalo') },
       { jogo: 'montar', itens: palavras('jacaré pipoca sapato') },
       { jogo: 'montar', itens: null },
+      { jogo: 'montar', itens: palavras('tatu navio janela tucano urubu') },
     ],
   },
-  { id: 'desafios', nome: 'Ilha dos Desafios', fases: [] },
+  {
+    id: 'desafios',
+    nome: 'Ilha dos Desafios',
+    fases: [
+      { jogo: 'trocar', itens: trocas('gato-pato bola-bolo cama-casa bala-mala dado-dedo') },
+      { jogo: 'montar', itens: palavras('chave chuva chapéu peixe abacaxi') },
+      { jogo: 'montar', itens: palavras('folha milho olho ilha coelho') },
+      { jogo: 'montar', itens: palavras('ninho galinha aranha abelha queijo') },
+      { jogo: 'trocar', itens: trocas('uva-chuva olho-milho foca-folha folha-ilha mesa-casa') },
+      { jogo: 'montar', itens: palavras('prato livro zebra cobra tigre') },
+      { jogo: 'montar', itens: palavras('globo planta igreja iglu estrela') },
+      { jogo: 'montar', itens: palavras('porta torta barco urso carro') },
+      { jogo: 'trocar', itens: trocas('pato-prato lobo-globo porta-torta bala-balão rato-gato') },
+      { jogo: 'montar', itens: palavras('dente tambor osso castelo foguete') },
+      { jogo: 'montar', itens: palavras('balão leão avião limão maçã') },
+      { jogo: 'montar', itens: palavras('lápis anel nuvem violão') },
+    ],
+  },
   {
     id: 'frases',
     nome: 'Ilha das Frases',

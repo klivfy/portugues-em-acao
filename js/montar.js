@@ -1,4 +1,4 @@
-import { PALAVRAS } from './conteudo.js';
+import { PALAVRAS, simples } from './conteudo.js';
 import { mostrarFim } from './fim.js';
 import { reagir } from './mascote.js';
 import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas } from './palavra.js';
@@ -21,11 +21,15 @@ let espera;
 
 const nomeDe = (palavra) => palavra.audio;
 
+// Fora das fases, palavra difícil só entra depois que a criança a encontrou na trilha.
+const conhecidas = (vistas) => PALAVRAS.filter((p) => simples(p) || vistas[p.audio]);
+
 export function iniciarRodada(fase) {
   clearTimeout(espera);
+  const vistas = lerPalavras();
   const itens = fase?.itens
     ? escolherItens(fase.itens, fase.itens.length, nomeDe, {})
-    : escolherItens(PALAVRAS, POR_RODADA, nomeDe, lerPalavras());
+    : escolherItens(conhecidas(vistas), POR_RODADA, nomeDe, vistas);
   rodada = criarRodada({ jogo: 'montar', itens, nomeDe, fase });
   tela.querySelector('.voltar').href = fase ? '#mapa' : '#jogos';
   abrirPalavra();
@@ -39,7 +43,9 @@ function abrirPalavra() {
   const atual = rodada.item;
   const sobras = SOBRAS[lerPalavras()[atual.audio]?.acertos ?? 0];
   const quantas = Math.min(sobras, MAXIMO_DE_PECAS - atual.silabas.length);
-  partida = novaPartida(atual, sortearIntrusas(atual, PALAVRAS, quantas));
+  const fonte = simples(atual) ? PALAVRAS.filter(simples) : PALAVRAS;
+  partida = novaPartida(atual, sortearIntrusas(atual, fonte, quantas));
+  el('jogo').classList.toggle('longas', partida.pecas.some((p) => p.texto.length > 2));
   travado = false;
   el('contador').textContent = `Palavra ${rodada.posicao} de ${rodada.total}`;
   el('figura').src = atual.figura;

@@ -64,22 +64,69 @@
         <p class="balao" role="status">Qual jogo você quer jogar?</p>
       </div>
       <ol class="jogos">
+        <li class="verde">
+          <img src="img/fig-abelha.svg" alt="">
+          <div><h2>Caça ao som</h2><p>Ache o mesmo som.</p><p data-estrelas="cacar"></p></div>
+          <a class="botao" href="#cacar" aria-label="Jogar Caça ao som">Jogar</a>
+        </li>
         <li class="amarelo">
           <img src="img/fig-bola.svg" alt="">
           <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p><p data-estrelas="montar"></p></div>
           <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
         </li>
         <li class="coral">
+          <img src="img/fig-pato.svg" alt="">
+          <div><h2>Troca-sílaba</h2><p>Mude a palavra.</p><p data-estrelas="trocar"></p></div>
+          <a class="botao" href="#trocar" aria-label="Jogar Troca-sílaba">Jogar</a>
+        </li>
+        <li class="verde">
           <img src="img/fig-gato.svg" alt="">
           <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p><p data-estrelas="ler"></p></div>
           <a class="botao" href="#ler" aria-label="Jogar Leia e escolha">Jogar</a>
         </li>
-        <li class="verde">
+        <li class="amarelo">
           <img src="img/fig-sapo.svg" alt="">
           <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
           <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
       </ol>
+    </section>
+
+    <section data-tela="cacar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Caça ao som</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-cacar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-cacar="jogo" class="lado-a-lado">
+        <p data-cacar="contador" class="contador"></p>
+        <div class="figura">
+          <img data-cacar="figura" alt="">
+          <button type="button" data-cacar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-cacar="opcoes" class="opcoes caca" role="group" aria-label="Figuras"></div>
+        <button type="button" class="botao" data-cacar="proxima" hidden>Próxima</button>
+      </div>
+    </section>
+
+    <section data-tela="trocar" class="montar" hidden>
+      <a class="discreto voltar" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Troca-sílaba</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-trocar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-trocar="jogo" class="lado-a-lado">
+        <p data-trocar="contador" class="contador"></p>
+        <div class="figura">
+          <img data-trocar="figura" alt="">
+          <button type="button" data-trocar="ouvir">Ouvir a palavra</button>
+        </div>
+        <div data-trocar="casas" class="casas" role="group" aria-label="Palavra"></div>
+        <div data-trocar="pecas" class="pecas" role="group" aria-label="Sílabas"></div>
+        <button type="button" class="botao" data-trocar="proxima" hidden>Próxima</button>
+      </div>
     </section>
 
     <section data-tela="montar" class="montar" hidden>
@@ -89,7 +136,7 @@
         <button type="button" class="capivara" data-falar="instrucao-montar" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status"></p>
       </div>
-      <div data-montar="jogo">
+      <div data-montar="jogo" class="lado-a-lado">
         <p data-montar="contador" class="contador"></p>
         <div class="figura">
           <img data-montar="figura" alt="">
