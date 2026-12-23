@@ -1,3 +1,7 @@
+/* Andika reduzida: letras feitas para quem começa a ler. Licença em letra-licenca.txt. */
+@font-face { font-family: "Letra PEA"; src: url("letra-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; ascent-override: 95%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: "Letra PEA"; src: url("letra-bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; ascent-override: 95%; descent-override: 27%; line-gap-override: 0%; }
+
 :root {
   --tinta: #1f3c88;
   --papel: #f3f7ff;
@@ -5,7 +9,7 @@
   --amarelo: #ffc933;
   --coral: #ff8a70;
   --verde: #6fd3a6;
-  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-family: "Letra PEA", ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
   font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   color: var(--tinta);
   /* pautas de caderno de caligrafia */
@@ -14,14 +18,15 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-height: 100dvh; }
-main { width: min(100%, 40rem); margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+main { position: relative; width: min(100%, 40rem); margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 h1 { font-size: 2rem; line-height: 1.15; margin: 0.5rem 0 1.25rem; }
 h1:focus { outline: none; }
 h2 { font-size: 1.2rem; margin: 0; }
 p { margin: 0.5rem 0; line-height: 1.5; }
 
-.inicio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-top: 2rem; }
-.blocos { display: flex; gap: 0.6rem; margin: 1rem 0; }
+.inicio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; padding-top: 2.5rem; }
+.inicio h1 { font-size: clamp(1.6rem, 7.5vw, 2.5rem); margin: 0.75rem 0 0; }
+.blocos { display: flex; gap: 0.6rem; margin: 0.75rem 0; }
 
 button, .botao {
   font: inherit;
@@ -50,8 +55,8 @@ button:active, .botao:active { transform: translateY(0.25rem); box-shadow: 0 0.1
 .botao { display: inline-block; text-decoration: none; background: var(--tinta); color: #fff; font-size: 1.6rem; padding: 0.8rem 3.5rem; box-shadow: 0 0.35rem 0 #0f2257; margin-top: 0.5rem; }
 .discreto { display: inline-flex; align-items: center; min-height: 3rem; color: var(--tinta); font-weight: 700; }
 
-.jogos { list-style: none; padding: 0; display: grid; gap: 1rem; }
-.jogos li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.jogos { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.jogos li { display: flex; align-items: center; justify-content: space-between; gap: clamp(0.5rem, 3vw, 1rem); padding: clamp(0.7rem, 3vw, 1.25rem); border: 3px solid var(--tinta); border-radius: 0.8rem; }
 .jogos p { margin: 0.25rem 0 0; }
 .amarelo { background: var(--amarelo); }
 .coral { background: var(--coral); }
@@ -62,15 +67,15 @@ button:active, .botao:active { transform: translateY(0.25rem); box-shadow: 0 0.1
 address { font-style: normal; line-height: 1.6; }
 #aviso-voz { text-align: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; padding: 0.75rem; margin-top: 1.5rem; }
 
-.jogos .botao { font-size: 1.1rem; padding: 0.5rem 1.1rem; margin: 0; flex: none; }
+.jogos .botao { font-size: 1.1rem; padding: 0.5rem clamp(0.6rem, 3vw, 1.1rem); margin: 0; flex: none; }
 
 .montar { text-align: center; }
 .montar > .discreto { display: flex; width: max-content; }
 .montar h2:focus { outline: none; }
 .figura { display: flex; justify-content: center; align-items: center; gap: 1rem; }
-.figura span { font-size: 6rem; line-height: 1.2; }
+.figura img { width: 7rem; height: 7rem; }
 .casas, .pecas { display: flex; justify-content: center; gap: 0.6rem; margin: 1.25rem 0; }
-.casa, .peca { font-size: clamp(1.5rem, 8vw, 2.5rem); width: 6.5rem; max-width: 30%; height: 4.75rem; padding: 0; }
+.casa, .peca { font-size: clamp(1.4rem, 7.5vw, 2.5rem); width: 6.5rem; min-width: 0; height: 4.75rem; padding: 0; }
 .casa { background: #fff; border-style: dashed; box-shadow: none; }
 .casa.cheia { background: var(--amarelo); border-style: solid; }
 .peca { background: var(--amarelo); touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -78,13 +83,15 @@ address { font-style: normal; line-height: 1.6; }
 .peca.arrastando { position: relative; z-index: 1; box-shadow: 0 0.8rem 0 rgb(31 60 136 / 0.35); }
 .peca.dica { background: var(--verde); outline: 4px solid var(--tinta); outline-offset: 4px; }
 .casas.certa .casa { background: var(--verde); }
-.casas.errada .casa { background: var(--coral); }
-.recado { font-weight: 700; min-height: 1.5em; }
+.casas.errada .trocar { background: var(--coral); border-style: dashed; }
+.casas.errada .acertou { background: var(--verde); }
 
 /* em telas baixas, as sílabas precisam caber sem rolar */
-@media (max-height: 700px) {
+@media (max-height: 800px) {
   .montar h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
-  .figura span { font-size: 4.5rem; }
+  .figura img { width: 5rem; height: 5rem; }
+  .mascote { margin: 0.25rem 0; }
+  .capivara, .capivara img { width: 4rem; height: 4rem; }
   .casas, .pecas { margin: 0.75rem 0; }
   .casa, .peca { height: 4rem; }
 }
@@ -102,8 +109,62 @@ address { font-style: normal; line-height: 1.6; }
 .opcoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.25rem 0; }
 .opcao { background: var(--amarelo); min-width: 6rem; min-height: 4.5rem; font-size: 1.5rem; }
 .opcoes.ler { flex-wrap: nowrap; }
-.opcoes.ler .opcao { font-size: clamp(2.5rem, 13vw, 3.5rem); line-height: 1.2; background: #fff; min-width: 0; flex: 0 1 7rem; padding-inline: 0.25rem; }
+.opcoes.ler .opcao { background: #fff; min-width: 0; flex: 0 1 9rem; padding: 0.5rem; }
+.opcoes.ler img { display: block; width: 100%; }
 .opcoes .opcao.certa { background: var(--verde); }
 .opcoes .opcao.errada { background: var(--coral); }
 .opcao:disabled { cursor: default; box-shadow: none; }
 .opcao.errada:disabled { opacity: 0.55; }
+
+/* a capivara e o balão */
+.mascote { display: flex; align-items: center; gap: 1.1rem; margin: 0.5rem 0 1rem; text-align: left; }
+.capivara { flex: none; width: 5.5rem; height: 5.5rem; padding: 0; background: none; border: 0; box-shadow: none; }
+.capivara:active { box-shadow: none; }
+.capivara img { display: block; width: 100%; height: 100%; }
+.balao { position: relative; flex: 1; margin: 0; padding: 0.6rem 0.9rem; min-height: 3.2em; display: flex; align-items: center; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; font-weight: 700; line-height: 1.3; }
+.balao::before { content: ""; position: absolute; left: -0.6rem; top: calc(50% - 0.5rem); width: 1rem; height: 1rem; background: inherit; border: solid var(--tinta); border-width: 0 0 3px 3px; rotate: 45deg; }
+.mascote.grande { flex-direction: column-reverse; gap: 0.9rem; margin: 0; text-align: center; }
+.mascote.grande .capivara, .mascote.grande .capivara img { width: min(12rem, 24dvh); height: min(12rem, 24dvh); }
+.mascote.grande .balao::before { left: calc(50% - 0.5rem); top: auto; bottom: -0.65rem; border-width: 0 3px 3px 0; }
+
+.sons { position: absolute; top: 1.4rem; right: 1rem; z-index: 1; padding: 0.4rem; display: grid; place-items: center; }
+.sons svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sons[aria-pressed="true"] .corte { display: none; }
+.sons[aria-pressed="false"] { background: var(--pauta); }
+
+.contador { font-weight: 700; margin: 0.25rem 0; }
+.jogos li > img { width: clamp(3rem, 15vw, 4.5rem); flex: none; }
+.jogos li > div { flex: 1; min-width: 0; }
+.feitas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; font-weight: 700; }
+.feitas img { display: block; width: 5rem; margin: 0 auto; }
+
+.festa { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.festa i { position: absolute; top: -2rem; width: 1.1rem; height: 1.1rem; border: 2px solid var(--tinta); border-radius: 0.25rem; animation: cair 2.2s ease-in both; }
+@keyframes cair { to { translate: 0 110dvh; rotate: 400deg; } }
+
+/* celular deitado: figura de um lado, sílabas do outro */
+@media (max-height: 480px) and (orientation: landscape) {
+  main { padding-block: 0.25rem 1rem; }
+  .sons { top: 0.25rem; }
+  .inicio { padding-top: 0; }
+  .inicio h1 { margin-top: 0.5rem; }
+  .blocos { margin: 0.25rem 0; }
+  .blocos button { font-size: 1.6rem; padding: 0.5rem; }
+  .mascote.grande { flex-direction: row; text-align: left; }
+  .mascote.grande .capivara, .mascote.grande .capivara img { width: 5rem; height: 5rem; }
+  .mascote.grande .balao::before { left: -0.6rem; top: calc(50% - 0.5rem); bottom: auto; border-width: 0 0 3px 3px; }
+  /* o balão sobe para a linha do "Voltar"; o título continua para leitores de tela */
+  .montar h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .montar > .mascote { position: absolute; top: 0.25rem; left: 6rem; right: 5.5rem; margin: 0; }
+  .capivara, .capivara img { width: 3.25rem; height: 3.25rem; }
+  .balao { min-height: 0; padding-block: 0.3rem; }
+  [data-montar="jogo"] { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: center; }
+  .contador { grid-column: 1; font-size: 1rem; margin: 0; white-space: nowrap; }
+  .figura { grid-column: 1; grid-row: 2 / span 2; flex-direction: column; gap: 0.25rem; }
+  .casas { grid-column: 2; grid-row: 1 / span 2; margin: 0.25rem 0; }
+  .pecas, [data-montar="proxima"] { grid-column: 2; grid-row: 3; margin: 0.25rem 0; }
+  .casa, .peca { height: 3.4rem; }
+  .frase { padding: 0.25rem 1rem; font-size: 1.4rem; }
+  .opcoes { margin: 0.5rem 0; }
+  .opcoes.ler .opcao { flex-basis: 6rem; }
+}

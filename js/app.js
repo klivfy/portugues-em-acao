@@ -1,9 +1,12 @@
 import { telaDoHash } from './rotas.js';
 import { calar, falar } from './narracao.js';
+import { encerrarFesta } from './mascote.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarEscolha } from './escolher.js';
+import { ligarSons, sonsLigados } from './sons.js';
 import { mostrarEstrelas, mostrarResumo } from './resumo.js';
 
+const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 
 function mostrarTela({ focar = true } = {}) {
@@ -15,10 +18,18 @@ function mostrarTela({ focar = true } = {}) {
     tela.hidden = tela.dataset.tela !== visivel;
   }
   calar();
+  encerrarFesta();
   aviso.hidden = true;
   if (atual === 'montar') iniciarRodada();
   else pararRodada();
   if (escolha) iniciarEscolha(atual);
+  // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
+  // deixa tocar som sem um toque; aí a criança toca na capivara.
+  const jogo = atual === 'montar' || escolha;
+  if (jogo && focar && !explicados.has(atual)) {
+    explicados.add(atual);
+    falar(`instrucao-${atual}`);
+  }
   if (atual === 'jogos') mostrarEstrelas();
   if (atual === 'responsaveis') mostrarResumo();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
@@ -28,6 +39,14 @@ document.addEventListener('click', async (evento) => {
   const botao = evento.target.closest('[data-falar]');
   if (botao) aviso.hidden = await falar(botao.dataset.falar);
 });
+
+const botaoSons = document.querySelector('[data-sons]');
+const mostrarSons = () => botaoSons.setAttribute('aria-pressed', sonsLigados());
+botaoSons.addEventListener('click', () => {
+  ligarSons(!sonsLigados());
+  mostrarSons();
+});
+mostrarSons();
 
 window.addEventListener('hashchange', () => mostrarTela());
 mostrarTela({ focar: false });

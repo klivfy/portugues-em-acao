@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { PALAVRAS } from '../js/conteudo.js';
 
 test('há pelo menos 20 palavras, sem repetição', () => {
@@ -12,6 +13,6 @@ test('as sílabas de cada palavra formam a palavra, e toda palavra tem figura', 
     assert.equal(silabas.join(''), palavra);
     assert.ok(silabas.length >= 2, palavra);
     assert.ok(new Set(silabas).size >= 2, palavra);
-    assert.ok(figura, palavra);
+    assert.ok(existsSync(new URL(`../${figura}`, import.meta.url)), figura);
   }
 });

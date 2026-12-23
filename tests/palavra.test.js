@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { colocar, conferir, dica, novaPartida, retirar, sortearRodada } from '../js/palavra.js';
+import { PALAVRAS } from '../js/conteudo.js';
+import { colocar, conferir, dica, novaPartida, retirar, sortearIntrusas, sortearRodada } from '../js/palavra.js';
 
 const banana = { palavra: 'BANANA', silabas: ['BA', 'NA', 'NA'] };
 const texto = (p, id) => p.pecas.find((x) => x.id === id).texto;
@@ -10,12 +11,27 @@ const pecas = (p, ...textos) => {
 };
 const montar = (p, ...textos) => pecas(p, ...textos).reduce((q, id) => colocar(q, id), p);
 
-test('as peças nunca começam já na ordem certa', () => {
-  for (const sorte of [0, 0.3, 0.5, 0.99999]) {
-    const p = novaPartida(banana, () => sorte);
-    assert.notEqual(p.pecas.map((x) => x.texto).join(''), 'BANANA');
-    assert.deepEqual(p.pecas.map((x) => x.texto).sort(), ['BA', 'NA', 'NA']);
+test('toda palavra tem sílabas sobrando, com som e sem repetir as da palavra', () => {
+  const sons = new Set(PALAVRAS.flatMap((p) => p.silabas.map((_, i) => `${p.audio}-${i + 1}`)));
+  for (const palavra of PALAVRAS) {
+    const quantas = 4 - palavra.silabas.length;
+    const intrusas = sortearIntrusas(palavra, PALAVRAS, quantas);
+    assert.equal(new Set(intrusas.map((i) => i.texto)).size, quantas, palavra.palavra);
+    for (const { texto: t } of intrusas) assert.ok(!palavra.silabas.includes(t), `${palavra.palavra}: ${t}`);
+    const { pecas: todas } = novaPartida(palavra, intrusas);
+    assert.equal(todas.length, 4);
+    for (const { audio } of todas) assert.ok(sons.has(audio), audio);
   }
+});
+
+test('a ordem das peças não entrega a resposta', () => {
+  const bola = PALAVRAS.find((p) => p.palavra === 'BOLA');
+  const ordens = new Set();
+  for (let i = 0; i < 200; i++) {
+    const p = novaPartida(bola, sortearIntrusas(bola, PALAVRAS, 2));
+    ordens.add(p.pecas.map((x) => x.texto).indexOf('BO') < p.pecas.map((x) => x.texto).indexOf('LA'));
+  }
+  assert.equal(ordens.size, 2);
 });
 
 test('a peça vai para a primeira casa vazia ou para a casa escolhida', () => {
@@ -52,6 +68,7 @@ test('na resposta errada, só ficam as peças que estão no lugar certo', () => 
   const r = conferir(montar(novaPartida(banana), 'NA', 'NA', 'BA'));
   assert.equal(r.resultado, 'errada');
   assert.equal(r.partida.erros, 1);
+  assert.deepEqual(r.certas, [false, true, false]);
   assert.equal(r.partida.casas[0], null);
   assert.equal(texto(r.partida, r.partida.casas[1]), 'NA');
   assert.equal(r.partida.casas[2], null);
