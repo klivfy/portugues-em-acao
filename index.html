@@ -28,6 +28,7 @@
         <button type="button" class="capivara" data-falar="instrucao-inicio" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
         <p class="balao" role="status">Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!</p>
       </div>
+      <div class="turma" data-turma role="group" aria-label="Quem vai jogar?" hidden></div>
       <a class="botao" href="#mapa">Jogar</a>
       <a class="discreto" href="#responsaveis">Para os responsáveis</a>
     </section>
@@ -228,21 +229,62 @@
       </p>
     </section>
 
+    <section data-tela="pausa" class="inicio" hidden>
+      <h1 tabindex="-1">Hora da pausa!</h1>
+      <div class="mascote grande">
+        <button type="button" class="capivara" data-falar="pausa" aria-label="Ouvir o recado"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status">Você já jogou bastante hoje. Agora vá brincar, e a gente se vê amanhã!</p>
+      </div>
+      <a class="botao" href="#album">Ver o álbum</a>
+      <a class="discreto" href="#responsaveis">Para os responsáveis</a>
+    </section>
+
     <section data-tela="responsaveis" class="texto" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Para os responsáveis</h1>
-      <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças.</p>
+      <form data-adulto="portao">
+        <p>Esta parte é para adultos. Para entrar, responda à conta.</p>
+        <p><label for="conta-adulto" data-adulto="conta"></label></p>
+        <div class="folha-escolha">
+          <input id="conta-adulto" data-adulto="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
+          <button type="submit">Entrar</button>
+        </div>
+        <p data-adulto="recado" role="status"></p>
+      </form>
+      <div data-adulto="area" hidden>
+        <h2>Como a criança está indo</h2>
+        <div class="turma" data-adulto="de-quem" role="group" aria-label="De quem é o painel"></div>
+        <div class="foco" data-adulto="foco"></div>
+        <ul class="habilidades" data-adulto="habilidades"></ul>
+        <details>
+          <summary>Palavra por palavra</summary>
+          <ul data-adulto="palavras"></ul>
+          <div data-adulto="apagar"></div>
+        </details>
+
+        <h2>Jogadores</h2>
+        <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem o próprio progresso.</p>
+        <ul class="jogadores" data-adulto="jogadores"></ul>
+        <button type="button" data-adulto="acrescentar">Acrescentar jogador</button>
+        <div data-adulto="bichos" hidden></div>
+
+        <h2>Pausa combinada</h2>
+        <p>Escolha quanto tempo cada criança joga por dia. A Bianca se despede no fim da rodada, sem interromper.</p>
+        <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
+        <p data-adulto="hoje"></p>
+        <button type="button" data-adulto="mais"></button>
+
+        <div data-imprime>
+          <h2>Atividades no papel</h2>
+          <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
+          <p><a href="#folhas">Folhas para imprimir</a></p>
+        </div>
+      </div>
+      <h2>Sobre o jogo</h2>
+      <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças. O progresso fica só neste aparelho.</p>
       <p>A narração já vem gravada no jogo. A voz foi gerada por computador.</p>
       <p data-so-web>Depois da primeira visita, o jogo funciona sem internet. No menu do navegador, escolha "Instalar" ou "Adicionar à tela inicial".</p>
       <p><a href="privacidade.html">Política de privacidade</a></p>
-      <div data-imprime>
-        <h2>Atividades no papel</h2>
-        <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
-        <p><a href="#folhas">Folhas para imprimir</a></p>
-      </div>
-      <h2>Progresso neste aparelho</h2>
-      <ul data-progresso></ul>
-      <button type="button" data-apagar>Apagar progresso</button>
       <h2>Desenvolvedora e mantenedora</h2>
       <address>
         Klivfy Tecnologia e Consultoria em TI LTDA<br>

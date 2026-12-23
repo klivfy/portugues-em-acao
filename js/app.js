@@ -10,12 +10,16 @@ import { iniciarEscolha } from './escolher.js';
 import { mostrarFolhas } from './folhas.js';
 import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
+import { horaDaPausa, somarTempo } from './pausa.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
-import { mostrarEstrelas, mostrarResumo } from './resumo.js';
+import { fecharPortao, mostrarEstrelas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
+import { mostrarTurma } from './turma.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'pausa'];
+// Continuam abertas depois da pausa combinada.
+const SEM_JOGO = ['inicio', 'album', 'pausa', 'responsaveis', 'folhas'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 
@@ -23,6 +27,8 @@ function mostrarTela({ focar = true } = {}) {
   const fase = acharFase(location.hash.slice(1));
   let atual = fase?.jogo ?? telaDoHash(location.hash);
   if (fase && !faseAberta(fase, lerFases())) atual = 'mapa';
+  if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
+  if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
   // Os dois jogos de escolha usam a mesma tela.
   const escolha = atual === 'ler' || atual === 'completar';
   const visivel = escolha ? 'escolher' : atual;
@@ -41,6 +47,7 @@ function mostrarTela({ focar = true } = {}) {
   else pararTracado();
   if (atual === 'ditar') iniciarDitado(fase);
   if (atual === 'trocar') iniciarTroca(fase);
+  if (atual === 'inicio') mostrarTurma();
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
   // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
@@ -53,6 +60,7 @@ function mostrarTela({ focar = true } = {}) {
     if (falas.length) falar(...falas);
   }
   if (atual === 'jogos') mostrarEstrelas();
+  if (atual !== 'responsaveis' && atual !== 'folhas') fecharPortao();
   if (atual === 'responsaveis') mostrarResumo();
   if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
@@ -66,6 +74,16 @@ document.addEventListener('click', async (evento) => {
   if (recado) reagir(botao.closest('[data-tela]'), humor ?? 'oi', recado);
   aviso.hidden = await falar(...nomes.split(' '));
 });
+
+// Outra criança pegou o aparelho: ela também precisa ouvir as instruções.
+document.addEventListener('trocou-jogador', () => explicados.clear());
+
+// Conta o tempo só com o jogo à vista. O lugar muda para 'fim' sem mudar o endereço.
+const PASSO = 5;
+setInterval(() => {
+  const { lugar } = document.documentElement.dataset;
+  if (!document.hidden && !SEM_JOGO.includes(lugar)) somarTempo(PASSO);
+}, PASSO * 1000);
 
 const botaoSons = document.querySelector('[data-sons]');
 const mostrarSons = () => botaoSons.setAttribute('aria-pressed', sonsLigados());

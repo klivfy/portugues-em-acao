@@ -324,3 +324,39 @@ address { font-style: normal; line-height: 1.6; }
   .folha { padding: 0; border: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .folha-cobrir { font-size: 34pt; }
 }
+
+/* jogadores, painel e pausa */
+.turma { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.bicho { padding: 0.3rem; line-height: 0; }
+.bicho img { width: 3.4rem; height: 3.4rem; }
+.bicho[aria-pressed="true"], .limites [aria-pressed="true"] { background: var(--amarelo); translate: 0 0.2rem; box-shadow: 0 0.15rem 0 var(--tinta); }
+.texto .turma { justify-content: flex-start; margin: 0.6rem 0; }
+.foco { margin: 0.75rem 0; padding: 0.4rem 0.9rem; border: 3px solid var(--tinta); border-radius: 0.8rem; background: var(--papel); }
+.foco p { margin: 0.3rem 0; }
+.habilidades { list-style: none; margin: 0.75rem 0; padding: 0; }
+.habilidade { display: grid; grid-template-columns: 1fr auto; gap: 0 0.75rem; align-items: center; padding: 0.55rem 0; border-top: 2px solid var(--pauta); }
+.habilidade b { grid-row: span 2; padding: 0.15rem 0.6rem; border: 2px solid var(--tinta); border-radius: 1rem; font-size: 0.85rem; white-space: nowrap; }
+.habilidade.domina b { background: var(--verde); }
+.habilidade.aprendendo b { background: var(--amarelo); }
+.habilidade.praticar b { background: var(--coral); }
+.texto summary { min-height: 3rem; display: flex; align-items: center; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.texto li { line-height: 1.5; }
+.jogadores { list-style: none; margin: 0.5rem 0; padding: 0; }
+.jogadores li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; padding: 0.5rem 0; }
+.jogadores img { width: 2.8rem; height: 2.8rem; }
+.jogadores span { flex: 1; font-weight: 700; }
+.jogadores button { padding-inline: 0.6rem; }
+.limites { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+[data-adulto="resposta"] { font: inherit; font-weight: 700; color: var(--tinta); width: 6rem; min-height: 3rem; padding: 0 0.75rem; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+[data-tela="pausa"] .botao { padding-inline: 1.5rem; }
+/* com vários jogadores, a Bianca encolhe para o botão Jogar caber na tela */
+.com-turma .mascote.grande { flex-direction: row; gap: 1.1rem; text-align: left; }
+.com-turma .mascote.grande .capivara, .com-turma .mascote.grande .capivara img { width: 5rem; height: 5rem; }
+.com-turma .mascote.grande .balao::before { left: -0.6rem; top: calc(50% - 0.5rem); bottom: auto; border-width: 0 0 3px 3px; }
+@media (max-width: 360px) {
+  .bicho img { width: 2.6rem; height: 2.6rem; }
+  .turma { gap: 0.4rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .com-turma .blocos { display: none; }
+}
