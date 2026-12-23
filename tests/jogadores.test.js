@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { acharPalavraPorAudio } from '../js/conteudo.js';
 import {
-  BICHOS, VAGAS, acrescentarJogador, escolherJogador, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
+  BICHOS, IDADES, VAGAS, acrescentarJogador, escolherJogador, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador,
+  trocarBicho,
 } from '../js/jogadores.js';
 import { apagar, ler, registrarRodada } from '../js/progresso.js';
 
@@ -54,6 +55,35 @@ test('trocar o bichinho mantém a vaga', () => {
   const m = memoria();
   trocarBicho(1, 'leao', m);
   assert.deepEqual(lerJogadores(m).lista, [{ vaga: 1, bicho: 'leao' }]);
+});
+
+test('a idade fica no perfil de cada jogador, de 4 a 10 anos', () => {
+  const m = memoria();
+  acrescentarJogador('sapo', m);
+  assert.deepEqual(IDADES, [4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(idadeDe(1, 100, m), null);
+  guardarIdade(1, 6, 100, m);
+  guardarIdade(2, 9, 100, m);
+  trocarBicho(1, 'leao', m);
+  escolherJogador(2, m);
+  assert.deepEqual([idadeDe(1, 100, m), idadeDe(2, 100, m)], [6, 9]);
+  tirarJogador(2, m);
+  acrescentarJogador('pato', m);
+  assert.equal(idadeDe(2, 100, m), null);
+});
+
+test('a criança faz um ano a mais a cada ano depois da resposta', () => {
+  const m = memoria();
+  guardarIdade(1, 6, 100, m);
+  assert.deepEqual([464, 465, 830].map((dia) => idadeDe(1, dia, m)), [6, 7, 8]);
+});
+
+test('idade fora do combinado não é guardada', () => {
+  const m = memoria();
+  for (const ruim of [3, 11, '6', null]) guardarIdade(1, ruim, 100, m);
+  assert.equal(idadeDe(1, 100, m), null);
+  m.setItem('pea-jogadores', '{"lista":[{"vaga":1,"bicho":"gato","idade":40,"desde":1}],"atual":1}');
+  assert.deepEqual(lerJogadores(m).lista, [{ vaga: 1, bicho: 'gato' }]);
 });
 
 test('lista estragada não quebra o jogo', () => {

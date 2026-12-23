@@ -1,5 +1,6 @@
 // Progresso guardado só no aparelho, separado por jogador. Se o armazenamento falhar, o
 // jogo segue sem ele.
+import { diaDeHoje } from './dia.js';
 import { memoriaDaVez } from './jogadores.js';
 
 const CHAVE = 'pea-progresso';
@@ -59,9 +60,6 @@ const CHAVE_PALAVRAS = 'pea-palavras';
 const CHAVE_FASES = 'pea-fases'; // { 'fase-silabas-1': estrelas }
 const ESPERA = [0, 1, 3, 7, 15, 30, 60]; // dias até rever, por número de acertos
 export const PARA_FIGURINHA = 3; // acertar três vezes na mesma tarde ainda não é saber
-
-export const diaDeHoje = (data = new Date()) =>
-  Math.floor((data.getTime() - data.getTimezoneOffset() * 60000) / 86400000);
 
 function abrir(chave, memoria) {
   try {

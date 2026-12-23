@@ -107,10 +107,16 @@ export function faseAberta(fase, estrelas) {
   return fase.numero === 1 || estrelas[anterior] > 0;
 }
 
+// Um palpite para o primeiro dia, pela série em que a criança costuma estar. Todas as ilhas
+// continuam abertas.
+const comecoPorIdade = (idade) =>
+  ({ 7: 'silabas', 8: 'palavras', 9: 'frases' })[idade] ?? (idade > 9 ? 'historias' : 'letras');
+
 // Onde a Bianca espera: a primeira fase por fazer depois da última feita. Quem começou por
 // outra ilha, ou já estava longe quando entraram fases novas, não é puxado para trás.
-export function faseAtual(estrelas) {
+export function faseAtual(estrelas, idade = null) {
   const todas = [...FASES.values()];
+  if (!todas.some((f) => estrelas[f.id])) return FASES.get(`fase-${comecoPorIdade(idade)}-1`);
   const depois = todas.slice(todas.findLastIndex((f) => estrelas[f.id]) + 1);
   return [...depois, ...todas].find((f) => !estrelas[f.id]) ?? null;
 }

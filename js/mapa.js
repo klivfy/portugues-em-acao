@@ -1,6 +1,7 @@
 // O mapa das ilhas: a trilha que a criança segue.
 import { PALAVRAS } from './conteudo.js';
 import { criarEstrelas } from './fim.js';
+import { idadeDe, lerJogadores } from './jogadores.js';
 import { reagir } from './mascote.js';
 import { lerFases, lerPalavras } from './progresso.js';
 import { ILHAS, faseAberta, faseAtual } from './trilha.js';
@@ -51,7 +52,7 @@ function criarIlha(ilha, estrelas, atual) {
 
 export function mostrarMapa() {
   const estrelas = lerFases();
-  const atual = faseAtual(estrelas);
+  const atual = faseAtual(estrelas, idadeDe(lerJogadores().atual));
   tela.querySelector('[data-ilhas]').replaceChildren(...ILHAS.map((i) => criarIlha(i, estrelas, atual)));
   const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
   tela.querySelector('[data-figurinhas]').textContent = `${ganhas}/${PALAVRAS.length}`;

@@ -1,7 +1,7 @@
 // Pausa combinada: já vem ligada, e o responsável escolhe quantos minutos por dia. O jogo
 // nunca interrompe uma rodada: a Bianca se despede quando ela termina.
+import { diaDeHoje } from './dia.js';
 import { memoriaDaVez } from './jogadores.js';
-import { diaDeHoje } from './progresso.js';
 
 const CHAVE_LIMITE = 'pea-pausa'; // minutos, igual para todos os jogadores
 const CHAVE_TEMPO = 'pea-tempo'; // { dia, segundos, extra } de cada jogador

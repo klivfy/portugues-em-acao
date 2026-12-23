@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apagar, diaDeHoje, ler, lerFases, lerPalavras, registrarFase, registrarPalavra, registrarRodada } from '../js/progresso.js';
+import { diaDeHoje } from '../js/dia.js';
+import { apagar, ler, lerFases, lerPalavras, registrarFase, registrarPalavra, registrarRodada } from '../js/progresso.js';
 
 const memoria = (inicial) => {
   const dados = new Map(inicial ? [['pea-progresso', inicial]] : []);

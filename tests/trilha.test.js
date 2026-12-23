@@ -46,6 +46,15 @@ test('a Bianca espera depois da última fase feita, sem puxar a criança para tr
   assert.equal(faseAtual(Object.fromEntries(ILHAS.flatMap((i) => i.fases).map((f) => [f.id, 1]))), null);
 });
 
+test('sem nenhuma fase feita, o ponto de partida vem da idade', () => {
+  const ilhas = [4, 5, 6, 7, 8, 9, 10, null].map((idade) => faseAtual({}, idade).id);
+  assert.deepEqual(ilhas, [
+    'fase-letras-1', 'fase-letras-1', 'fase-letras-1', 'fase-silabas-1', 'fase-palavras-1', 'fase-frases-1', 'fase-historias-1',
+    'fase-letras-1',
+  ]);
+  assert.equal(faseAtual({ 'fase-letras-1': 1 }, 10).id, 'fase-letras-2');
+});
+
 test('fase desconhecida não abre nada', () => {
   assert.equal(acharFase('fase-historias-99'), null);
   assert.equal(acharFase('constructor'), null);

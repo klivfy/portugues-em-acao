@@ -1,6 +1,7 @@
 // Uma rodada de qualquer jogo, sem tela: a fila de itens, os acertos e a volta dos erros.
+import { diaDeHoje } from './dia.js';
 import { sortearRodada } from './palavra.js';
-import { diaDeHoje, registrarFase, registrarPalavra, registrarRodada } from './progresso.js';
+import { registrarFase, registrarPalavra, registrarRodada } from './progresso.js';
 import { estrelasDaRodada } from './trilha.js';
 
 const VOLTAS = 2; // quantos itens errados voltam no fim da mesma rodada
