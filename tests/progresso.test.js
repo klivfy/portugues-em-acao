@@ -1,0 +1,45 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { apagar, ler, registrarRodada } from '../js/progresso.js';
+
+const memoria = (inicial) => {
+  const dados = new Map(inicial ? [['pea-progresso', inicial]] : []);
+  return {
+    getItem: (k) => dados.get(k) ?? null,
+    setItem: (k, v) => dados.set(k, v),
+    removeItem: (k) => dados.delete(k),
+  };
+};
+const zero = { rodadas: 0, acertos: 0, total: 0 };
+
+test('começa zerado', () => {
+  assert.deepEqual(ler(memoria()), { montar: zero, ler: zero, completar: zero });
+});
+
+test('soma as rodadas de cada jogo', () => {
+  const m = memoria();
+  registrarRodada('ler', { acertos: 4, total: 5 }, m);
+  registrarRodada('ler', { acertos: 5, total: 5 }, m);
+  assert.deepEqual(ler(m).ler, { rodadas: 2, acertos: 9, total: 10 });
+  assert.deepEqual(ler(m).montar, zero);
+});
+
+test('dado estragado no aparelho não quebra o jogo', () => {
+  for (const ruim of ['{', 'null', '[]', '{"ler":{"rodadas":"x"}}']) {
+    assert.deepEqual(ler(memoria(ruim)).ler, zero, ruim);
+  }
+});
+
+test('sem armazenamento, o jogo continua', () => {
+  const bloqueada = { getItem() { throw new Error(); }, setItem() { throw new Error(); }, removeItem() { throw new Error(); } };
+  registrarRodada('ler', { acertos: 1, total: 5 }, bloqueada);
+  apagar(bloqueada);
+  assert.deepEqual(ler(bloqueada).ler, zero);
+});
+
+test('apagar zera tudo', () => {
+  const m = memoria();
+  registrarRodada('montar', { acertos: 5, total: 5 }, m);
+  apagar(m);
+  assert.deepEqual(ler(m).montar, zero);
+});

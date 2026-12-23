@@ -1,6 +1,7 @@
 import { PALAVRAS } from './conteudo.js';
 import { colocar, conferir, dica, novaPartida, retirar, sortearRodada } from './palavra.js';
 import { falar, preparar } from './narracao.js';
+import { registrarRodada } from './progresso.js';
 
 const POR_RODADA = 5;
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
@@ -9,6 +10,7 @@ const el = (nome) => tela.querySelector(`[data-montar="${nome}"]`);
 
 let rodada = [];
 let numero = 0;
+let dePrimeira = 0;
 let partida;
 let travado = false;
 let espera;
@@ -17,6 +19,7 @@ export function iniciarRodada() {
   clearTimeout(espera);
   rodada = sortearRodada(PALAVRAS, POR_RODADA);
   numero = 0;
+  dePrimeira = 0;
   el('jogo').hidden = false;
   el('fim').hidden = true;
   abrirPalavra();
@@ -129,6 +132,7 @@ function jogar(id, texto, casa) {
 
 function acertou() {
   travado = true;
+  if (partida.erros === 0) dePrimeira += 1;
   const { palavra } = rodada[numero];
   el('casas').classList.add('certa');
   avisar(`Muito bem! ${palavra}`);
@@ -172,6 +176,7 @@ el('proxima').addEventListener('click', () => {
     el('pecas').firstElementChild.focus();
     return;
   }
+  registrarRodada('montar', { acertos: dePrimeira, total: POR_RODADA });
   el('jogo').hidden = true;
   el('fim').hidden = false;
   el('palavras').textContent = rodada.map((p) => p.palavra).join(', ');

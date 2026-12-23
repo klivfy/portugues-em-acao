@@ -2,7 +2,7 @@
 
 Usa a voz "Carla - Children's Story Narrator", do ElevenLabs. Precisa de ffmpeg, numpy, um
 plano pago do ElevenLabs e a chave em ELEVENLABS_API_KEY (nunca a grave no repositório).
-Rode ao acrescentar palavras em js/conteudo.js, com os nomes dos arquivos novos:
+Rode ao acrescentar palavras em js/conteudo.js ou frases em js/frases.js, com os nomes dos arquivos novos:
 
     python ferramentas/gerar_audios.py [nomes...]
 
@@ -28,8 +28,8 @@ FRASES = {
     "muito-bem": "Muito bem!",
     "quase": "Quase! Tente de novo.",
     "fim": "Você montou cinco palavras!",
-    "jogo-ler": "Leia e escolha. Leia e ache a figura. Em breve.",
-    "jogo-completar": "Complete a frase. Ache a palavra que falta. Em breve.",
+    "fim-ler": "Você respondeu cinco perguntas!",
+    "fim-completar": "Você completou cinco frases!",
     # Blocos da página inicial.
     "por": "Pôr.",
     "tu": "Tú.",
@@ -57,6 +57,9 @@ def falas():
         for i, silaba in enumerate(silabas, 1):
             solta = silaba[:-1].lower() + VOGAIS.get(silaba[-1], silaba[-1].lower())
             textos[f"{nome(palavra)}-{i}"] = f"{ABERTAS.get((palavra, i), solta)}.".capitalize()
+    frases = (RAIZ / "js" / "frases.js").read_text(encoding="utf-8")
+    for arquivo, frase, certa in re.findall(r"\['((?:ler|completar)-\d+)', '([^']+)', '([^']+)'", frases):
+        textos[arquivo] = frase.replace("___", certa)
     return textos
 
 
