@@ -129,6 +129,10 @@ class JogoActivity : Activity() {
             // Alguns apps de arquivos não reconhecem .json: o jogo confere o conteúdo.
             pedirArquivo(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"), PEDIDO_ABRIR)
         }
+
+        // Na Hora do livro e na Rádio da Bianca ninguém toca na tela, e ela não pode apagar.
+        @JavascriptInterface
+        fun manterTela(ligar: Boolean) = runOnUiThread { web.keepScreenOn = ligar }
     }
 
     // O adulto escolhe o arquivo na tela do sistema, então o app não pede permissão de arquivos.

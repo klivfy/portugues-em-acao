@@ -3,7 +3,9 @@ import { velocidadeDaFala } from './leitura.js';
 
 const RAIZ = new URL('../', import.meta.url);
 const pastaDe = (nome) => (/^historia-\d/.test(nome) ? 'historias' : 'audio');
-const endereco = (nome) => new URL(`${pastaDe(nome)}/${nome}.mp3`, RAIZ).href;
+// As vozes gravadas em casa já chegam como endereço: blob:...
+const deCasa = (nome) => nome.startsWith('blob:');
+const endereco = (nome) => (deCasa(nome) ? nome : new URL(`${pastaDe(nome)}/${nome}.mp3`, RAIZ).href);
 let tocador;
 let vez = 0;
 let encerrar = null;
@@ -27,20 +29,23 @@ function tocar(nome) {
       resolver();
     };
     tocador.onended = resolver;
-    tocador.defaultPlaybackRate = velocidadeDaFala(); // vale a partir do próximo arquivo
+    // Vale a partir do próximo arquivo. A escolha do responsável é só para a voz da Bianca.
+    tocador.defaultPlaybackRate = deCasa(nome) ? 1 : velocidadeDaFala();
     tocador.src = endereco(nome);
     tocador.play().catch(rejeitar);
   });
 }
 
-// Toca um áudio depois do outro. Devolve false se algum não pôde tocar.
+// Toca um áudio depois do outro. Devolve false se algum não pôde tocar. O nome pode ser uma
+// promessa, quando o som ainda está saindo do depósito.
 export async function falar(...nomes) {
   calar();
   const minha = vez;
   try {
     for (const nome of nomes) {
+      const pronto = typeof nome === 'string' ? nome : await nome;
       if (vez !== minha) break;
-      await tocar(nome);
+      await tocar(pronto);
     }
     return true;
   } catch {

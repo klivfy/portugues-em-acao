@@ -7,6 +7,8 @@ import { cumprirMissao, lerMissoes } from '../js/missoes.js';
 import { guardarLimite, lerLimite } from '../js/pausa.js';
 import { guardarInicio, lerCaminho } from '../js/caminho.js';
 import { guardarDupla, lerDuplas } from '../js/dupla.js';
+import { lerLidos, marcarLido } from '../js/biblioteca.js';
+import { lerVez, passarVez } from '../js/radio.js';
 import { lerPalavras, lerSons, registrarPalavra, registrarSom } from '../js/progresso.js';
 
 const memoria = (inicial = {}) => {
@@ -57,6 +59,16 @@ test('o caminho, os sons e as leituras em dupla vão junto', () => {
   assert.equal(lerCaminho(memoriaDe(3, novo)).inicio, 'fase-silabas-1');
   assert.deepEqual(lerSons(memoriaDe(3, novo)), { M: [false] });
   assert.equal(lerDuplas(memoriaDe(3, novo)).length, 1);
+});
+
+test('os textos lidos e a vez do rádio vão junto', () => {
+  const antigo = memoria();
+  marcarLido('poema-1', memoriaDe(2, antigo));
+  passarVez(3, memoriaDe(2, antigo));
+  const novo = memoria();
+  usarCopia(abrirCopia(fazerCopia(antigo)), novo);
+  assert.deepEqual(lerLidos(memoriaDe(2, novo)), ['poema-1']);
+  assert.equal(lerVez(memoriaDe(2, novo)), 3);
 });
 
 test('o microfone e o tempo de hoje não vão na cópia', () => {

@@ -1,18 +1,19 @@
 // Tela das historinhas: ler página por página, imaginar o que vem depois, responder como
 // detetive do texto e contar de qual parte gostou.
+import { marcarLido } from './biblioteca.js';
 import { criarCena, pintarCena } from './cena.js';
 import { acharPalavra } from './conteudo.js';
-import { palavraEm, palavrasDe, perguntasDaVez } from './contos.js';
+import { perguntasDaVez } from './contos.js';
 import { novaPergunta, responder } from './escolha.js';
 import { mostrarFim } from './fim.js';
+import { escreverTexto, lerParaMim } from './leitor.js';
 import { reagir } from './mascote.js';
-import { acompanhar, falar, preparar } from './narracao.js';
+import { falar, preparar } from './narracao.js';
 import { novaOrdem, porEmOrdem } from './ordem.js';
 import { sortearRodada } from './palavra.js';
 import { lerFases } from './progresso.js';
 import { criarRodada } from './rodada.js';
 import { tocarEfeito } from './sons.js';
-import { TEMPOS } from './tempos.js';
 import { ILHAS } from './trilha.js';
 
 const tela = document.querySelector('[data-tela="historia"]');
@@ -80,29 +81,13 @@ function abrirPagina(numero) {
   mostrarParte(false);
   el('contador').textContent = `Página ${pagina + 1} de ${conto.paginas.length}`;
   pintarCena(el('cena'), conto.paginas[pagina]);
-  el('texto').replaceChildren(
-    ...palavrasDe(texto).flatMap((palavra) => {
-      const parte = document.createElement('span');
-      parte.textContent = palavra;
-      return [parte, ' '];
-    }),
-  );
+  escreverTexto(el('texto'), texto);
   el('anterior').disabled = pagina === 0;
   el('seguinte').textContent = pagina === conto.paginas.length - 1 ? 'Perguntas' : 'Próxima';
 }
 
-function destacar(qual) {
-  [...el('texto').children].forEach((parte, i) => parte.classList.toggle('falando', i === qual));
-}
-
 el('ouvir').addEventListener('click', async () => {
-  const { audio } = conto.paginas[pagina];
-  const nesta = el('texto').firstElementChild;
-  const deuCerto = await acompanhar(audio, (agora) => {
-    if (nesta.isConnected) destacar(palavraEm(TEMPOS[audio], agora));
-  });
-  if (nesta.isConnected) destacar(-1);
-  document.querySelector('#aviso-voz').hidden = deuCerto;
+  document.querySelector('#aviso-voz').hidden = await lerParaMim(el('texto'), conto.paginas[pagina].audio);
 });
 
 el('anterior').addEventListener('click', () => virar(pagina - 1));
@@ -322,7 +307,9 @@ el('proxima').addEventListener('click', () => {
     imaginando = false;
     virar(pagina + 1);
     reagir(tela, 'oi', `Você pensou em ${palpite}. E agora, o que aconteceu?`);
-  } else if (resultado) mostrarFim(resultado, conto);
-  else if (rodada.avancar()) abrirPergunta();
+  } else if (resultado) {
+    marcarLido(conto.id); // na biblioteca, a historinha aparece como lida
+    mostrarFim(resultado, conto);
+  } else if (rodada.avancar()) abrirPergunta();
   else abrirFavorita();
 });

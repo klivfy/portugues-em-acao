@@ -1,7 +1,9 @@
-// O microfone de "Fale comigo". Só funciona depois que um adulto liga, na área dos
-// responsáveis. A gravação fica na memória da página: não é guardada nem enviada.
+// O microfone. Nos jogos da criança ("Fale comigo" e "Conta pra mim") só funciona depois que um
+// adulto liga, na área dos responsáveis, e a gravação fica na memória da página: não é guardada
+// nem enviada. Na "Voz da família" quem grava é o adulto, e quem guarda é js/vozes.js.
 const CHAVE = 'pea-voz';
-const LIMITE = 10000; // milissegundos
+const LIMITE = 10000; // milissegundos: uma frase
+const QUALIDADE = 48000; // bits por segundo: boa para voz e leve para guardar
 
 let vez = 0;
 let gravador = null;
@@ -33,7 +35,7 @@ function soltarMicrofone() {
 
 // Grava até pararGravacao() ou o limite. aoComecar avisa que o microfone abriu.
 // Devolve o som, ou null se a gravação foi jogada fora. Rejeita se não há microfone.
-export async function gravar(aoComecar) {
+export async function gravar(aoComecar, limite = LIMITE) {
   descartarGravacao();
   const minha = vez;
   const aberto = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -44,7 +46,7 @@ export async function gravar(aoComecar) {
   }
   microfone = aberto;
   try {
-    gravador = new MediaRecorder(microfone);
+    gravador = new MediaRecorder(microfone, { audioBitsPerSecond: QUALIDADE });
   } catch (erro) {
     soltarMicrofone();
     throw erro;
@@ -59,7 +61,7 @@ export async function gravar(aoComecar) {
       resolver(valeu ? new Blob(partes, { type: atual.mimeType }) : null);
     };
     atual.start();
-    relogio = setTimeout(pararGravacao, LIMITE);
+    relogio = setTimeout(pararGravacao, limite);
     aoComecar();
   });
 }

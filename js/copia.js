@@ -6,10 +6,10 @@ const JOGO = 'portugues-em-acao';
 const GERAIS = ['pea-jogadores', 'pea-pausa'];
 const DE_CADA_UM = [
   'pea-progresso', 'pea-ultimas', 'pea-palavras', 'pea-fases', 'pea-ouvido', 'pea-caminho', 'pea-dupla',
-  'pea-leitura', 'pea-estante', 'pea-missoes',
+  'pea-leitura', 'pea-estante', 'pea-missoes', 'pea-biblioteca', 'pea-radio',
 ];
-// Ficam de fora o microfone, que um adulto liga em cada aparelho, o tempo jogado hoje e a
-// leitura em andamento.
+// Ficam de fora o microfone, que um adulto liga em cada aparelho, o tempo jogado hoje, a leitura
+// em andamento e a voz da família, grande demais para este arquivo.
 const CHAVES = [
   ...GERAIS,
   ...DE_CADA_UM.flatMap((chave) =>

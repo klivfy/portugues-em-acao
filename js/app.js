@@ -9,8 +9,10 @@ import { iniciarCaca } from './cacar.js';
 import { liberadasDaVez, passoDaVez } from './caminho.js';
 import { iniciarHistoria } from './contar.js';
 import { mostrarMissao } from './cumprir.js';
+import { mostrarPalavras } from './descobrir.js';
 import { iniciarDitado } from './ditar.js';
 import { mostrarLivrinho } from './dobrar.js';
+import { mostrarBiblioteca } from './emprestar.js';
 import { iniciarEscolha } from './escolher.js';
 import { mostrarFolhas } from './folhas.js';
 import { horaAberta, iniciarLivro, pararLivro } from './folhear.js';
@@ -20,20 +22,23 @@ import { iniciarTroca } from './trocar.js';
 import { iniciarDupla } from './parear.js';
 import { emUso, horaDaPausa, somarTempo } from './pausa.js';
 import { faltaIdade, mostrarPerfil } from './perfil.js';
+import { mostrarFamilia, pararFamilia } from './narrar.js';
 import { iniciarPonto } from './pontuar.js';
 import { lerFases } from './progresso.js';
+import { iniciarReconto, pararReconto } from './recontar.js';
+import { mostrarRadio, pararRadio } from './sintonizar.js';
 import { iniciarSondagem } from './sondar.js';
 import { ligarSons, sonsLigados } from './sons.js';
-import { fecharPortao, mostrarAprendidas, mostrarResumo } from './resumo.js';
+import { fecharPortao, mostrarAprendidas, mostrarResumo, portaoAberto } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'dupla', 'voz', 'sondagem', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'dupla', 'recontar', 'voz', 'biblioteca', 'palavras', 'radio', 'sondagem', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
 // Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
-const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'livrinho', 'pausa', 'responsaveis', 'folhas'];
+const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'radio', 'livrinho', 'pausa', 'responsaveis', 'folhas', 'familia'];
 // As telas do adulto, que não fecham o portão.
-const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho'];
+const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho', 'familia'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 let anterior;
@@ -51,6 +56,11 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
   if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
   if (!SEM_JOGO.includes(atual) && faltaIdade()) atual = 'perfil';
+  if (atual === 'familia' && !portaoAberto()) {
+    // Só um adulto grava. O endereço muda junto, para o link funcionar depois da conta.
+    history.replaceState(null, '', '#responsaveis');
+    atual = 'responsaveis';
+  }
   // Os dois jogos de escolha usam a mesma tela.
   const escolha = atual === 'ler' || atual === 'completar';
   const visivel = escolha ? 'escolher' : atual;
@@ -75,6 +85,14 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'sondagem') iniciarSondagem();
   if (atual === 'voz') iniciarVoz();
   else pararVoz();
+  if (atual === 'recontar') iniciarReconto();
+  else pararReconto();
+  if (atual === 'familia') mostrarFamilia();
+  else pararFamilia();
+  if (atual === 'radio') mostrarRadio();
+  else pararRadio();
+  if (atual === 'biblioteca') mostrarBiblioteca();
+  if (atual === 'palavras') mostrarPalavras();
   if (atual === 'livro') iniciarLivro();
   else pararLivro();
   if (atual === 'missao') mostrarMissao();
