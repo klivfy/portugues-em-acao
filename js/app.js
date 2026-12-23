@@ -11,7 +11,7 @@ import { iniciarEscolha } from './escolher.js';
 import { mostrarFolhas } from './folhas.js';
 import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
-import { horaDaPausa, somarTempo } from './pausa.js';
+import { emUso, horaDaPausa, somarTempo } from './pausa.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
 import { fecharPortao, mostrarEstrelas, mostrarResumo } from './resumo.js';
@@ -83,11 +83,15 @@ document.addEventListener('click', async (evento) => {
 // Outra criança pegou o aparelho: ela também precisa ouvir as instruções.
 document.addEventListener('trocou-jogador', () => explicados.clear());
 
-// Conta o tempo só com o jogo à vista. O lugar muda para 'fim' sem mudar o endereço.
+// Conta o tempo só com o jogo à vista e em uso. O lugar muda para 'fim' sem mudar o endereço.
 const PASSO = 5;
+let ultimoToque = Date.now();
+for (const gesto of ['pointerdown', 'pointermove', 'keydown', 'wheel']) {
+  document.addEventListener(gesto, () => { ultimoToque = Date.now(); }, { passive: true });
+}
 setInterval(() => {
   const { lugar } = document.documentElement.dataset;
-  if (!document.hidden && !SEM_JOGO.includes(lugar)) somarTempo(PASSO);
+  if (!document.hidden && !SEM_JOGO.includes(lugar) && emUso(ultimoToque, Date.now())) somarTempo(PASSO);
 }, PASSO * 1000);
 
 const botaoSons = document.querySelector('[data-sons]');

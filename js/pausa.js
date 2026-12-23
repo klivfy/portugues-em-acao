@@ -1,19 +1,21 @@
-// Pausa combinada: o responsável escolhe quantos minutos por dia. O jogo nunca interrompe
-// uma rodada: a Bianca se despede quando ela termina.
+// Pausa combinada: já vem ligada, e o responsável escolhe quantos minutos por dia. O jogo
+// nunca interrompe uma rodada: a Bianca se despede quando ela termina.
 import { memoriaDaVez } from './jogadores.js';
 import { diaDeHoje } from './progresso.js';
 
 const CHAVE_LIMITE = 'pea-pausa'; // minutos, igual para todos os jogadores
 const CHAVE_TEMPO = 'pea-tempo'; // { dia, segundos, extra } de cada jogador
 export const LIMITES = [0, 10, 15, 20, 30]; // 0 = sem limite
+export const PADRAO = 15; // enquanto ninguém escolheu
 export const MAIS = 10; // minutos a mais que o responsável pode dar no dia
 
 export function lerLimite(memoria) {
   try {
-    const minutos = Number((memoria ?? localStorage).getItem(CHAVE_LIMITE));
-    return LIMITES.includes(minutos) ? minutos : 0;
+    const salvo = (memoria ?? localStorage).getItem(CHAVE_LIMITE);
+    // Number(null) é 0, que quer dizer "sem limite": quem não escolheu fica com o de fábrica.
+    return salvo !== null && LIMITES.includes(Number(salvo)) ? Number(salvo) : PADRAO;
   } catch {
-    return 0;
+    return PADRAO;
   }
 }
 
@@ -24,6 +26,10 @@ export function guardarLimite(minutos, memoria) {
     // sem espaço ou navegação privada
   }
 }
+
+// Aparelho largado na mesa não conta como tempo de jogo.
+const PARADO = 60000; // milissegundos sem toque
+export const emUso = (ultimoToque, agora) => agora - ultimoToque < PARADO;
 
 const numero = (x) => (Number.isFinite(x) && x >= 0 ? x : 0);
 

@@ -67,7 +67,7 @@ FRASES = {
     "rever": "Vamos rever esta palavra!",
     "fim-fase": "Você terminou a fase!",
     "figurinha-nova": "E ganhou figurinha nova!",
-    "figurinha-falta": "Acerte esta palavra de primeira para ganhar a figurinha!",
+    "figurinha-falta": "Acerte esta palavra em três dias diferentes, e a figurinha é sua!",
     # Blocos da página inicial.
     "por": "Pôr.",
     "tu": "Tú.",

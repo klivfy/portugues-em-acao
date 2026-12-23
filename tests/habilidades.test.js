@@ -43,8 +43,7 @@ test('o progresso antigo, sem as últimas rodadas, é avaliado pelo total', () =
 
 test('as palavras são separadas por domínio', () => {
   const m = memoria();
-  registrarPalavra('bola', true, 1, m);
-  registrarPalavra('bola', true, 1, m);
+  for (const dia of [1, 2, 5]) registrarPalavra('bola', true, dia, m);
   registrarPalavra('gato', true, 1, m);
   registrarPalavra('pato', false, 1, m);
   const nomes = Object.fromEntries(Object.entries(separarPalavras(m)).map(([k, v]) => [k, v.map((p) => p.audio)]));

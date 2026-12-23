@@ -8,7 +8,7 @@ import { criarRodada, escolherItens } from './rodada.js';
 import { tocarEfeito } from './sons.js';
 
 const POR_RODADA = 5;
-const SOBRAS = [1, 2, 2, 3, 3]; // sílabas a mais, por acertos seguidos da palavra
+const SOBRAS = [1, 2, 3]; // sílabas a mais, por dias de acerto da palavra
 const MAXIMO_DE_PECAS = 5;
 const ARRASTO_MINIMO = 8; // px: abaixo disso é toque
 const tela = document.querySelector('[data-tela="montar"]');
@@ -38,7 +38,7 @@ export function pararRodada() {
 
 function abrirPalavra() {
   const atual = rodada.item;
-  const sobras = SOBRAS[lerPalavras()[atual.audio]?.acertos ?? 0];
+  const sobras = SOBRAS[Math.min(lerPalavras()[atual.audio]?.acertos ?? 0, SOBRAS.length - 1)];
   const quantas = Math.min(sobras, MAXIMO_DE_PECAS - atual.silabas.length);
   const fonte = simples(atual) ? PALAVRAS.filter(simples) : PALAVRAS;
   partida = novaPartida(atual, sortearIntrusas(atual, fonte, quantas));

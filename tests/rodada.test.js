@@ -32,12 +32,16 @@ test('no máximo dois itens voltam', () => {
 
 test('a rodada conta a figurinha ganha', () => {
   const m = memoria();
+  const acertosAntes = (n) => m.setItem('pea-palavras', JSON.stringify({ a: { acertos: n, proxima: 5, dia: 4 } }));
   const jogar = () => {
     const r = criarRodada({ jogo: 'ler', itens: ['a'], nomeDe }, m);
     r.concluir(true);
     return r.terminar().novas;
   };
-  assert.deepEqual([jogar(), jogar(), jogar()], [[], ['a'], []]);
+  acertosAntes(1);
+  assert.deepEqual(jogar(), []);
+  acertosAntes(2);
+  assert.deepEqual([jogar(), jogar()], [['a'], []]);
 });
 
 test('escolhe primeiro o que foi errado, depois o que nunca foi visto, por fim o que já sabe', () => {
