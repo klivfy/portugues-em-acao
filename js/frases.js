@@ -1,22 +1,23 @@
 // Frases de "Leia e escolha" e "Complete a frase". Uma linha por frase:
 // [áudio, frase, resposta certa, errada, errada]. Depois de mudar, gere a narração
 // com ferramentas/gerar_audios.py. Toda resposta é uma palavra de js/conteudo.js. Em "Leia e
-// escolha", as erradas têm escrita parecida com a certa, para a criança precisar ler.
+// escolha", a pista não diz a palavra, e as erradas combinam só com uma parte dela, para a
+// criança precisar ler até o fim.
 const item = ([audio, frase, certa, ...erradas]) => ({ audio, frase, certa, erradas });
 
 export const LER = [
-  ['ler-01', 'O gato bebe leite.', 'gato', 'pato', 'sapo'],
-  ['ler-02', 'A vaca come capim.', 'vaca', 'casa', 'cama'],
-  ['ler-03', 'O macaco come banana.', 'macaco', 'cavalo', 'jacaré'],
-  ['ler-04', 'O pato nada no lago.', 'pato', 'gato', 'sapato'],
-  ['ler-05', 'A lua brilha à noite.', 'lua', 'uva', 'sino'],
-  ['ler-06', 'O sino faz blim-blom.', 'sino', 'sapo', 'dado'],
-  ['ler-07', 'A menina chuta a bola.', 'bola', 'bolo', 'lobo'],
-  ['ler-08', 'O bolo tem velas.', 'bolo', 'bola', 'lobo'],
-  ['ler-09', 'O jacaré tem dentes grandes.', 'jacaré', 'macaco', 'cavalo'],
-  ['ler-10', 'A uva é roxa.', 'uva', 'lua', 'ovo'],
-  ['ler-11', 'O sapato fica no pé.', 'sapato', 'sapo', 'pato'],
-  ['ler-12', 'O fogo é muito quente.', 'fogo', 'lobo', 'dado'],
+  ['pista-01', 'É verde e pula bem alto.', 'sapo', 'folha', 'coelho'],
+  ['pista-02', 'Brilha no céu de noite.', 'lua', 'nuvem', 'vela'],
+  ['pista-03', 'É uma fruta comprida e amarela.', 'banana', 'lápis', 'maçã'],
+  ['pista-04', 'É redonda, e a gente chuta.', 'bola', 'roda', 'sapato'],
+  ['pista-05', 'Tem rodas, mas não tem asas.', 'carro', 'avião', 'pato'],
+  ['pista-06', 'Tem boca enorme e mora no rio.', 'jacaré', 'leão', 'peixe'],
+  ['pista-07', 'Tem asas e faz mel.', 'abelha', 'tucano', 'aranha'],
+  ['pista-08', 'Tem folhas, mas não é planta.', 'livro', 'milho', 'cama'],
+  ['pista-09', 'Cabe no bolso e abre a porta.', 'chave', 'bala', 'janela'],
+  ['pista-10', 'Fica na cabeça e protege do sol.', 'chapéu', 'olho', 'casa'],
+  ['pista-11', 'Cai do céu e molha a rua.', 'chuva', 'folha', 'nuvem'],
+  ['pista-12', 'Tem listras e come capim.', 'zebra', 'tigre', 'cavalo'],
 ].map(item);
 
 export const COMPLETAR = [
@@ -34,8 +35,21 @@ export const COMPLETAR = [
   ['completar-12', 'A ___ dá leite.', 'vaca', 'bola', 'cama'],
 ].map(item);
 
-// Frases que só aparecem no álbum, para palavras sem frase nos jogos: [áudio, frase].
-const SO_ALBUM = [
+// Frases do álbum, com a palavra escrita: [áudio, frase]. As palavras que faltam aqui usam a
+// frase de "Complete a frase".
+const ALBUM = [
+  ['frase-gato', 'O gato bebe leite.'],
+  ['frase-vaca', 'A vaca come capim.'],
+  ['frase-macaco', 'O macaco come banana.'],
+  ['frase-pato', 'O pato nada no lago.'],
+  ['frase-lua', 'A lua brilha à noite.'],
+  ['frase-sino', 'O sino faz blim-blom.'],
+  ['frase-bola', 'A menina chuta a bola.'],
+  ['frase-bolo', 'O bolo tem velas.'],
+  ['frase-jacare', 'O jacaré tem dentes grandes.'],
+  ['frase-uva', 'A uva é roxa.'],
+  ['frase-sapato', 'O sapato fica no pé.'],
+  ['frase-fogo', 'O fogo é muito quente.'],
   ['frase-banana', 'A banana é amarela.'],
   ['frase-tomate', 'O tomate é vermelho.'],
   ['frase-dado', 'O dado tem seis lados.'],
@@ -102,9 +116,9 @@ const SO_ALBUM = [
 
 // A frase de cada palavra no álbum: { audio, frase }.
 export function fraseDe({ palavra, audio }) {
+  const doAlbum = ALBUM.find(([som]) => som === `frase-${audio}`);
+  if (doAlbum) return { audio: doAlbum[0], frase: doAlbum[1] };
   const nome = palavra.toLowerCase();
-  const doJogo = [...LER, ...COMPLETAR].find((i) => i.certa === nome);
-  if (doJogo) return { audio: doJogo.audio, frase: doJogo.frase.replace('___', nome) };
-  const [som, frase] = SO_ALBUM.find(([a]) => a === `frase-${audio}`);
-  return { audio: som, frase };
+  const doJogo = COMPLETAR.find((i) => i.certa === nome);
+  return { audio: doJogo.audio, frase: doJogo.frase.replace('___', nome) };
 }

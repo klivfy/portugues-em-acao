@@ -24,8 +24,10 @@ export function criarInicio(pontos, numero, comeco = 0) {
 }
 
 // inicios: mostra onde cada traço começa.
-export function criarLetra({ tracos }, { inicios = false } = {}) {
+export function criarLetra({ tracos, minuscula }, { inicios = false } = {}) {
   const svg = criarSvg('svg', { viewBox: '-4 0 108 122', class: 'letra' });
+  // Sem as linhas do caderno, não dá para ver que o p desce e o b sobe.
+  if (minuscula) svg.append(...[42, 86].map((y) => criarSvg('path', { d: `M0 ${y} L100 ${y}`, class: 'pauta' })));
   svg.append(
     ...tracos.map((d) => criarSvg('path', { d, class: 'trilho' })),
     ...tracos.map((d) => criarSvg('path', { d, class: 'pontilhado' })),

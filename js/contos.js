@@ -1,6 +1,10 @@
 // As historinhas da Ilha das Histórias, das mais fáceis às mais longas. Depois de mudar um
 // texto, gere a narração com ferramentas/gerar_audios.py, que também marca o tempo de cada
-// palavra em js/tempos.js. Toda resposta é uma palavra de js/conteudo.js.
+// palavra em js/tempos.js.
+//
+// perguntas: sobre um fato; toda resposta é uma palavra de js/conteudo.js, e cada leitura traz
+// uma delas. porque: a resposta é uma frase, e nem sempre está escrita na história. ordem: as
+// páginas (a primeira é 0) que a criança põe em ordem.
 //
 // cena: [desenho, esquerda, base, largura, efeito], em porcentagem do quadro. O desenho é um
 // arquivo de img/. Efeitos: 'vira' (espelha), 'tomba' (de cabeça para baixo), 'inclina'.
@@ -18,6 +22,8 @@ export const CONTOS = [
       { frase: 'Quem fez o ninho?', certa: 'galinha', erradas: ['foca', 'tucano'] },
       { frase: 'O que saiu do ovo?', certa: 'pato', erradas: ['galo', 'tatu'] },
     ],
+    porque: { frase: 'Por que a galinha deu um beijo no pato?', certa: 'Porque ela gostou dele.', erradas: ['Porque ela estava com sono.', 'Porque ele fez um bolo.'] },
+    ordem: [0, 2, 4],
   },
   {
     titulo: 'O bolo da Bianca',
@@ -32,6 +38,8 @@ export const CONTOS = [
       { frase: 'De que fruta era o bolo?', certa: 'banana', erradas: ['maçã', 'limão'] },
       { frase: 'Onde Bianca pôs o bolo?', certa: 'janela', erradas: ['cama', 'barco'] },
     ],
+    porque: { frase: 'Por que o tucano foi até a janela?', certa: 'Porque sentiu o cheiro do bolo.', erradas: ['Porque queria dormir.', 'Porque perdeu o chapéu.'] },
+    ordem: [0, 2, 4],
   },
   {
     titulo: 'O barco do rato',
@@ -46,6 +54,8 @@ export const CONTOS = [
       { frase: 'Com o que o rato fez o barco?', certa: 'folha', erradas: ['livro', 'osso'] },
       { frase: 'Quem ajudou o rato?', certa: 'peixe', erradas: ['gato', 'leão'] },
     ],
+    porque: { frase: 'Por que o barco virou?', certa: 'Porque caiu uma chuva forte.', erradas: ['Porque o peixe empurrou.', 'Porque o rato dormiu.'] },
+    ordem: [0, 2, 3],
   },
   {
     titulo: 'A estrela no lago',
@@ -60,6 +70,8 @@ export const CONTOS = [
       { frase: 'O que o sapo viu no lago?', certa: 'estrela', erradas: ['navio', 'bola'] },
       { frase: 'Quem falou para olhar o céu?', certa: 'tatu', erradas: ['leão', 'galinha'] },
     ],
+    porque: { frase: 'Por que o sapo não pegou a estrela?', certa: 'Porque ela estava no céu.', erradas: ['Porque o tatu pegou primeiro.', 'Porque ele não sabia nadar.'] },
+    ordem: [0, 2, 4],
   },
   {
     titulo: 'A chave do leão',
@@ -74,6 +86,8 @@ export const CONTOS = [
       { frase: 'O que o leão perdeu?', certa: 'chave', erradas: ['sapato', 'dado'] },
       { frase: 'Onde estava a chave?', certa: 'chapéu', erradas: ['mala', 'cama'] },
     ],
+    porque: { frase: 'Por que o leão não achava a chave?', certa: 'Porque ela estava no chapéu.', erradas: ['Porque a aranha levou.', 'Porque ela caiu no rio.'] },
+    ordem: [1, 2, 3],
   },
   {
     titulo: 'O foguete do macaco',
@@ -88,6 +102,8 @@ export const CONTOS = [
       { frase: 'O que o macaco queria conhecer?', certa: 'lua', erradas: ['ilha', 'igreja'] },
       { frase: 'O que o macaco comeu?', certa: 'banana', erradas: ['pipoca', 'torta'] },
     ],
+    porque: { frase: 'Como o macaco foi até a lua?', certa: 'Brincando com uma caixa.', erradas: ['Voando de avião.', 'Andando de carro.'] },
+    ordem: [0, 2, 4],
   },
 ].map((conto, i) => {
   const id = `historia-${i + 1}`;
@@ -96,8 +112,18 @@ export const CONTOS = [
     id,
     paginas: conto.paginas.map((p, n) => ({ ...p, audio: `${id}-${n + 1}` })),
     perguntas: conto.perguntas.map((p, n) => ({ ...p, audio: `${id}-p${n + 1}` })),
+    porque: { ...conto.porque, audio: `${id}-p3` },
   };
 });
+
+// Um fato, um porquê e a ordem do que aconteceu. Quem relê pode encontrar outro fato.
+export function perguntasDaVez({ perguntas, porque, ordem }, sortear = Math.random) {
+  return [
+    { ...perguntas[Math.floor(sortear() * perguntas.length)], tipo: 'figura' },
+    { ...porque, tipo: 'texto' },
+    { frase: 'Toque nas cenas na ordem da história!', audio: 'ordem-historia', paginas: ordem, tipo: 'ordem' },
+  ];
+}
 
 export const palavrasDe = (texto) => texto.split(' ');
 

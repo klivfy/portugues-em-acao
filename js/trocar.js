@@ -1,5 +1,6 @@
 // Tela de "Troca-sílaba": mudar uma sílaba para a palavra combinar com a figura.
 import { mostrarFim } from './fim.js';
+import { escritaDe } from './leitura.js';
 import { reagir } from './mascote.js';
 import { falar, preparar } from './narracao.js';
 import { sortearRodada } from './palavra.js';
@@ -16,6 +17,7 @@ const TODAS = ILHAS.flatMap((ilha) => ilha.fases).filter((f) => f.jogo === 'troc
 
 let rodada;
 let troca;
+let naLetra; // escreve em maiúscula ou minúscula, conforme a vez
 
 const nomeDe = (item) => item.para.audio;
 
@@ -31,6 +33,7 @@ export function iniciarTroca(fase) {
 function abrirTroca() {
   troca = novaTroca(rodada.item);
   const { de, para, casa, opcoes } = troca;
+  naLetra = escritaDe(para);
   el('contador').textContent = `Palavra ${rodada.posicao} de ${rodada.total}`;
   el('figura').src = para.figura;
   el('proxima').hidden = true;
@@ -42,7 +45,7 @@ function abrirTroca() {
   el('pecas').replaceChildren(...opcoes.map(criarPeca));
   preparar('muito-bem', 'quase', 'virou', de.audio, para.audio, ...opcoes.map((o) => o.audio));
   tela.querySelector('.capivara').dataset.falar = `instrucao-trocar ${de.audio}`;
-  reagir(tela, 'oi', `${rodada.revisao ? 'Vamos rever! ' : ''}Aqui está ${de.palavra}. Troque um pedaço!`);
+  reagir(tela, 'oi', `${rodada.revisao ? 'Vamos rever! ' : ''}Aqui está ${naLetra(de.palavra)}. Troque um pedaço!`);
 }
 
 function escrever(silabas) {
@@ -50,7 +53,7 @@ function escrever(silabas) {
     ...silabas.map((texto) => {
       const casa = document.createElement('span');
       casa.className = 'casa cheia letreiro';
-      casa.textContent = texto;
+      casa.textContent = naLetra(texto);
       return casa;
     }),
   );
@@ -61,7 +64,7 @@ function criarPeca({ texto, audio }) {
   peca.type = 'button';
   peca.className = 'peca';
   peca.dataset.peca = texto;
-  peca.textContent = texto;
+  peca.textContent = naLetra(texto);
   peca.addEventListener('click', () => jogar(peca, texto, audio));
   return peca;
 }
@@ -80,7 +83,7 @@ function jogar(peca, texto, audio) {
     el('casas').children[casa].classList.add('trocar');
     tocarEfeito('erro');
     // Às vezes a troca errada também forma uma palavra; vale ouvi-la.
-    const formada = jogada.silabas.join('');
+    const formada = naLetra(jogada.silabas.join(''));
     reagir(tela, 'pensa', `Virou ${formada}. Olhe a figura e tente outro pedaço.`);
     const som = jogada.palavra
       ? [jogada.palavra.audio]
@@ -91,7 +94,7 @@ function jogar(peca, texto, audio) {
   rodada.concluir(troca.erros === 0);
   el('casas').classList.add('certa');
   tocarEfeito('acerto');
-  reagir(tela, 'feliz', `Muito bem! ${troca.de.palavra} virou ${para.palavra}!`);
+  reagir(tela, 'feliz', `Muito bem! ${naLetra(troca.de.palavra)} virou ${naLetra(para.palavra)}!`);
   falar('virou', para.audio, 'muito-bem');
   el('pecas').hidden = true;
   el('proxima').hidden = false;

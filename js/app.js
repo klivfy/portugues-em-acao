@@ -1,5 +1,6 @@
 import { telaDoHash } from './rotas.js';
 import { calar, falar } from './narracao.js';
+import { aplicarLeitura } from './leitura.js';
 import { encerrarFesta, reagir } from './mascote.js';
 import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
@@ -102,6 +103,7 @@ botaoSons.addEventListener('click', () => {
 });
 mostrarSons();
 
+aplicarLeitura();
 window.addEventListener('hashchange', () => mostrarTela());
 mostrarTela({ focar: false });
 

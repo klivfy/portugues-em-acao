@@ -65,3 +65,9 @@ test('jogo que não treina leitura conta a rodada, mas não dá figurinha', () =
   assert.equal(dados.has('pea-palavras'), false);
   assert.equal(JSON.parse(dados.get('pea-progresso')).cacar.rodadas, 1);
 });
+
+test('item que não treina palavra nenhuma não aparece no fim', () => {
+  const r = criarRodada({ jogo: 'historia', itens: ['a', 'b'], nomeDe: (x) => (x === 'a' ? 'a' : null), treina: false }, memoria());
+  do r.concluir(true); while (r.avancar());
+  assert.deepEqual(r.terminar().nomes, ['a']);
+});

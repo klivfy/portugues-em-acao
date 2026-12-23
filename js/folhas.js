@@ -1,7 +1,7 @@
 // Folhas para imprimir: traçado de uma letra ou escrita de cinco palavras.
 import { acharPalavra } from './conteudo.js';
 import { criarLetra } from './desenho.js';
-import { LETRAS, acharLetra } from './letras.js';
+import { LETRAS, MINUSCULAS, acharLetra, asDuasFormas } from './letras.js';
 import { ILHAS } from './trilha.js';
 
 const FILEIRAS = 4;
@@ -31,8 +31,8 @@ function figura(palavra) {
 function folhaDaLetra(letra) {
   const { exemplo } = letra;
   const palavra = exemplo && acharPalavra(exemplo);
-  const topo = criar('div', 'folha-topo', criarLetra(letra, { inicios: true }), criar('p', 'folha-modelo', `${letra.letra} ${letra.letra.toLowerCase()}`));
-  if (palavra) topo.append(criar('div', 'folha-exemplo', figura(palavra), palavra.palavra));
+  const topo = criar('div', 'folha-topo', criarLetra(letra, { inicios: true }), criar('p', 'folha-modelo', asDuasFormas(letra)));
+  if (palavra) topo.append(criar('div', 'folha-exemplo', figura(palavra), letra.minuscula ? palavra.palavra.toLowerCase() : palavra.palavra));
   const fileiras = Array.from({ length: FILEIRAS }, (_, i) =>
     criar('div', 'folha-fileira', ...Array.from({ length: POR_FILEIRA }, (_, j) => {
       // A ajuda diminui: na última fileira, só a primeira letra vem desenhada.
@@ -68,7 +68,8 @@ function grupo(nome, opcoes) {
 export function mostrarFolhas() {
   if (!escolha.options.length) {
     escolha.append(
-      grupo('Traçar uma letra', LETRAS.map(({ letra }) => [`letra:${letra}`, `Letra ${letra}`])),
+      grupo('Traçar uma letra maiúscula', LETRAS.map(({ letra }) => [`letra:${letra}`, `Letra ${letra}`])),
+      grupo('Traçar uma letra minúscula', MINUSCULAS.map(({ letra }) => [`letra:${letra}`, `Letra ${letra}`])),
       grupo('Escrever palavras', LISTAS.map(({ id, nome }) => [`palavras:${id}`, nome])),
     );
   }

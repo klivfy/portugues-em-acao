@@ -38,6 +38,9 @@ FRASES = {
     "volte-bolinha": "Volte para a bolinha!",
     "fim-historia": "Você leu uma historinha!",
     "reler": "Não foi. Você pode reler a história!",
+    "ordem-historia": "Toque nas cenas na ordem da história!",
+    "parte-favorita": "De qual parte você mais gostou?",
+    "conte-a-parte": "Conte essa parte para alguém da sua casa!",
     "fim-cacar": "Você achou os sons!",
     "fim-trocar": "Você trocou cinco palavras!",
     "outro-som": "Esta começa com outro som.",
@@ -59,7 +62,7 @@ FRASES = {
     "instrucao-ditar": "Ouça a palavra e escreva, letra por letra!",
     "instrucao-historia": "Hora da história! Leia a página. Se quiser ajuda, toque em Ouvir.",
     "instrucao-trocar": "Troque um pedaço da palavra, para ela combinar com a figura!",
-    "instrucao-ler": "Leia a frase e toque na figura certa.",
+    "instrucao-ler": "O que é, o que é? Leia a pista e toque na figura!",
     "instrucao-completar": "Leia a frase e toque na palavra que falta.",
     "instrucao-mapa": "Para onde vamos hoje? Toque em um número!",
     "instrucao-album": "Este é o seu álbum! Toque em uma figurinha para ouvir.",
@@ -118,7 +121,7 @@ def falas():
         for i, silaba in enumerate(silabas, 1):
             textos[f"{nome(palavra)}-{i}"] = f"{ABERTAS.get((palavra, i), soar(silaba))}.".capitalize()
     frases = (RAIZ / "js" / "frases.js").read_text(encoding="utf-8")
-    for arquivo, frase, certa in re.findall(r"\['((?:ler|completar)-\d+)', '([^']+)', '([^']+)'", frases):
+    for arquivo, frase, certa in re.findall(r"\['((?:pista|completar)-\d+)', '([^']+)', '([^']+)'", frases):
         textos[arquivo] = frase.replace("___", certa)
     for arquivo, frase in re.findall(r"\['(frase-\w+)', '([^']+)'\]", frases):
         textos[arquivo] = frase

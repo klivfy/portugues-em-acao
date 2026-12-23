@@ -51,7 +51,7 @@ export function criarRodada({ jogo, itens, nomeDe, fase = null, treina = true },
       const estrelas = estrelasDaRodada(acertos, itens.length);
       registrarRodada(jogo, { acertos, total: itens.length }, memoria);
       if (fase) registrarFase(fase.id, estrelas, memoria);
-      return { jogo, fase, estrelas, novas, nomes: itens.map(nomeDe) };
+      return { jogo, fase, estrelas, novas, nomes: itens.map(nomeDe).filter(Boolean) };
     },
   };
 }

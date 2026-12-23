@@ -1,6 +1,7 @@
 // Quem está jogando: a escolha do bichinho na tela inicial.
 import { acharPalavraPorAudio } from './conteudo.js';
 import { escolherJogador, lerJogadores } from './jogadores.js';
+import { aplicarLeitura } from './leitura.js';
 import { falar } from './narracao.js';
 import { reagir } from './mascote.js';
 
@@ -36,6 +37,7 @@ export function mostrarTurma() {
       const botao = criarBicho(bicho, vaga === atual);
       botao.addEventListener('click', () => {
         escolherJogador(vaga);
+        aplicarLeitura();
         document.dispatchEvent(new Event('trocou-jogador'));
         for (const outro of lugar.children) outro.setAttribute('aria-pressed', outro === botao);
         reagir(inicio, 'feliz', `Agora é a vez do ${nomeDoBicho(bicho)}!`);
