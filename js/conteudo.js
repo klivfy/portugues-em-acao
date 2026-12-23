@@ -31,6 +31,9 @@ export const PALAVRAS = [
 // Palavra simples: só sílabas de uma ou duas letras, sem til nem cedilha.
 export const simples = ({ silabas }) => silabas.every((s) => /^[^ÃÇ]{1,2}$/.test(s));
 
+// Fora das fases, palavra difícil só entra depois que a criança a encontrou na trilha.
+export const conhecidas = (vistas) => PALAVRAS.filter((p) => simples(p) || vistas[p.audio]);
+
 const porNome = new Map(PALAVRAS.map((p) => [p.palavra.toLowerCase(), p]));
 export const acharPalavra = (nome) => porNome.get(nome.toLowerCase());
 

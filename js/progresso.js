@@ -1,6 +1,6 @@
 // Progresso guardado só no aparelho. Se o armazenamento falhar, o jogo segue sem ele.
 const CHAVE = 'pea-progresso';
-export const JOGOS = ['cacar', 'montar', 'trocar', 'ler', 'completar'];
+export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar'];
 
 const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 

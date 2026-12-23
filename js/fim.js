@@ -1,5 +1,7 @@
 // A tela do fim da rodada, igual para todos os jogos.
 import { acharPalavraPorAudio } from './conteudo.js';
+import { criarLetra } from './desenho.js';
+import { acharLetraPorAudio } from './letras.js';
 import { festejar, reagir } from './mascote.js';
 import { falar } from './narracao.js';
 import { tocarEfeito } from './sons.js';
@@ -7,6 +9,8 @@ import { tocarEfeito } from './sons.js';
 const JOGO_LIVRE = {
   montar: ['Você montou 5 palavras!', 'fim'],
   cacar: ['Você achou os sons!', 'fim-cacar'],
+  tracar: ['Você traçou 5 letras!', 'fim-tracar'],
+  ditar: ['Você escreveu 5 palavras!', 'fim-ditar'],
   trocar: ['Você trocou 5 palavras!', 'fim-trocar'],
   ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
   completar: ['Você completou 5 frases!', 'fim-completar'],
@@ -25,8 +29,13 @@ export function criarEstrelas(quantas) {
 }
 
 function criarFeita(nome, nova) {
-  const { palavra, figura } = acharPalavraPorAudio(nome);
   const item = document.createElement('li');
+  const letra = acharLetraPorAudio(nome);
+  if (letra) {
+    item.append(criarLetra(letra), `${letra.letra} ${letra.letra.toLowerCase()}`);
+    return item;
+  }
+  const { palavra, figura } = acharPalavraPorAudio(nome);
   const imagem = document.createElement('img');
   imagem.src = figura;
   imagem.alt = '';

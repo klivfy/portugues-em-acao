@@ -5,14 +5,17 @@ import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarCaca } from './cacar.js';
+import { iniciarDitado } from './ditar.js';
 import { iniciarEscolha } from './escolher.js';
+import { mostrarFolhas } from './folhas.js';
+import { iniciarTracado, pararTracado } from './tracar.js';
 import { iniciarTroca } from './trocar.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
 import { mostrarEstrelas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'montar', 'trocar', 'ler', 'completar'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 
@@ -34,6 +37,9 @@ function mostrarTela({ focar = true } = {}) {
   else pararRodada();
   if (escolha) iniciarEscolha(atual, fase);
   if (atual === 'cacar') iniciarCaca(fase);
+  if (atual === 'tracar') iniciarTracado(fase);
+  else pararTracado();
+  if (atual === 'ditar') iniciarDitado(fase);
   if (atual === 'trocar') iniciarTroca(fase);
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
@@ -48,6 +54,7 @@ function mostrarTela({ focar = true } = {}) {
   }
   if (atual === 'jogos') mostrarEstrelas();
   if (atual === 'responsaveis') mostrarResumo();
+  if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
   if (atual === 'mapa') document.querySelector('.fase.atual')?.scrollIntoView({ block: 'center' });
 }
@@ -77,3 +84,5 @@ const site =
   !['appassets.androidplatform.net', 'jogo.local'].includes(location.hostname);
 if (site) navigator.serviceWorker?.register('sw.js').catch(() => {});
 else for (const e of document.querySelectorAll('[data-so-web]')) e.hidden = true;
+// O navegador embutido do Android não imprime.
+if (location.hostname === 'appassets.androidplatform.net') document.querySelector('[data-imprime]').hidden = true;

@@ -251,3 +251,76 @@ address { font-style: normal; line-height: 1.6; }
 /* Troca-sílaba: a palavra é um letreiro, não um botão */
 .letreiro { display: grid; place-items: center; font-weight: 800; border: 3px solid var(--tinta); border-radius: 0.8rem; }
 .peca.gasta { opacity: 0.45; box-shadow: none; }
+
+/* Trace a letra */
+.modelo { font-size: 2.6rem; font-weight: 800; white-space: nowrap; }
+.quadro { width: min(100%, 21rem); margin: 0.75rem auto; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.quadro.certa { background: var(--verde); }
+.quadro .letra { display: block; width: 100%; max-height: 46dvh; min-height: 15rem; }
+.letra path, .letra polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.letra .trilho { stroke: #dfeaf7; stroke-width: 17; }
+.letra .pontilhado { stroke: var(--tinta); stroke-width: 1.6; stroke-dasharray: 0.1 5; }
+.letra .riscos polyline { stroke: var(--tinta); stroke-width: 11; }
+.letra .inicio-do-traco circle { fill: var(--coral); stroke: var(--tinta); stroke-width: 1.6; }
+.letra .inicio-do-traco path { fill: var(--coral); stroke: var(--tinta); stroke-width: 1.4; }
+.letra .inicio-do-traco text { font-size: 9px; font-weight: 800; fill: var(--tinta); }
+.feitas .letra { width: 4rem; }
+.feitas .letra .trilho { stroke: var(--tinta); stroke-width: 11; }
+.feitas .letra .pontilhado { display: none; }
+/* o quadro não rola com o dedo, então precisa caber inteiro na tela */
+@media (max-height: 640px) and (orientation: portrait) {
+  [data-tela="tracar"] h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .quadro { margin: 0.4rem auto; }
+  .quadro .letra { min-height: 0; max-height: 40dvh; }
+}
+
+/* Ditado mágico: uma casa por letra */
+.letrinhas .casas { gap: 0.35rem; }
+.letrinhas .casa { width: auto; flex: 0 1 3.6rem; font-size: clamp(1.3rem, 6.5vw, 2.2rem); height: 4rem; }
+.letrinhas .casa:not(.cheia) { border-style: dashed; }
+.letrinhas .casa.agora { outline: 4px solid var(--coral); outline-offset: 1px; }
+.letrinhas .pecas { width: 100%; flex-wrap: wrap; gap: 0.6rem; max-width: 24rem; margin-inline: auto; }
+.letrinhas .peca { flex: 0 0 calc(20% - 0.5rem); width: auto; height: 3.6rem; font-size: clamp(1.4rem, 7vw, 2rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .tremeu { animation: tremer 0.35s; }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .quadro { grid-column: 2; grid-row: 1 / span 3; width: min(100%, 17rem); margin: 0.9rem auto 0; }
+  .quadro .letra { min-height: 0; max-height: calc(100dvh - 5.75rem); }
+  .lado-a-lado > .quadro ~ .botao { grid-column: 1; grid-row: 3; padding: 0.5rem 1rem; font-size: 1.2rem; }
+  .modelo { font-size: 1.8rem; line-height: 1; }
+  .letrinhas .casa, .letrinhas .peca { height: 3rem; }
+  .letrinhas .casas { margin-top: 0.9rem; }
+}
+
+/* folhas para imprimir */
+.folha-escolha { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.folha-escolha select { flex: 1 1 14rem; min-width: 0; min-height: 3rem; padding: 0.4rem 0.6rem; font: inherit; color: var(--tinta); background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.folha { padding: 1rem; background: #fff; color: #222; border: 1px solid var(--pauta); }
+.folha h2 { margin: 0.75rem 0; }
+.folha-nome { display: flex; align-items: end; gap: 0.4rem; margin: 0; white-space: nowrap; }
+.folha-nome span { flex: 1; border-bottom: 1.5px solid #222; }
+.folha-nome .curta { flex: 0 1 30%; }
+.folha-topo { display: flex; align-items: center; justify-content: space-around; }
+.folha-topo .letra { width: 34%; }
+.folha-modelo { margin: 0; font-size: 2.6rem; font-weight: 800; white-space: nowrap; }
+.folha-exemplo { display: flex; flex-direction: column; align-items: center; font-weight: 700; }
+.folha-exemplo img { width: 5rem; }
+.folha-fileira { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2%; margin-top: 0.75rem; padding-bottom: 0.3rem; border-bottom: 1.5px solid #222; }
+.folha .letra .trilho { stroke: #e4e4e4; }
+.folha .letra .pontilhado { stroke: #222; }
+.folha-palavra { display: flex; align-items: center; gap: 5%; margin-top: 1rem; break-inside: avoid; }
+.folha-palavra img { width: 18%; max-width: 6rem; }
+.folha-palavra > div { flex: 1; }
+.folha-cobrir { margin: 0; font-size: clamp(1.8rem, 9vw, 3.2rem); line-height: 1.25; letter-spacing: 0.12em; color: #b5b5b5; border-bottom: 1.5px solid #222; }
+.folha-linha { height: 3.4rem; margin: 0; border-bottom: 1.5px solid #222; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root { font-size: 13pt; background: none; }
+  body::before, body::after, .sons, main > :not([data-tela="folhas"]), [data-tela="folhas"] > :not(.folha) { display: none !important; }
+  main { width: auto; max-width: none; padding: 0; }
+  .folha { padding: 0; border: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .folha-cobrir { font-size: 34pt; }
+}

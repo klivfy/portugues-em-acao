@@ -19,6 +19,7 @@ test('toda fala citada na página e no jogo tem narração', () => {
   const doJogo = ['muito-bem', 'quase', 'fim', 'fim-ler', 'fim-completar', 'voce-montou', 'voce-escolheu', 'dica'];
   doJogo.push('rever', 'fim-fase', 'figurinha-nova', 'figurinha-falta', 'em-breve', 'fase-trancada');
   doJogo.push('fim-cacar', 'fim-trocar', 'outro-som', 'mesmo-som', 'virou', 'instrucao-cacar', 'instrucao-trocar');
+  doJogo.push('fim-tracar', 'fim-ditar', 'volte-bolinha', 'instrucao-tracar', 'instrucao-ditar');
   doJogo.push('instrucao-montar', 'instrucao-ler', 'instrucao-completar');
   assert.deepEqual([...nomes, ...doJogo].filter(falta), []);
 });
