@@ -1,4 +1,4 @@
-export const TELAS = ['inicio', 'jogos', 'montar', 'responsaveis'];
+export const TELAS = ['inicio', 'jogos', 'montar', 'ler', 'completar', 'responsaveis'];
 
 export function telaDoHash(hash) {
   const nome = hash.replace('#', '');

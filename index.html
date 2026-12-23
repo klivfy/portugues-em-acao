@@ -26,20 +26,20 @@
     <section data-tela="jogos" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Escolha um jogo</h1>
-      <ul class="jogos">
+      <ol class="jogos">
         <li class="amarelo">
-          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p></div>
+          <div><h2>Monte a palavra</h2><p>Junte as sílabas.</p><p data-estrelas="montar"></p></div>
           <a class="botao" href="#montar" aria-label="Jogar Monte a palavra">Jogar</a>
         </li>
         <li class="coral">
-          <div><h2>Leia e escolha</h2><p>Leia e ache a figura. Em breve.</p></div>
-          <button type="button" data-falar="jogo-ler">Ouvir</button>
+          <div><h2>Leia e escolha</h2><p>Leia e ache a figura.</p><p data-estrelas="ler"></p></div>
+          <a class="botao" href="#ler" aria-label="Jogar Leia e escolha">Jogar</a>
         </li>
         <li class="verde">
-          <div><h2>Complete a frase</h2><p>Ache a palavra que falta. Em breve.</p></div>
-          <button type="button" data-falar="jogo-completar">Ouvir</button>
+          <div><h2>Complete a frase</h2><p>Ache a palavra que falta.</p><p data-estrelas="completar"></p></div>
+          <a class="botao" href="#completar" aria-label="Jogar Complete a frase">Jogar</a>
         </li>
-      </ul>
+      </ol>
     </section>
 
     <section data-tela="montar" class="montar" hidden>
@@ -63,11 +63,31 @@
       </div>
     </section>
 
+    <section data-tela="escolher" class="montar escolher" hidden>
+      <a class="discreto" href="#jogos">Voltar</a>
+      <h1 tabindex="-1">Leia e escolha</h1>
+      <div data-escolher="jogo">
+        <p data-escolher="contador"></p>
+        <p data-escolher="frase" class="frase"></p>
+        <button type="button" data-escolher="ouvir">Ouvir a frase</button>
+        <div data-escolher="opcoes" role="group" aria-label="Respostas"></div>
+        <p data-escolher="recado" class="recado" role="status"></p>
+        <button type="button" class="botao" data-escolher="proxima" hidden>Próxima</button>
+      </div>
+      <div data-escolher="fim" hidden>
+        <h2 tabindex="-1">Você respondeu 5 perguntas!</h2>
+        <button type="button" class="botao" data-escolher="outra">Jogar de novo</button>
+      </div>
+    </section>
+
     <section data-tela="responsaveis" class="texto" hidden>
       <a class="discreto" href="#inicio">Voltar</a>
       <h1 tabindex="-1">Para os responsáveis</h1>
       <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças.</p>
       <p>A narração já vem gravada no jogo. A voz foi gerada por computador.</p>
+      <h2>Progresso neste aparelho</h2>
+      <ul data-progresso></ul>
+      <button type="button" data-apagar>Apagar progresso</button>
       <h2>Desenvolvedora e mantenedora</h2>
       <address>
         Klivfy Tecnologia e Consultoria em TI LTDA<br>
