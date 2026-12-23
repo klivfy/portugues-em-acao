@@ -6,6 +6,8 @@ import { tocarEfeito } from './sons.js';
 
 const JOGO_LIVRE = {
   montar: ['Você montou 5 palavras!', 'fim'],
+  cacar: ['Você achou os sons!', 'fim-cacar'],
+  trocar: ['Você trocou 5 palavras!', 'fim-trocar'],
   ler: ['Você respondeu 5 perguntas!', 'fim-ler'],
   completar: ['Você completou 5 frases!', 'fim-completar'],
 };

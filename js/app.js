@@ -4,13 +4,15 @@ import { encerrarFesta, reagir } from './mascote.js';
 import { mostrarAlbum } from './album.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
+import { iniciarCaca } from './cacar.js';
 import { iniciarEscolha } from './escolher.js';
+import { iniciarTroca } from './trocar.js';
 import { lerFases } from './progresso.js';
 import { ligarSons, sonsLigados } from './sons.js';
 import { mostrarEstrelas, mostrarResumo } from './resumo.js';
 import { acharFase, faseAberta } from './trilha.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'montar', 'ler', 'completar'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'montar', 'trocar', 'ler', 'completar'];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 
@@ -31,13 +33,18 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'montar') iniciarRodada(fase);
   else pararRodada();
   if (escolha) iniciarEscolha(atual, fase);
+  if (atual === 'cacar') iniciarCaca(fase);
+  if (atual === 'trocar') iniciarTroca(fase);
   if (atual === 'mapa') mostrarMapa();
   if (atual === 'album') mostrarAlbum();
   // Quem ainda não lê precisa ouvir o que fazer. Na abertura da página o navegador não
   // deixa tocar som sem um toque; aí a criança toca na capivara.
-  if (COM_INSTRUCAO.includes(atual) && focar && !explicados.has(atual)) {
+  if (COM_INSTRUCAO.includes(atual) && focar) {
+    // A capivara guarda a instrução e, em alguns jogos, a palavra da vez, que se ouve sempre.
+    const falas = document.querySelector(`[data-tela="${visivel}"] .capivara`).dataset.falar.split(' ');
+    if (explicados.has(atual)) falas.shift();
     explicados.add(atual);
-    falar(`instrucao-${atual}`);
+    if (falas.length) falar(...falas);
   }
   if (atual === 'jogos') mostrarEstrelas();
   if (atual === 'responsaveis') mostrarResumo();

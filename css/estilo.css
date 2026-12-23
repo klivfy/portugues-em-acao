@@ -95,6 +95,10 @@ address { font-style: normal; line-height: 1.6; }
   .casas, .pecas { margin: 0.75rem 0; }
   .casa, .peca { height: 4rem; }
 }
+@media (max-height: 640px) {
+  .opcoes.caca img { max-width: 3.4rem; }
+  .opcoes.caca { margin-top: 0.5rem; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .casas.errada { animation: tremer 0.35s; }
@@ -113,6 +117,18 @@ address { font-style: normal; line-height: 1.6; }
 .opcoes.ler img { display: block; width: 100%; }
 .opcoes .opcao.certa { background: var(--verde); }
 .opcoes .opcao.errada { background: var(--coral); }
+/* sílabas de três ou quatro letras: menores, e quebram a linha se não couberem */
+.longas .pecas { flex-wrap: wrap; }
+.longas .peca { flex: 1 0 19vw; width: auto; min-width: min(5.5rem, 19vw); max-width: 6.5rem; padding: 0 0.15rem; }
+.longas .casa, .longas .peca { font-size: clamp(1.3rem, 6vw, 2.2rem); }
+
+/* Caça ao som: seis figuras; o nome só aparece depois do acerto */
+.opcoes.caca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 26rem; margin-inline: auto; }
+.caca .opcao { min-width: 0; min-height: 0; padding: 0.35rem 0.1rem; font-size: clamp(0.9rem, 4.2vw, 1.1rem); line-height: 1.2; background: #fff; }
+.opcoes.caca img { display: block; margin: 0 auto; width: 100%; max-width: 5.5rem; }
+.nome-do-som b { text-decoration: underline; text-decoration-thickness: 0.18em; text-underline-offset: 0.15em; }
+.trocar-aqui { outline: 4px solid var(--coral); outline-offset: 3px; }
+
 .opcao:disabled { cursor: default; box-shadow: none; }
 .opcao.errada:disabled { opacity: 0.55; }
 
@@ -158,15 +174,18 @@ address { font-style: normal; line-height: 1.6; }
   .montar > .mascote { position: absolute; top: 0.25rem; left: 6rem; right: 5.5rem; margin: 0; }
   .capivara, .capivara img { width: 3.25rem; height: 3.25rem; }
   .balao { min-height: 0; padding-block: 0.3rem; }
-  [data-montar="jogo"] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
+  .lado-a-lado { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-items: center; }
   .contador { grid-column: 1; font-size: 1rem; margin: 0; white-space: nowrap; }
   .figura { grid-column: 1; grid-row: 2 / span 2; flex-direction: column; gap: 0.25rem; }
   .casas { grid-column: 2; grid-row: 1 / span 2; margin: 0.25rem 0; }
-  .pecas, [data-montar="proxima"] { grid-column: 2; grid-row: 3; margin: 0.25rem 0; }
+  .pecas, .lado-a-lado > .botao { grid-column: 2; grid-row: 3; margin: 0.25rem 0; }
   .casa, .peca { height: 3.4rem; }
   .frase { padding: 0.25rem 1rem; font-size: 1.4rem; }
   .opcoes { margin: 0.5rem 0; }
   .opcoes.ler .opcao { flex-basis: 6rem; }
+  .opcoes.caca { grid-column: 2; grid-row: 1 / span 3; max-width: 22rem; width: 100%; margin: 0.9rem auto 0; }
+  .opcoes.caca img { width: 3.6rem; height: 3.6rem; }
+  .lado-a-lado > .caca ~ .botao { grid-column: 1; grid-row: 4; padding: 0.5rem 1rem; font-size: 1.2rem; }
 }
 
 /* o mapa das ilhas */
@@ -188,8 +207,8 @@ address { font-style: normal; line-height: 1.6; }
 .em-breve .terra { filter: grayscale(0.8); opacity: 0.55; }
 .em-breve .nuvem { position: absolute; width: 74%; left: 13%; top: 30%; }
 .em-breve p { margin: 0; }
-.fases { position: relative; z-index: 1; display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
-.fase { flex: 0 1 4rem; min-width: 0; padding: 0.3rem 0.15rem 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; color: var(--tinta); text-decoration: none; font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.3rem 0 var(--tinta); }
+.fases { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
+.fase { flex: 0 1 calc(25% - 0.4rem); max-width: 4rem; min-width: 0; padding: 0.3rem 0.15rem 0.4rem; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; color: var(--tinta); text-decoration: none; font-weight: 800; background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; box-shadow: 0 0.3rem 0 var(--tinta); }
 .fase:active { transform: translateY(0.2rem); box-shadow: 0 0.1rem 0 var(--tinta); }
 .fase .numero { font-size: 1.5rem; line-height: 1.2; }
 .fase.atual { background: var(--amarelo); }
@@ -228,3 +247,7 @@ address { font-style: normal; line-height: 1.6; }
 :root[data-lugar="mapa"] { --fundo: #bfe6ff; }
 :root[data-lugar="album"] { --fundo: var(--papel); }
 :root[data-lugar="mapa"] .mascote, :root[data-lugar="album"] .mascote { background: var(--fundo); box-shadow: 0 0 0 0.5rem var(--fundo); border-radius: 0.8rem; }
+
+/* Troca-sílaba: a palavra é um letreiro, não um botão */
+.letreiro { display: grid; place-items: center; font-weight: 800; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.peca.gasta { opacity: 0.45; box-shadow: none; }

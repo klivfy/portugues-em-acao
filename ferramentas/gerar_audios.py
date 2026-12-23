@@ -32,11 +32,18 @@ FRASES = {
     "fim-completar": "Você completou cinco frases!",
     "voce-montou": "Você montou:",
     "voce-escolheu": "Você escolheu:",
+    "fim-cacar": "Você achou os sons!",
+    "fim-trocar": "Você trocou cinco palavras!",
+    "outro-som": "Esta começa com outro som.",
+    "mesmo-som": "Todas começam com o mesmo som!",
+    "virou": "Virou:",
     "dica": "Olhe a sílaba verde!",
     # Instruções: a capivara fala em cada tela.
     "instrucao-inicio": "Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!",
     "instrucao-jogos": "Qual jogo você quer jogar?",
     "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
+    "instrucao-cacar": "Ouça a palavra. Depois, toque nas figuras que começam com o mesmo som!",
+    "instrucao-trocar": "Troque um pedaço da palavra, para ela combinar com a figura!",
     "instrucao-ler": "Leia a frase e toque na figura certa.",
     "instrucao-completar": "Leia a frase e toque na palavra que falta.",
     "instrucao-mapa": "Para onde vamos hoje? Toque em um número!",
@@ -55,8 +62,21 @@ FRASES = {
 
 # Sílabas soltas: o acento faz a vogal soar como se escreve.
 VOGAIS = {"A": "á", "E": "ê", "I": "í", "O": "ô", "U": "ú"}
-# Vogal aberta na palavra, sem acento na escrita: (palavra, posição).
-ABERTAS = {("BOLA", 1): "bó", ("PIPOCA", 2): "pó"}
+# Sílabas que soam diferente da regra, quase sempre por vogal aberta: (palavra, posição).
+ABERTAS = {
+    ("BOLA", 1): "bó", ("PIPOCA", 2): "pó", ("FOCA", 1): "fó", ("RODA", 1): "ró", ("COBRA", 1): "có",
+    ("VELA", 1): "vé", ("JANELA", 2): "né", ("CASTELO", 2): "té", ("ANEL", 2): "nél",
+    ("PORTA", 1): "pór", ("TORTA", 1): "tór", ("OSSO", 1): "ôs", ("MAÇÃ", 2): "sã",
+}
+
+
+def soar(silaba):
+    """Como escrever a sílaba solta para a voz ler certo."""
+    solta = silaba.lower()
+    # Com acento, terminada em consoante ou em ditongo, já se lê como se escreve.
+    if solta != nome(solta) or silaba[-1] not in VOGAIS or silaba.endswith("EI"):
+        return solta
+    return solta[:-1] + VOGAIS[silaba[-1]]
 
 
 def nome(palavra):
@@ -72,8 +92,7 @@ def falas():
         palavra = "".join(silabas)
         textos[nome(palavra)] = f"{palavra.capitalize()}."
         for i, silaba in enumerate(silabas, 1):
-            solta = silaba[:-1].lower() + VOGAIS.get(silaba[-1], silaba[-1].lower())
-            textos[f"{nome(palavra)}-{i}"] = f"{ABERTAS.get((palavra, i), solta)}.".capitalize()
+            textos[f"{nome(palavra)}-{i}"] = f"{ABERTAS.get((palavra, i), soar(silaba))}.".capitalize()
     frases = (RAIZ / "js" / "frases.js").read_text(encoding="utf-8")
     for arquivo, frase, certa in re.findall(r"\['((?:ler|completar)-\d+)', '([^']+)', '([^']+)'", frases):
         textos[arquivo] = frase.replace("___", certa)
