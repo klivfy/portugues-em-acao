@@ -43,6 +43,8 @@ FRASES = {
     "dica": "Olhe a sílaba verde!",
     # Instruções: a capivara fala em cada tela.
     "instrucao-inicio": "Oi! Eu sou a Bianca. Toque nos blocos para ouvir. Depois, vamos brincar!",
+    "quem-joga": "Quem vai jogar? Toque no seu bichinho!",
+    "pausa": "Hora da pausa! Você já jogou bastante hoje. Agora vá brincar, e a gente se vê amanhã!",
     "instrucao-jogos": "Qual jogo você quer jogar?",
     "instrucao-montar": "Olhe a figura e monte a palavra. Cuidado: tem sílaba sobrando!",
     "instrucao-cacar": "Ouça a palavra. Depois, toque nas figuras que começam com o mesmo som!",

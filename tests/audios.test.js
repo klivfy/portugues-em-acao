@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { PALAVRAS } from '../js/conteudo.js';
+import { BICHOS } from '../js/jogadores.js';
 import { COMPLETAR, LER, fraseDe } from '../js/frases.js';
 
 const raiz = new URL('../', import.meta.url);
@@ -20,8 +21,9 @@ test('toda fala citada na página e no jogo tem narração', () => {
   doJogo.push('rever', 'fim-fase', 'figurinha-nova', 'figurinha-falta', 'em-breve', 'fase-trancada');
   doJogo.push('fim-cacar', 'fim-trocar', 'outro-som', 'mesmo-som', 'virou', 'instrucao-cacar', 'instrucao-trocar');
   doJogo.push('fim-tracar', 'fim-ditar', 'volte-bolinha', 'instrucao-tracar', 'instrucao-ditar');
+  doJogo.push('quem-joga');
   doJogo.push('instrucao-montar', 'instrucao-ler', 'instrucao-completar');
-  assert.deepEqual([...nomes, ...doJogo].filter(falta), []);
+  assert.deepEqual([...nomes, ...doJogo, ...BICHOS].filter(falta), []);
 });
 
 test('toda frase tem narração', () => {

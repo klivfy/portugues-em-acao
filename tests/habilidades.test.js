@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { HABILIDADES, avaliar, paraPraticar, separarPalavras } from '../js/habilidades.js';
+import { JOGOS, registrarPalavra, registrarRodada } from '../js/progresso.js';
+
+const memoria = (inicial = {}) => {
+  const dados = new Map(Object.entries(inicial));
+  return { getItem: (k) => dados.get(k) ?? null, setItem: (k, v) => dados.set(k, v), removeItem: (k) => dados.delete(k) };
+};
+const de = (m, nome) => avaliar(m).find((h) => h.nome === nome);
+
+test('todo jogo treina uma habilidade, e só uma', () => {
+  assert.deepEqual(HABILIDADES.flatMap((h) => h.jogos).sort(), [...JOGOS].sort());
+});
+
+test('a situação vem dos acertos de primeira', () => {
+  const m = memoria();
+  assert.equal(de(m, 'Ler frases').situacao, 'nova');
+  registrarRodada('tracar', { acertos: 2, total: 2 }, m);
+  registrarRodada('ditar', { acertos: 1, total: 5 }, m);
+  registrarRodada('ler', { acertos: 3, total: 5 }, m);
+  registrarRodada('cacar', { acertos: 5, total: 5 }, m);
+  assert.equal(de(m, 'Traçar as letras').situacao, 'pouco');
+  assert.equal(de(m, 'Escrever o que ouve').situacao, 'praticar');
+  assert.equal(de(m, 'Ler frases').situacao, 'aprendendo');
+  assert.equal(de(m, 'Perceber os sons').situacao, 'domina');
+  assert.equal(paraPraticar(avaliar(m)).nome, 'Escrever o que ouve');
+});
+
+test('quem melhorou deixa de aparecer como dificuldade', () => {
+  const m = memoria();
+  for (let i = 0; i < 6; i++) registrarRodada('ditar', { acertos: 0, total: 5 }, m);
+  for (let i = 0; i < 4; i++) registrarRodada('ditar', { acertos: 5, total: 5 }, m);
+  assert.equal(de(m, 'Escrever o que ouve').situacao, 'domina');
+  assert.equal(paraPraticar(avaliar(m)), null);
+});
+
+test('o progresso antigo, sem as últimas rodadas, é avaliado pelo total', () => {
+  const m = memoria({ 'pea-progresso': '{"montar":{"rodadas":3,"acertos":14,"total":15}}' });
+  assert.equal(de(m, 'Juntar sílabas').situacao, 'domina');
+});
+
+test('as palavras são separadas por domínio', () => {
+  const m = memoria();
+  registrarPalavra('bola', true, 1, m);
+  registrarPalavra('bola', true, 1, m);
+  registrarPalavra('gato', true, 1, m);
+  registrarPalavra('pato', false, 1, m);
+  const nomes = Object.fromEntries(Object.entries(separarPalavras(m)).map(([k, v]) => [k, v.map((p) => p.audio)]));
+  assert.deepEqual(nomes, { domina: ['bola'], aprendendo: ['gato'], praticar: ['pato'] });
+});

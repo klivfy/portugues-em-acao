@@ -1,4 +1,7 @@
-// Progresso guardado só no aparelho. Se o armazenamento falhar, o jogo segue sem ele.
+// Progresso guardado só no aparelho, separado por jogador. Se o armazenamento falhar, o
+// jogo segue sem ele.
+import { memoriaDaVez } from './jogadores.js';
+
 const CHAVE = 'pea-progresso';
 export const JOGOS = ['cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar'];
 
@@ -7,7 +10,7 @@ const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 export function ler(memoria) {
   let salvo;
   try {
-    salvo = JSON.parse((memoria ?? localStorage).getItem(CHAVE));
+    salvo = JSON.parse((memoria ?? memoriaDaVez()).getItem(CHAVE));
   } catch {
     salvo = null;
   }
@@ -25,10 +28,28 @@ export function registrarRodada(jogo, { acertos, total }, memoria) {
   const antes = tudo[jogo];
   tudo[jogo] = { rodadas: antes.rodadas + 1, acertos: antes.acertos + acertos, total: antes.total + total };
   try {
-    (memoria ?? localStorage).setItem(CHAVE, JSON.stringify(tudo));
+    (memoria ?? memoriaDaVez()).setItem(CHAVE, JSON.stringify(tudo));
   } catch {
     // sem espaço ou navegação privada
   }
+  const ultimas = lerUltimas(memoria);
+  ultimas[jogo] = [...ultimas[jogo], [acertos, total]].slice(-ULTIMAS);
+  guardar(CHAVE_ULTIMAS, ultimas, memoria);
+}
+
+// As últimas rodadas de cada jogo: { ler: [[acertos, total], ...] }.
+const CHAVE_ULTIMAS = 'pea-ultimas';
+const ULTIMAS = 4;
+
+export function lerUltimas(memoria) {
+  const salvo = abrir(CHAVE_ULTIMAS, memoria);
+  const vale = (r) => Array.isArray(r) && numero(r[1]) > 0 && numero(r[0]) <= r[1];
+  return Object.fromEntries(
+    JOGOS.map((jogo) => [
+      jogo,
+      (Array.isArray(salvo[jogo]) ? salvo[jogo] : []).filter(vale).map(([a, total]) => [numero(a), total]),
+    ]),
+  );
 }
 
 // Palavras: { bola: { acertos, proxima, figurinha } }.
@@ -43,7 +64,7 @@ export const diaDeHoje = (data = new Date()) =>
 
 function abrir(chave, memoria) {
   try {
-    const salvo = JSON.parse((memoria ?? localStorage).getItem(chave));
+    const salvo = JSON.parse((memoria ?? memoriaDaVez()).getItem(chave));
     return salvo && typeof salvo === 'object' ? salvo : {};
   } catch {
     return {};
@@ -52,7 +73,7 @@ function abrir(chave, memoria) {
 
 function guardar(chave, valor, memoria) {
   try {
-    (memoria ?? localStorage).setItem(chave, JSON.stringify(valor));
+    (memoria ?? memoriaDaVez()).setItem(chave, JSON.stringify(valor));
   } catch {
     // sem espaço ou navegação privada
   }
@@ -93,7 +114,7 @@ export function registrarFase(id, estrelas, memoria) {
 
 export function apagar(memoria) {
   try {
-    for (const chave of [CHAVE, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? localStorage).removeItem(chave);
+    for (const chave of [CHAVE, CHAVE_ULTIMAS, CHAVE_PALAVRAS, CHAVE_FASES]) (memoria ?? memoriaDaVez()).removeItem(chave);
   } catch {
     // nada a apagar
   }
