@@ -1,6 +1,6 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { calar, falar } from '../js/narracao.js';
+import { calar, falar, preparar } from '../js/narracao.js';
 
 let tocados = [];
 // O tocador é um só durante todo o jogo, então o falso também é criado uma vez.
@@ -55,4 +55,10 @@ test('a voz da família toca pelo mesmo tocador', async () => {
   assert.equal(await falar('blob:https://jogo/abc'), true);
   assert.equal(endereco, 'blob:https://jogo/abc');
   globalThis.Audio.prototype.play = jeito;
+});
+
+test('pula o que ainda não tem gravação e fala o resto', async () => {
+  preparar(null); // não busca nada
+  assert.equal(await falar('bola', null, 'gato'), true);
+  assert.deepEqual(tocados, ['bola.mp3', 'gato.mp3']);
 });

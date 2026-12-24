@@ -28,7 +28,8 @@ export function iniciarVoz() {
     reagir(tela, 'oi', 'Este jogo usa o microfone. Chame um adulto para ligar!');
     return;
   }
-  const itens = sortearRodada(conhecidas(lerPalavras()), POR_RODADA);
+  // Só frases que a Bianca também lê, para a criança comparar.
+  const itens = sortearRodada(conhecidas(lerPalavras()).filter((p) => fraseDe(p).audio), POR_RODADA);
   rodada = criarRodada({ jogo: 'voz', itens, nomeDe: (p) => p.audio, treina: false });
   abrirFrase();
 }

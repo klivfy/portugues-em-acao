@@ -95,7 +95,7 @@ function escolher(botao, opcao) {
       ? `Você escolheu: ${opcao}. Leia de novo.`
       : `${pergunta.frase.replace('___', opcao).replace(/\.$/, '')}? Tente de novo.`;
     // Em "Complete a frase", ouvir a frase entregaria a resposta.
-    if (jogo.figuras) el('ouvir').hidden = false;
+    if (jogo.figuras) el('ouvir').hidden = !pergunta.audio;
     tocarEfeito('erro');
     reagir(tela, 'pensa', recado);
     falar('voce-escolheu', palavra, 'quase');
@@ -109,7 +109,7 @@ function escolher(botao, opcao) {
   tocarEfeito('acerto');
   reagir(tela, 'feliz', 'Muito bem!');
   falar(palavra, 'muito-bem', pergunta.audio);
-  el('ouvir').hidden = false;
+  el('ouvir').hidden = !pergunta.audio;
   el('proxima').hidden = false;
   el('proxima').focus();
 }

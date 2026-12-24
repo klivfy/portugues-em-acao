@@ -23,6 +23,8 @@ export const FIGURAS = [
       ['fig-macaco', 'Macaco'], ['fig-leao', 'Leão'], ['fig-tatu', 'Tatu'], ['fig-coelho', 'Coelho'], ['fig-vaca', 'Vaca'],
       ['fig-galinha', 'Galinha'], ['fig-jacare', 'Jacaré'], ['fig-peixe', 'Peixe'], ['fig-cobra', 'Cobra'],
       ['fig-urso', 'Urso'], ['fig-lobo', 'Lobo'], ['fig-zebra', 'Zebra'], ['fig-cavalo', 'Cavalo'],
+      ['fig-raposa', 'Raposa'], ['fig-coruja', 'Coruja'], ['fig-jabuti', 'Jabuti'], ['fig-ovelha', 'Ovelha'], ['fig-porco', 'Porco'],
+      ['fig-camelo', 'Camelo'],
     ),
   },
   {
@@ -32,6 +34,8 @@ export const FIGURAS = [
       ['fig-bola', 'Bola'], ['fig-livro', 'Livro'], ['fig-chapeu', 'Chapéu'], ['fig-chave', 'Chave'], ['fig-bau', 'Baú'],
       ['fig-barco', 'Barco'], ['fig-carro', 'Carro'], ['fig-violao', 'Violão'], ['fig-tambor', 'Tambor'],
       ['fig-bolo', 'Bolo'], ['fig-banana', 'Banana'], ['fig-pipoca', 'Pipoca'], ['fig-planta', 'Planta'],
+      ['fig-pirata', 'Pirata'], ['fig-boneca', 'Boneca'], ['fig-palhaco', 'Palhaço'], ['fig-escola', 'Escola'], ['fig-coroa', 'Coroa'],
+      ['fig-canoa', 'Canoa'],
     ),
   },
   {
@@ -40,7 +44,7 @@ export const FIGURAS = [
     figuras: figuras(
       ['fig-sol', 'Sol'], ['fig-lua', 'Lua'], ['fig-estrela', 'Estrela'], ['fig-nuvem', 'Nuvem'], ['fig-aviao', 'Avião'],
       ['fig-foguete', 'Foguete'], ['fig-pipa', 'Pipa'], ['fig-baloes', 'Balões'], ['fig-tucano', 'Tucano'],
-      ['fig-abelha', 'Abelha'], ['fig-aranha', 'Aranha'],
+      ['fig-abelha', 'Abelha'], ['fig-aranha', 'Aranha'], ['fig-borboleta', 'Borboleta'], ['fig-vagalume', 'Vagalume'],
     ),
   },
 ];

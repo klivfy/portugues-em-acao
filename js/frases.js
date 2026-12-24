@@ -4,6 +4,9 @@
 // escolha", a pista não diz a palavra, e as erradas combinam só com uma parte dela, para a
 // criança precisar ler até o fim.
 const item = ([audio, frase, certa, ...erradas]) => ({ audio, frase, certa, erradas });
+// Ainda sem gravação: o jogo mostra a frase e fala só a palavra. Depois de gravar, passe a linha
+// para a lista de cima.
+const semVoz = (linha) => ({ ...item(linha), audio: null });
 
 export const LER = [
   ['pista-01', 'É verde e pula bem alto.', 'sapo', 'folha', 'coelho'],
@@ -18,7 +21,20 @@ export const LER = [
   ['pista-10', 'Fica na cabeça e protege do sol.', 'chapéu', 'olho', 'casa'],
   ['pista-11', 'Cai do céu e molha a rua.', 'chuva', 'folha', 'nuvem'],
   ['pista-12', 'Tem listras e come capim.', 'zebra', 'tigre', 'cavalo'],
-].map(item);
+].map(item).concat([
+  ['pista-13', 'Voa com o vento, presa em uma linha.', 'pipa', 'avião', 'arara'],
+  ['pista-14', 'Leva a casa nas costas e anda devagar.', 'jabuti', 'coelho', 'raposa'],
+  ['pista-15', 'Tem penas coloridas e sabe voar.', 'arara', 'cocar', 'balão'],
+  ['pista-16', 'É um bichinho que brilha no escuro.', 'vagalume', 'vela', 'lua'],
+  ['pista-17', 'Tem asas coloridas e já foi lagarta.', 'borboleta', 'arara', 'abelha'],
+  ['pista-18', 'Muda de cor e tem a língua comprida.', 'camaleão', 'cobra', 'sapo'],
+  ['pista-19', 'Protege a mão do frio.', 'luva', 'bota', 'boné'],
+  ['pista-20', 'A gente usa na cabeça, e ela brilha.', 'coroa', 'boné', 'lâmpada'],
+  ['pista-21', 'Tem alça e serve para beber.', 'caneca', 'mala', 'copo'],
+  ['pista-22', 'Nada no rio e come capim.', 'capivara', 'peixe', 'vaca'],
+  ['pista-23', 'Vive no deserto e tem corcova.', 'camelo', 'cavalo', 'cobra'],
+  ['pista-24', 'É uma ave que caça de noite.', 'coruja', 'galinha', 'lobo'],
+].map(semVoz));
 
 export const COMPLETAR = [
   ['completar-01', 'O ___ faz miau.', 'gato', 'pato', 'sino'],
@@ -33,7 +49,20 @@ export const COMPLETAR = [
   ['completar-10', 'O ___ uiva na floresta.', 'lobo', 'bolo', 'ovo'],
   ['completar-11', 'No aniversário tem ___.', 'bolo', 'fogo', 'dado'],
   ['completar-12', 'A ___ dá leite.', 'vaca', 'bola', 'cama'],
-].map(item);
+].map(item).concat([
+  ['completar-13', 'Eu bebo água no ___.', 'copo', 'pião', 'boné'],
+  ['completar-14', 'O feijão está na ___.', 'panela', 'janela', 'boneca'],
+  ['completar-15', 'O rei usa uma ___ de ouro.', 'coroa', 'canoa', 'batata'],
+  ['completar-16', 'O ___ faz rir no circo.', 'palhaço', 'laço', 'peixe'],
+  ['completar-17', 'Eu aprendo a ler na ___.', 'escola', 'escova', 'escada'],
+  ['completar-18', 'Eu limpo os dentes com a ___.', 'escova', 'escola', 'coruja'],
+  ['completar-19', 'Eu subo cada degrau da ___.', 'escada', 'escova', 'gota'],
+  ['completar-20', 'O ___ gira, gira e cai.', 'pião', 'limão', 'piano'],
+  ['completar-21', 'A lã vem da ___.', 'ovelha', 'abelha', 'folha'],
+  ['completar-22', 'Eu remo a ___ no rio.', 'canoa', 'coroa', 'panela'],
+  ['completar-23', 'Depois do banho, eu uso a ___.', 'toalha', 'folha', 'bolacha'],
+  ['completar-24', 'O carteiro trouxe uma ___.', 'carta', 'porta', 'cabra'],
+].map(semVoz));
 
 // Frases do álbum, com a palavra escrita: [áudio, frase]. As palavras que faltam aqui usam a
 // frase de "Complete a frase".
@@ -126,10 +155,52 @@ const ALBUM = [
   ['frase-azul', 'O céu é azul.'],
 ];
 
-// A frase de cada palavra no álbum: { audio, frase }.
+const ALBUM_SEM_VOZ = [
+  ['frase-pipa', 'A pipa voa com o vento.'],
+  ['frase-boca', 'Eu abro a boca no dentista.'],
+  ['frase-bota', 'A bota protege o pé.'],
+  ['frase-luva', 'A luva esquenta a mão.'],
+  ['frase-lupa', 'A lupa aumenta as letras.'],
+  ['frase-gota', 'A gota caiu da torneira.'],
+  ['frase-sopa', 'A sopa está quente.'],
+  ['frase-bone', 'O boné protege do sol.'],
+  ['frase-boneca', 'A boneca tem tranças.'],
+  ['frase-caneca', 'O leite está na caneca.'],
+  ['frase-camisa', 'A camisa tem três botões.'],
+  ['frase-coruja', 'A coruja voa de noite.'],
+  ['frase-pirata', 'O pirata procura um tesouro.'],
+  ['frase-batata', 'A batata cresce na terra.'],
+  ['frase-piano', 'Eu toco piano.'],
+  ['frase-menino', 'O menino lê um livro.'],
+  ['frase-camelo', 'O camelo anda no deserto.'],
+  ['frase-jabuti', 'O jabuti anda devagar.'],
+  ['frase-raposa', 'A raposa tem o rabo peludo.'],
+  ['frase-arara', 'A arara tem penas coloridas.'],
+  ['frase-tulipa', 'A tulipa é uma flor.'],
+  ['frase-maraca', 'O maracá faz som quando balança.'],
+  ['frase-capivara', 'A capivara gosta de água.'],
+  ['frase-vagalume', 'O vagalume brilha no escuro.'],
+  ['frase-jabuticaba', 'A jabuticaba nasce no tronco.'],
+  ['frase-unha', 'Eu corto a unha.'],
+  ['frase-bolacha', 'A bolacha é redonda.'],
+  ['frase-cabra', 'A cabra sobe na pedra.'],
+  ['frase-trevo', 'O trevo tem três folhas.'],
+  ['frase-cocar', 'O cocar é feito de penas.'],
+  ['frase-porco', 'O porco rola na lama.'],
+  ['frase-borboleta', 'A borboleta pousou na flor.'],
+  ['frase-laco', 'O presente tem um laço.'],
+  ['frase-melao', 'O melão tem muitas sementes.'],
+  ['frase-mamao', 'O mamão está maduro.'],
+  ['frase-camaleao', 'O camaleão muda de cor.'],
+];
+
+// A frase de cada palavra no álbum: { audio, frase }. audio é null enquanto falta gravar.
 export function fraseDe({ palavra, audio }) {
-  const doAlbum = ALBUM.find(([som]) => som === `frase-${audio}`);
+  const daPalavra = ([som]) => som === `frase-${audio}`;
+  const doAlbum = ALBUM.find(daPalavra);
   if (doAlbum) return { audio: doAlbum[0], frase: doAlbum[1] };
+  const semSom = ALBUM_SEM_VOZ.find(daPalavra);
+  if (semSom) return { audio: null, frase: semSom[1] };
   const nome = palavra.toLowerCase();
   const doJogo = COMPLETAR.find((i) => i.certa === nome);
   return { audio: doJogo.audio, frase: doJogo.frase.replace('___', nome) };

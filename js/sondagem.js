@@ -42,7 +42,7 @@ function itensDeLetra(sortear) {
   }));
 }
 
-const itensDeFrase = () => LER.map(({ audio, frase, certa, erradas }) => ({ chave: audio, frase, certa, opcoes: [certa, ...erradas] }));
+const itensDeFrase = () => LER.map(({ frase, certa, erradas }) => ({ chave: frase, frase, certa, opcoes: [certa, ...erradas] }));
 
 export const NIVEIS = [
   { id: 'sons', inicio: 'fase-letras-1', itens: itensDeSom },

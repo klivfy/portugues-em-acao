@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { PALAVRAS } from '../js/conteudo.js';
 import { COMPLETAR, LER } from '../js/frases.js';
 
-test('há pelo menos 10 frases por jogo, com nomes e textos sem repetição', () => {
+test('há pelo menos 24 frases por jogo, sem repetição de texto nem de gravação', () => {
   for (const lista of [LER, COMPLETAR]) {
-    assert.ok(lista.length >= 10);
-    assert.equal(new Set(lista.map((i) => i.audio)).size, lista.length);
+    assert.ok(lista.length >= 24);
+    const gravadas = lista.map((i) => i.audio).filter(Boolean);
+    assert.equal(new Set(gravadas).size, gravadas.length);
     assert.equal(new Set(lista.map((i) => i.frase)).size, lista.length);
   }
 });

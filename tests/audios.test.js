@@ -31,14 +31,16 @@ test('toda fala citada na página e no jogo tem narração', () => {
   assert.deepEqual([...nomes, ...doJogo, ...BICHOS].filter(falta), []);
 });
 
-test('toda frase tem narração', () => {
-  assert.deepEqual([...LER, ...COMPLETAR].map((i) => i.audio).filter(falta), []);
+test('toda frase tem narração ou diz que ainda não tem (null)', () => {
+  const audios = [...LER, ...COMPLETAR].map((i) => i.audio);
+  assert.ok(!audios.includes(undefined));
+  assert.deepEqual(audios.filter((a) => a !== null && falta(a)), []);
 });
 
-test('toda palavra tem frase e som no álbum', () => {
+test('toda palavra tem frase no álbum, com som ou marcada sem som (null)', () => {
   for (const palavra of PALAVRAS) {
     const { audio, frase } = fraseDe(palavra);
     assert.ok(frase.toLowerCase().includes(palavra.palavra.toLowerCase()), palavra.palavra);
-    assert.ok(!falta(audio), audio);
+    assert.ok(audio === null || !falta(audio), audio);
   }
 });
