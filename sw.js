@@ -1,7 +1,7 @@
 // Guarda o jogo no aparelho para abrir na hora, com internet fraca ou sem ela.
 // O nome vem do conteúdo dos arquivos. Quem o escreve é ferramentas/listar_offline.mjs: rode
 // depois de qualquer mudança no jogo.
-const CACHE = 'pea-babe2008e4';
+const CACHE = 'pea-ccea2a2ebd';
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(

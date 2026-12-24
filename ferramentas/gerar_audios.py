@@ -98,6 +98,13 @@ FRASES = {
     "radio-fecha": "Acabou o programa! Conte uma história para alguém.",
     "instrucao-autor": "Escolha os desenhos e escreva a sua história!",
     "instrucao-bilhetes": "Escrevi para você! Escolha um para ler.",
+    # Área dos responsáveis: o que cada grupo faz, para quem prefere ouvir.
+    "adulto-portao": "Esta parte é para adultos. Para entrar, responda à conta e toque em Entrar.",
+    "adulto-indo": "Aqui você vê o que a criança já lê bem e o que ela ainda precisa praticar. Não é uma prova, e não tem nota.",
+    "adulto-juntos": "Aqui há histórias para ler em dupla e perguntas para conversar. Você também pode gravar uma história com a sua voz.",
+    "adulto-ajustes": "Aqui você escolhe quanto tempo a criança joga por dia, muda o tamanho das letras e liga o microfone.",
+    "adulto-papel": "Aqui você imprime folhas para escrever e livrinhos de dobrar. Para a escola, há um kit do professor.",
+    "adulto-copia": "Vai trocar de aparelho? Guarde uma cópia do progresso e abra essa cópia no aparelho novo.",
     "formatura": "Parabéns! Você já lê por conta própria. Agora, o caminho é nos livros!",
     "fase-trancada": "Termine a fase anterior primeiro!",
     "rever": "Vamos rever esta palavra!",

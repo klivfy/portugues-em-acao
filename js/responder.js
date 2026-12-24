@@ -2,7 +2,7 @@
 // verdade para alguém. A Bianca agradece, mas não avalia nem corrige a resposta.
 import { BILHETES, RESPOSTA_MAXIMA, guardarResposta, lerRespostas } from './bilhetes.js';
 import { reagir } from './mascote.js';
-import { falar } from './narracao.js';
+import { falar, preparar } from './narracao.js';
 import { tocarEfeito } from './sons.js';
 
 const tela = document.querySelector('[data-tela="bilhetes"]');
@@ -52,18 +52,24 @@ function abrir(escolhido) {
   el('pedido').textContent = bilhete.pedido;
   el('resposta').value = lerRespostas()[bilhete.id] ?? bilhete.comeco;
   el('recado').textContent = '';
+  preparar(bilhete.id);
   reagir(tela, 'oi', 'Leia com calma. Depois, responda do seu jeito.');
   scrollTo(0, 0);
   el('texto').focus({ preventScroll: true });
 }
 
 function terminar(recado) {
+  falar(); // cala o bilhete
   mostrarParte('fim');
   el('de-verdade').textContent = bilhete.deVerdade;
   tocarEfeito('acerto');
   reagir(tela, 'feliz', recado);
   el('de-verdade').focus();
 }
+
+el('ouvir').addEventListener('click', async () => {
+  document.querySelector('#aviso-voz').hidden = await falar(bilhete.id);
+});
 
 el('guardar').addEventListener('click', () => {
   const resposta = el('resposta').value;
