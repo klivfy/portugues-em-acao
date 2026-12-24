@@ -8,6 +8,9 @@ import { guardarLimite, lerLimite } from '../js/pausa.js';
 import { guardarInicio, lerCaminho } from '../js/caminho.js';
 import { guardarDupla, lerDuplas } from '../js/dupla.js';
 import { lerLidos, marcarLido } from '../js/biblioteca.js';
+import { guardarTitulo, lerLivros, novoLivro } from '../js/autor.js';
+import { guardarResposta, lerRespostas } from '../js/bilhetes.js';
+import { formar, lerFormatura } from '../js/formatura.js';
 import { lerVez, passarVez } from '../js/radio.js';
 import { lerPalavras, lerSons, registrarPalavra, registrarSom } from '../js/progresso.js';
 
@@ -69,6 +72,18 @@ test('os textos lidos e a vez do rádio vão junto', () => {
   usarCopia(abrirCopia(fazerCopia(antigo)), novo);
   assert.deepEqual(lerLidos(memoriaDe(2, novo)), ['poema-1']);
   assert.equal(lerVez(memoriaDe(2, novo)), 3);
+});
+
+test('os livros, as respostas e o diploma vão junto', () => {
+  const antigo = memoria();
+  guardarTitulo(novoLivro(memoriaDe(2, antigo)), 'O sapo voador', memoriaDe(2, antigo));
+  guardarResposta('bilhete-1', 'Oi, Bianca!', memoriaDe(2, antigo));
+  formar(20000, memoriaDe(2, antigo));
+  const novo = memoria();
+  usarCopia(abrirCopia(fazerCopia(antigo)), novo);
+  assert.equal(lerLivros(memoriaDe(2, novo))[0].titulo, 'O sapo voador');
+  assert.deepEqual(lerRespostas(memoriaDe(2, novo)), { 'bilhete-1': 'Oi, Bianca!' });
+  assert.equal(lerFormatura(memoriaDe(2, novo)), 20000);
 });
 
 test('o microfone e o tempo de hoje não vão na cópia', () => {

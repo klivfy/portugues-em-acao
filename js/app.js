@@ -3,6 +3,13 @@ import { calar, falar } from './narracao.js';
 import { aplicarLeitura } from './leitura.js';
 import { encerrarFesta, reagir } from './mascote.js';
 import { mostrarAlbum } from './album.js';
+import { mostrarJunto } from './conversar.js';
+import { mostrarAutor } from './criar.js';
+import { mostrarProfessor } from './ensinar.js';
+import { mostrarFormatura } from './formar.js';
+import { lerFormatura } from './formatura.js';
+import { mostrarProjetor, pararProjetor } from './projetar.js';
+import { mostrarBilhetes } from './responder.js';
 import { mostrarMapa } from './mapa.js';
 import { iniciarRodada, pararRodada } from './montar.js';
 import { iniciarCaca } from './cacar.js';
@@ -34,11 +41,11 @@ import { acharFase, faseAberta } from './trilha.js';
 import { mostrarTurma } from './turma.js';
 import { iniciarVoz, pararVoz } from './voz.js';
 
-const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'dupla', 'recontar', 'voz', 'biblioteca', 'palavras', 'radio', 'sondagem', 'livro', 'missao', 'estante', 'pausa', 'perfil'];
-// Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
-const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'radio', 'livrinho', 'pausa', 'responsaveis', 'folhas', 'familia'];
+const COM_INSTRUCAO = ['mapa', 'album', 'cacar', 'tracar', 'montar', 'trocar', 'ditar', 'ler', 'completar', 'historia', 'ponto', 'dupla', 'recontar', 'voz', 'biblioteca', 'palavras', 'radio', 'sondagem', 'livro', 'missao', 'estante', 'pausa', 'perfil', 'autor', 'bilhetes', 'formatura'];
 // As telas do adulto, que não fecham o portão.
-const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho', 'familia'];
+const DO_ADULTO = ['responsaveis', 'folhas', 'livrinho', 'familia', 'junto', 'professor', 'projetor'];
+// Continuam abertas depois da pausa combinada e antes de o responsável informar a idade.
+const SEM_JOGO = ['inicio', 'album', 'livro', 'lendo', 'missao', 'estante', 'radio', 'pausa', 'formatura', ...DO_ADULTO];
 const explicados = new Set();
 const aviso = document.querySelector('#aviso-voz');
 let anterior;
@@ -56,6 +63,7 @@ function mostrarTela({ focar = true } = {}) {
   if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
   if (!SEM_JOGO.includes(atual) && horaDaPausa()) atual = 'pausa';
   if (!SEM_JOGO.includes(atual) && faltaIdade()) atual = 'perfil';
+  if (atual === 'formatura' && !lerFormatura()) atual = 'mapa'; // só com o diploma na mão
   if (atual === 'familia' && !portaoAberto()) {
     // Só um adulto grava. O endereço muda junto, para o link funcionar depois da conta.
     history.replaceState(null, '', '#responsaveis');
@@ -93,6 +101,13 @@ function mostrarTela({ focar = true } = {}) {
   else pararRadio();
   if (atual === 'biblioteca') mostrarBiblioteca();
   if (atual === 'palavras') mostrarPalavras();
+  if (atual === 'autor') mostrarAutor();
+  if (atual === 'bilhetes') mostrarBilhetes();
+  if (atual === 'formatura') mostrarFormatura();
+  if (atual === 'junto') mostrarJunto();
+  if (atual === 'professor') mostrarProfessor();
+  if (atual === 'projetor') mostrarProjetor();
+  else pararProjetor();
   if (atual === 'livro') iniciarLivro();
   else pararLivro();
   if (atual === 'missao') mostrarMissao();

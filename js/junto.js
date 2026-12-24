@@ -1,0 +1,53 @@
+// Ler junto, sem tela: três perguntas por texto, para o adulto fazer à criança. Não têm resposta
+// certa guardada: servem para conversar. Todo texto novo da biblioteca precisa das suas três.
+export const MOMENTOS = ['Antes de ler', 'Durante a leitura', 'Depois de ler'];
+
+const PERGUNTAS = {
+  'historia-1': ['O que será que tem dentro deste ovo?', 'Que barulho o ovo fez quando abriu?', 'Você já cuidou de alguém menor do que você?'],
+  'historia-2': ['Para quem a Bianca vai dar o bolo?', 'Como o tucano descobriu que havia bolo?', 'Com quem você gosta de dividir um lanche?'],
+  'historia-3': ['Será que um barco de folha aguenta a viagem?', 'O que aconteceu quando a chuva chegou?', 'Quem já ajudou você em uma hora difícil?'],
+  'historia-4': ['Como uma estrela foi parar no lago?', 'Por que o sapo ficou triste?', 'O que você gosta de olhar no céu à noite?'],
+  'historia-5': ['Onde você procuraria uma chave perdida?', 'Quem viu a chave primeiro, e como?', 'Você já procurou uma coisa que estava bem pertinho?'],
+  'historia-6': ['O que dá para fazer com uma caixa vazia?', 'O macaco foi mesmo à lua?', 'De que você brincaria com uma caixa bem grande?'],
+  'historia-7': ['De quem é esta bola?', 'Onde a bola bateu?', 'Do que você e os seus amigos brincam com bola?'],
+  'historia-8': ['Quem vai comer este bolo?', 'O rato contou a verdade para a vaca?', 'O que a gente pode fazer quando erra?'],
+  'historia-9': ['O macaco vai conseguir a banana?', 'O que o macaco pediu para a vaca?', 'Quando foi que você dividiu alguma coisa?'],
+  'poema-1': ['Que som faz cada bicho deste poema?', 'O que o poema pede para você fazer?', 'O que faz você dar risada?'],
+  'quadrinho-1': ['Onde a bola pode estar?', 'O gato achou a bola na mala?', 'Que lugar estranho seria uma boa cama?'],
+  'poema-2': ['Que barulho a chuva faz na janela?', 'Quais palavras deste poema combinam no som?', 'O que você faria em uma tarde inteira de chuva?'],
+  'curiosidade-1': ['O que você já sabe sobre a capivara?', 'O que a capivara come e onde ela gosta de ficar?', 'O que mais você quer saber sobre ela?'],
+  'receita-1': ['Para que serve uma receita?', 'O que vem primeiro: amassar a banana ou lavar as mãos?', 'Que comida você quer aprender a fazer?'],
+  'poema-3': ['Você já se deitou em uma rede?', 'O que cabe na rede da avó?', 'Que lembrança boa você tem de alguém mais velho?'],
+  'quadrinho-2': ['Do que o peixe está com medo?', 'Por que o medo do peixe é engraçado?', 'Você já teve um medo que depois virou risada?'],
+  'curiosidade-2': ['Por que você acha que a pipoca pula?', 'O que acontece com a água dentro do grão?', 'Que outra coisa da cozinha você quer entender?'],
+  'noticia-1': ['O que a gente encontra em um jornal?', 'Como o sapo treinou para a corrida?', 'Como você se sente quando perde um jogo? E quando ganha?'],
+  'receita-2': ['Como um suco vira picolé?', 'Em que parte da receita entra o adulto?', 'O que você faz enquanto espera uma coisa demorada?'],
+  'conto-1': ['Quem é o mais forte do mundo?', 'Por que o vento achou que o muro era mais forte?', 'Quem é pequeno e forte na sua casa?'],
+  'poema-4': ['Como uma palavra pode viajar?', 'O que dá para fazer juntando palavras, segundo o poema?', 'Que palavra você aprendeu há pouco tempo?'],
+  'quadrinho-3': ['O que quer dizer um livro gostoso?', 'O que o rato queria fazer com o livro?', 'Como a gente cuida bem de um livro?'],
+  'curiosidade-3': ['Que som tem o berimbau?', 'O que muda na roda quando o berimbau toca mais depressa?', 'Que instrumento você gostaria de tocar?'],
+  'noticia-2': ['Como seria uma biblioteca dentro de um barco?', 'O que o jacaré vai fazer com um dos livros?', 'Para quem você leria um livro?'],
+  'receita-3': ['O que você faria com massinha?', 'O que fazer se a massa grudar nas mãos?', 'Vamos separar os ingredientes e fazer no fim de semana?'],
+  'conto-2': ['Como um bicho sem asas chegaria ao céu?', 'Onde o sapo se escondeu, e quem descobriu?', 'O que esta história quer explicar sobre o sapo?'],
+  'conto-3': ['O que você guardaria em um baú?', 'Como Anansi enganou a cobra e as abelhas?', 'Quando foi que uma boa ideia ajudou você mais do que a força?'],
+  'curiosidade-4': ['O que um tatu faz quando sente perigo?', 'O que torna o tatu-bola diferente dos outros tatus?', 'O que as pessoas podem fazer pela mata?'],
+  'curiosidade-5': ['O que dá para fazer com uma folha de papel?', 'O que as famílias japonesas trouxeram para o Brasil?', 'De onde veio a sua família?'],
+  'noticia-3': ['O que você faria se chovesse no seu piquenique?', 'Por que a aranha não contou que a chuva tinha parado?', 'Que livro você levaria para ler com os amigos?'],
+  'parlenda-1': ['Até quanto vamos contar juntos?', 'Que palavra combina com dois? E com seis?', 'Que comida você colocaria em uma parlenda nova?'],
+  'parlenda-2': ['Você conhece a brincadeira do lencinho?', 'Aonde a cutia vai?', 'Quem podemos chamar para brincar de roda?'],
+  'parlenda-3': ['Quem será que comeu o toucinho?', 'O que apagou o fogo?', 'Vamos inventar mais um pedaço para esta conversa?'],
+  'parlenda-4': ['Como nasce uma batata?', 'O que a menininha faz quando dorme?', 'Quem na família conhece este verso de outro jeito?'],
+  'travalingua-1': ['Que letra vai aparecer muitas vezes aqui?', 'Quem remendou a roupa do rei?', 'Qual parte enrolou mais a sua língua?'],
+  'travalingua-2': ['Você consegue falar tigre três vezes seguidas?', 'Quantos pratos há para quantos tigres?', 'Vamos inventar um trava-língua com o seu nome?'],
+  'travalingua-3': ['Qual é a diferença entre rã e aranha na hora de falar?', 'Quem arranha quem?', 'Quem da casa consegue falar mais devagar sem errar?'],
+  'travalingua-4': ['O que é o tempo?', 'O que o tempo respondeu?', 'O que parece demorar muito para você? E o que passa voando?'],
+  'adivinha-1': ['Você prefere fazer a pergunta ou adivinhar?', 'Que pista ajudou você a descobrir?', 'Que coisa da cozinha daria uma boa adivinha?'],
+  'adivinha-2': ['O que será que está escondido no quintal?', 'Por que o buraco cresce quando a gente tira terra?', 'Para quem você vai fazer uma destas adivinhas?'],
+  'cantiga-1': ['Você já brincou de roda?', 'De que era feito o anel?', 'Que cantiga a família cantava quando era criança?'],
+  'cantiga-2': ['Por que o sapo não lava o pé?', 'Onde o sapo mora?', 'O que a gente faz para não ter chulé?'],
+  'cantiga-3': ['Onde vive um peixe?', 'O que a música pergunta?', 'De quem você sente falta quando está longe?'],
+  'cantiga-4': ['O que faz uma canoa virar?', 'O que a pessoa faria se fosse um peixinho?', 'Quem você tiraria do fundo do mar?'],
+};
+
+export const perguntasPara = (id) =>
+  PERGUNTAS[id]?.map((pergunta, i) => ({ momento: MOMENTOS[i], pergunta })) ?? null;

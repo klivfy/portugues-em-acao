@@ -3,6 +3,7 @@
 import { criarSvg } from './desenho.js';
 import { diaDeHoje } from './dia.js';
 import { COMPANHIAS, carimbar, guardarLivro, lerEstante, tirarLivro } from './estante.js';
+import { lerFormatura } from './formatura.js';
 import { reagir } from './mascote.js';
 import { falar } from './narracao.js';
 import { ALTURA, CORES, LARGURA, MAXIMO, comecarTraco, contarPontos, desfazer, seguirTraco } from './rabisco.js';
@@ -51,6 +52,7 @@ export function mostrarEstante() {
   el('livros').replaceChildren(...livros.map(criarLivro));
   el('visitas').replaceChildren(...visitas.map((dia) => criar('span', 'carimbo', data(dia))));
   el('carimbar').hidden = visitas.includes(diaDeHoje());
+  el('diploma').hidden = !lerFormatura();
   reagir(tela, 'oi', livros.length ? 'Que estante bonita! Que livro você leu?' : 'Guarde aqui os livros que você leu.');
 }
 

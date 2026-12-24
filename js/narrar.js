@@ -1,7 +1,8 @@
 // Tela da "Voz da família": o adulto lê um texto da biblioteca, página por página, e a criança ouve
 // depois. Fica atrás do portão dos responsáveis. As gravações não saem do aparelho.
-import { PRATELEIRAS, acharTexto, textosDa } from './biblioteca.js';
+import { acharTexto } from './biblioteca.js';
 import { descartarGravacao, gravar, pararGravacao } from './gravador.js';
+import { encherLista } from './lista.js';
 import { calar } from './narracao.js';
 import { ouvirFamilia } from './ouvir.js';
 import { criarPerigoso } from './perigoso.js';
@@ -29,15 +30,7 @@ export function pararFamilia() {
 
 async function atualizar() {
   vozes = await vozesGuardadas();
-  const escolhido = el('escolha').value || acharTexto('historia-1').id;
-  el('escolha').replaceChildren(
-    ...PRATELEIRAS.map(({ id, nome }) => {
-      const grupo = document.createElement('optgroup');
-      grupo.label = nome;
-      grupo.append(...textosDa(id).map((t) => new Option(`${t.titulo}${SITUACAO[situacaoDaVoz(t, vozes)]}`, t.id, false, t.id === escolhido)));
-      return grupo;
-    }),
-  );
+  encherLista(el('escolha'), (t) => `${t.titulo}${SITUACAO[situacaoDaVoz(t, vozes)]}`);
   mostrarPaginas();
   el('apagar').hidden = vozes.size === 0;
   el('apagar').replaceChildren(

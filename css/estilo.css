@@ -625,3 +625,66 @@ address { font-style: normal; line-height: 1.6; }
 :root[data-espaco="maior"] :is(.frase, .historinha) { line-height: 1.7; }
 :root[data-contraste="alto"] { --tinta: #000; --papel: #fff; --pauta: #8a8a8a; --amarelo: #ffe066; --coral: #ffb3a1; --verde: #a5f0cd; --fundo: #fff; background: #fff; }
 :root[data-contraste="alto"] .botao, :root[data-contraste="alto"] .avancar { box-shadow: 0 0.35rem 0 #555; }
+
+/* Autor mirim */
+:root:is([data-lugar="autor"], [data-lugar="bilhetes"], [data-lugar="formatura"]) { background: var(--papel); }
+:is([data-tela="autor"], [data-tela="bilhetes"], [data-tela="formatura"]) .botao { padding-inline: 1.5rem; font-size: 1.4rem; }
+[data-tela="autor"] .cena { width: min(100%, 52dvh); }
+[data-tela="autor"] .livro .cena { width: 100%; border-width: 2px; border-radius: 0.4rem; }
+[data-tela="autor"] .livro strong { flex: 1; }
+[data-tela="autor"] .contador:focus { outline: none; }
+textarea.titulo-do-livro { display: block; font-size: calc(1.2rem * var(--aumento)); line-height: 1.5; resize: vertical; }
+.abas { justify-content: center; }
+.abas button { padding-inline: 0.6rem; font-size: 1rem; }
+.palheta { display: grid; grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); gap: 0.6rem; padding: 0.3rem 0.3rem 0.6rem; }
+.palheta button { min-width: 0; padding: 0.3rem; line-height: 0; }
+.palheta img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.palheta.lugares { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.palheta.lugares img { aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.3rem; }
+.palheta [aria-pressed="true"] { background: var(--verde); outline: 4px solid var(--tinta); }
+
+/* Bilhetes da Bianca */
+.envelope { min-height: 6rem; justify-content: center; }
+.papel-de-carta { white-space: pre-line; text-align: left; padding: 1rem 1.25rem; background: #fffbea; }
+[data-tela="bilhetes"] label { font-weight: 700; }
+
+/* perguntas para o adulto */
+.conversa { padding-left: 1.4rem; text-align: left; }
+.conversa li { margin: 0.5rem 0; line-height: 1.5; }
+.recado-do-adulto summary { min-height: 3rem; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+details.recado-do-adulto { margin-top: 1.25rem; }
+
+/* Kit do professor */
+.ficha-de-aula { line-height: 1.5; }
+.ficha-de-aula h3 { margin: 1rem 0 0.25rem; font-size: 1.1rem; }
+.ficha-de-aula li { margin: 0.35rem 0; }
+
+/* modo projetor: ocupa a largura toda, e a letra cresce com a tela */
+:root[data-lugar="projetor"] { background: #fff; }
+:root[data-lugar="projetor"] main { width: 100%; max-width: none; padding: 0.75rem 2vw; }
+:root[data-lugar="projetor"] :is(.sons, body::before, body::after) { display: none; }
+:root[data-lugar="projetor"] body::before, :root[data-lugar="projetor"] body::after { display: none; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.barra h1 { margin: 0; font-size: 1.2rem; }
+.barra select { flex: 1 1 10rem; min-width: 0; min-height: 3rem; font: inherit; color: var(--tinta); background: #fff; border: 3px solid var(--tinta); border-radius: 0.8rem; }
+.quadro-da-turma { display: grid; gap: 1rem; align-items: center; margin: 0.5rem 0; }
+.quadro-da-turma .cena { width: min(100%, 45dvh); }
+.quadro-da-turma .historinha { margin: 0; font-size: clamp(1.8rem, 4.6vw, 6rem); line-height: 1.4; white-space: pre-line; cursor: pointer; }
+.quadro-da-turma .longo { font-size: clamp(1.5rem, 3.2vw, 4.2rem); }
+@media (orientation: landscape) {
+  .quadro-da-turma { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); min-height: calc(100dvh - 13rem); }
+  .quadro-da-turma .cena { grid-column: auto; grid-row: auto; width: 100%; }
+}
+
+/* diploma */
+.diploma { margin-top: 1.5rem; padding: 1.5rem 1.25rem; text-align: center; color: var(--tinta); border: 6px double var(--tinta); }
+.diploma img { width: 9rem; }
+.diploma h2 { font-size: 1.9rem; }
+.nome-no-diploma span { display: block; height: 2.6rem; border-bottom: 2px solid var(--tinta); }
+.assinaturas { display: flex; gap: 8%; margin-top: 3rem; }
+.assinaturas span { flex: 1; padding-top: 0.3rem; border-top: 2px solid var(--tinta); }
+@media print {
+  .diploma { height: 277mm; margin: 10mm; padding: 15mm; border: 2mm double var(--tinta); font-size: 16pt; }
+  .diploma img { width: 60mm; }
+  .diploma h2 { font-size: 34pt; }
+}
