@@ -630,6 +630,7 @@
       <h1 tabindex="-1">Para os responsáveis</h1>
       <form data-adulto="portao">
         <p>Esta parte é para adultos. Para entrar, responda à conta.</p>
+        <p><button type="button" class="ouvir-adulto" data-falar="adulto-portao" aria-label="Ouvir: como entrar">Ouvir a explicação</button></p>
         <p><label for="conta-adulto" data-adulto="conta"></label></p>
         <div class="folha-escolha">
           <input id="conta-adulto" class="resposta-da-conta" data-adulto="resposta" inputmode="numeric" autocomplete="off" maxlength="3" required>
@@ -640,6 +641,7 @@
       <div data-adulto="area" hidden>
         <details class="grupo" data-grupo="indo" open>
           <summary><h2>Como a criança está indo</h2></summary>
+          <p><button type="button" class="ouvir-adulto" data-falar="adulto-indo" aria-label="Ouvir: Como a criança está indo">Ouvir a explicação</button></p>
           <div class="turma" data-adulto="de-quem" role="group" aria-label="De quem é o painel"></div>
           <div class="foco" data-adulto="foco"></div>
           <ul class="habilidades" data-adulto="habilidades"></ul>
@@ -668,6 +670,7 @@
         </details>
         <details class="grupo" data-grupo="juntos">
           <summary><h2>Ler e escrever juntos</h2></summary>
+          <p><button type="button" class="ouvir-adulto" data-falar="adulto-juntos" aria-label="Ouvir: Ler e escrever juntos">Ouvir a explicação</button></p>
           <h3>Leitura em dupla</h3>
           <p>A criança lê uma história em voz alta, e você toca nas palavras em que ela tropeça. O jogo não ouve nem grava.</p>
           <p><a href="#dupla">Ler em dupla agora</a></p>
@@ -695,6 +698,7 @@
         </details>
         <details class="grupo" data-grupo="ajustes">
           <summary><h2>Combinados e ajustes</h2></summary>
+          <p><button type="button" class="ouvir-adulto" data-falar="adulto-ajustes" aria-label="Ouvir: Combinados e ajustes">Ouvir a explicação</button></p>
           <h3>Pausa combinada</h3>
           <p>O jogo já vem com 15 minutos por dia. Escolha quanto tempo cada criança joga: a Bianca se despede no fim da rodada, sem interromper. O tempo para de contar depois de um minuto sem toque.</p>
           <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
@@ -719,6 +723,7 @@
         </details>
         <details class="grupo" data-grupo="papel">
           <summary><h2>Para imprimir e para a escola</h2></summary>
+          <p><button type="button" class="ouvir-adulto" data-falar="adulto-papel" aria-label="Ouvir: Para imprimir e para a escola">Ouvir a explicação</button></p>
           <h3>Atividades no papel</h3>
           <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
           <p><a href="#folhas">Folhas para imprimir</a></p>
@@ -731,6 +736,7 @@
         </details>
         <details class="grupo" data-grupo="copia">
           <summary><h2>Levar o progresso</h2></summary>
+          <p><button type="button" class="ouvir-adulto" data-falar="adulto-copia" aria-label="Ouvir: Levar o progresso">Ouvir a explicação</button></p>
           <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém. As gravações da voz da família não cabem nele.</p>
           <div class="limites">
             <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
@@ -825,6 +831,7 @@
       <div data-bilhetes="leitura" hidden>
         <h2 data-bilhetes="tipo"></h2>
         <p data-bilhetes="texto" class="historinha papel-de-carta" tabindex="-1"></p>
+        <p><button type="button" data-bilhetes="ouvir">Ouvir</button></p>
         <p><label for="resposta-do-bilhete" data-bilhetes="pedido"></label></p>
         <textarea id="resposta-do-bilhete" class="titulo-do-livro" data-bilhetes="resposta" rows="7" autocomplete="off" autocapitalize="sentences"></textarea>
         <p data-bilhetes="recado" role="status"></p>
