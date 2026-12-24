@@ -68,17 +68,20 @@
       <nav class="atalhos papel" aria-label="Longe da tela">
         <a class="atalho" href="#livro"><img src="img/fig-livro.svg" alt="">Hora do livro</a>
         <a class="atalho" href="#missao"><img src="img/fig-lapis.svg" alt="">Missão de hoje</a>
-        <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
-      </nav>
-      <nav class="atalhos papel" aria-label="Para ler e ouvir">
-        <a class="atalho" href="#biblioteca"><img src="img/biblioteca.svg" alt="">Biblioteca</a>
         <a class="atalho" href="#radio"><img src="img/radio.svg" alt="">Rádio da Bianca</a>
-        <a class="atalho" href="#palavras"><img src="img/jeitos.svg" alt="">Palavras do Brasil</a>
       </nav>
-      <nav class="atalhos papel" aria-label="Para escrever">
-        <a class="atalho" href="#autor"><img src="img/autor.svg" alt="">Autor mirim</a>
-        <a class="atalho" href="#bilhetes"><img src="img/bilhete.svg" alt="">Bilhetes da Bianca</a>
-      </nav>
+      <details class="mais-lugares" data-mais-lugares>
+        <summary>Mais lugares</summary>
+        <nav class="atalhos papel" aria-label="Para ler">
+          <a class="atalho" href="#biblioteca"><img src="img/biblioteca.svg" alt="">Biblioteca</a>
+          <a class="atalho" href="#estante"><img src="img/estante.svg" alt="">Minha estante</a>
+          <a class="atalho" href="#palavras"><img src="img/jeitos.svg" alt="">Palavras do Brasil</a>
+        </nav>
+        <nav class="atalhos papel" aria-label="Para escrever">
+          <a class="atalho" href="#autor"><img src="img/autor.svg" alt="">Autor mirim</a>
+          <a class="atalho" href="#bilhetes"><img src="img/bilhete.svg" alt="">Bilhetes da Bianca</a>
+        </nav>
+      </details>
       <ol class="ilhas" data-ilhas></ol>
     </section>
 
@@ -635,97 +638,107 @@
         <p data-adulto="recado" role="status"></p>
       </form>
       <div data-adulto="area" hidden>
-        <h2>Como a criança está indo</h2>
-        <div class="turma" data-adulto="de-quem" role="group" aria-label="De quem é o painel"></div>
-        <div class="foco" data-adulto="foco"></div>
-        <ul class="habilidades" data-adulto="habilidades"></ul>
-        <details>
-          <summary>Palavra por palavra</summary>
-          <ul data-adulto="palavras"></ul>
-          <div data-adulto="apagar"></div>
+        <details class="grupo" data-grupo="indo" open>
+          <summary><h2>Como a criança está indo</h2></summary>
+          <div class="turma" data-adulto="de-quem" role="group" aria-label="De quem é o painel"></div>
+          <div class="foco" data-adulto="foco"></div>
+          <ul class="habilidades" data-adulto="habilidades"></ul>
+          <details>
+            <summary>Palavra por palavra</summary>
+            <ul data-adulto="palavras"></ul>
+            <div data-adulto="apagar"></div>
+          </details>
+
+          <h3>Por onde a criança começa</h3>
+          <p data-adulto="inicio"></p>
+          <button type="button" data-adulto="sondar"></button>
+          <p>É uma brincadeira de três a cinco minutos, sem nota. Deixe a criança responder sozinha: não saber também ajuda a Bianca.</p>
+
+          <h3>Letras e sons</h3>
+          <ul data-adulto="familias"></ul>
+
+          <h3>Formatura do leitor</h3>
+          <p>Quando a criança lê sozinha, a Bianca entrega um diploma e aponta para os livros. Nada fecha: o jogo continua aberto para quando ela quiser.</p>
+          <ul data-adulto="sinais"></ul>
+          <p data-adulto="formado" role="status"></p>
+          <div class="limites">
+            <button type="button" data-adulto="formar"></button>
+            <button type="button" data-adulto="desfazer-formatura">Desfazer</button>
+          </div>
         </details>
+        <details class="grupo" data-grupo="juntos">
+          <summary><h2>Ler e escrever juntos</h2></summary>
+          <h3>Leitura em dupla</h3>
+          <p>A criança lê uma história em voz alta, e você toca nas palavras em que ela tropeça. O jogo não ouve nem grava.</p>
+          <p><a href="#dupla">Ler em dupla agora</a></p>
+          <ul data-adulto="duplas"></ul>
+          <p>Compare a criança só com ela mesma, de um mês para o outro. Ler com calma e entender vale mais do que ler depressa.</p>
 
-        <h2>Por onde a criança começa</h2>
-        <p data-adulto="inicio"></p>
-        <button type="button" data-adulto="sondar"></button>
-        <p>É uma brincadeira de três a cinco minutos, sem nota. Deixe a criança responder sozinha: não saber também ajuda a Bianca.</p>
+          <h3>Ler junto</h3>
+          <p>Cada texto do jogo tem três perguntas para vocês conversarem: antes, durante e depois da leitura.</p>
+          <p><a href="#junto">Ver as perguntas</a></p>
 
-        <h2>Letras e sons</h2>
-        <ul data-adulto="familias"></ul>
+          <h3>Voz da família</h3>
+          <p>Grave uma história com a sua voz para a criança ouvir quando quiser, mesmo quando você não está por perto.</p>
+          <p data-adulto="familia"></p>
+          <p><a href="#familia">Gravar uma história</a></p>
 
-        <h2>Leitura em dupla</h2>
-        <p>A criança lê uma história em voz alta, e você toca nas palavras em que ela tropeça. O jogo não ouve nem grava. <a href="#dupla">Ler em dupla agora</a></p>
-        <ul data-adulto="duplas"></ul>
-        <p>Compare a criança só com ela mesma, de um mês para o outro. Ler com calma e entender vale mais do que ler depressa.</p>
+          <h3>Leitura no papel</h3>
+          <ul data-adulto="papel"></ul>
+          <p>Deixe os livros à vista e ao alcance da criança, e leia o seu perto dela. Se ela não quiser ler hoje, tudo bem: aqui a leitura é um convite e não vale ponto.</p>
+          <div data-adulto="apagar-estante"></div>
 
-        <h2>Ler junto</h2>
-        <p>Cada texto do jogo tem três perguntas para vocês conversarem: antes, durante e depois da leitura.</p>
-        <p><a href="#junto">Ver as perguntas</a></p>
+          <h3>O que a criança escreveu</h3>
+          <p data-adulto="escritos"></p>
+          <p>Leia com ela e comente a história antes da ortografia. Quem escreve sem medo escreve mais.</p>
+          <div data-adulto="apagar-escritos"></div>
+        </details>
+        <details class="grupo" data-grupo="ajustes">
+          <summary><h2>Combinados e ajustes</h2></summary>
+          <h3>Pausa combinada</h3>
+          <p>O jogo já vem com 15 minutos por dia. Escolha quanto tempo cada criança joga: a Bianca se despede no fim da rodada, sem interromper. O tempo para de contar depois de um minuto sem toque.</p>
+          <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
+          <p data-adulto="hoje"></p>
+          <button type="button" data-adulto="mais"></button>
 
-        <h2>Formatura do leitor</h2>
-        <p>Quando a criança lê sozinha, a Bianca entrega um diploma e aponta para os livros. Nada fecha: o jogo continua aberto para quando ela quiser.</p>
-        <ul data-adulto="sinais"></ul>
-        <p data-adulto="formado" role="status"></p>
-        <div class="limites">
-          <button type="button" data-adulto="formar"></button>
-          <button type="button" data-adulto="desfazer-formatura">Desfazer</button>
-        </div>
+          <h3>Jogadores</h3>
+          <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>
+          <ul class="jogadores" data-adulto="jogadores"></ul>
+          <button type="button" data-adulto="acrescentar">Acrescentar jogador</button>
+          <div data-adulto="bichos" hidden></div>
 
-        <h2>Jogadores</h2>
-        <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>
-        <ul class="jogadores" data-adulto="jogadores"></ul>
-        <button type="button" data-adulto="acrescentar">Acrescentar jogador</button>
-        <div data-adulto="bichos" hidden></div>
+          <h3>Para ler melhor</h3>
+          <p data-adulto="leitura-de-quem" hidden></p>
+          <div data-adulto="leitura"></div>
 
-        <h2>Pausa combinada</h2>
-        <p>O jogo já vem com 15 minutos por dia. Escolha quanto tempo cada criança joga: a Bianca se despede no fim da rodada, sem interromper. O tempo para de contar depois de um minuto sem toque.</p>
-        <div class="limites" data-adulto="limites" role="group" aria-label="Tempo de jogo por dia"></div>
-        <p data-adulto="hoje"></p>
-        <button type="button" data-adulto="mais"></button>
+          <h3>Microfone nos jogos</h3>
+          <p>Em "Fale comigo", a criança lê uma frase em voz alta, grava e se ouve. Em "Conta pra mim", ela conta uma história com as próprias palavras, olhando os desenhos. Nestes jogos a gravação não é guardada nem enviada: ela some quando a criança grava outra ou sai da tela.</p>
+          <p data-adulto="voz-estado" role="status"></p>
+          <button type="button" data-adulto="voz"></button>
+          <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
+        </details>
+        <details class="grupo" data-grupo="papel">
+          <summary><h2>Para imprimir e para a escola</h2></summary>
+          <h3>Atividades no papel</h3>
+          <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
+          <p><a href="#folhas">Folhas para imprimir</a></p>
+          <p>As historinhas do jogo em livros de oito páginas, feitos com uma folha só.</p>
+          <p><a href="#livrinho">Livrinhos de dobrar</a></p>
 
-        <h2>Leitura no papel</h2>
-        <ul data-adulto="papel"></ul>
-        <p>Deixe os livros à vista e ao alcance da criança, e leia o seu perto dela. Se ela não quiser ler hoje, tudo bem: aqui a leitura é um convite e não vale ponto.</p>
-        <div data-adulto="apagar-estante"></div>
-
-        <h2>O que a criança escreveu</h2>
-        <p data-adulto="escritos"></p>
-        <p>Leia com ela e comente a história antes da ortografia. Quem escreve sem medo escreve mais.</p>
-        <div data-adulto="apagar-escritos"></div>
-
-        <h2>Para ler melhor</h2>
-        <p data-adulto="leitura-de-quem" hidden></p>
-        <div data-adulto="leitura"></div>
-
-        <h2>Voz da família</h2>
-        <p>Grave uma história com a sua voz para a criança ouvir quando quiser, mesmo quando você não está por perto.</p>
-        <p data-adulto="familia"></p>
-        <p><a href="#familia">Gravar uma história</a></p>
-
-        <h2>Microfone nos jogos</h2>
-        <p>Em "Fale comigo", a criança lê uma frase em voz alta, grava e se ouve. Em "Conta pra mim", ela conta uma história com as próprias palavras, olhando os desenhos. Nestes jogos a gravação não é guardada nem enviada: ela some quando a criança grava outra ou sai da tela.</p>
-        <p data-adulto="voz-estado" role="status"></p>
-        <button type="button" data-adulto="voz"></button>
-        <p>Na primeira vez, o aparelho também pergunta se o jogo pode usar o microfone.</p>
-
-        <h2>Atividades no papel</h2>
-        <p>Letras para traçar e palavras para escrever, prontas para a impressora.</p>
-        <p><a href="#folhas">Folhas para imprimir</a></p>
-        <p>As historinhas do jogo em livros de oito páginas, feitos com uma folha só.</p>
-        <p><a href="#livrinho">Livrinhos de dobrar</a></p>
-
-        <h2>Para a sala de aula</h2>
-        <p>Fichas com habilidades da BNCC, livrinhos para a turma e textos em letra grande para projetar.</p>
-        <p><a href="#professor">Kit do professor</a></p>
-
-        <h2>Levar o progresso</h2>
-        <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém. As gravações da voz da família não cabem nele.</p>
-        <div class="limites">
-          <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
-          <button type="button" data-adulto="copia-abrir">Abrir uma cópia</button>
-        </div>
-        <p data-adulto="copia-recado" role="status"></p>
-        <button type="button" data-adulto="copia-usar" hidden>Usar esta cópia</button>
+          <h3>Para a sala de aula</h3>
+          <p>Fichas com habilidades da BNCC, livrinhos para a turma e textos em letra grande para projetar.</p>
+          <p><a href="#professor">Kit do professor</a></p>
+        </details>
+        <details class="grupo" data-grupo="copia">
+          <summary><h2>Levar o progresso</h2></summary>
+          <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém. As gravações da voz da família não cabem nele.</p>
+          <div class="limites">
+            <button type="button" data-adulto="copia-guardar">Guardar uma cópia</button>
+            <button type="button" data-adulto="copia-abrir">Abrir uma cópia</button>
+          </div>
+          <p data-adulto="copia-recado" role="status"></p>
+          <button type="button" data-adulto="copia-usar" hidden>Usar esta cópia</button>
+        </details>
       </div>
       <h2>Sobre o jogo</h2>
       <p>O jogo não pede cadastro, não tem anúncios e não coleta dados das crianças. O progresso fica só neste aparelho.</p>

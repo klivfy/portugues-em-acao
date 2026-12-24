@@ -84,3 +84,12 @@ test('item que não treina palavra nenhuma não aparece no fim', () => {
   do r.concluir(true); while (r.avancar());
   assert.deepEqual(r.terminar().nomes, ['a']);
 });
+
+test('a revisão marca o dia e não vira fase com estrelas', () => {
+  const m = memoria();
+  const r = criarRodada({ jogo: 'montar', itens: ['bola'], nomeDe, fase: { jogo: 'montar', revisao: true } }, m);
+  r.concluir(true);
+  r.terminar();
+  assert.deepEqual(lerFases(m), {});
+  assert.equal(lerCaminho(m).revisao, diaDeHoje());
+});

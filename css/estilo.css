@@ -7,7 +7,7 @@
   --papel: #f3f7ff;
   --pauta: #c9d8f5;
   --amarelo: #ffc933;
-  --coral: #ff8a70;
+  --coral: #ff957d;
   --verde: #6fd3a6;
   --aumento: 1; /* dos textos para ler; ver js/leitura.js */
   font-family: "Letra PEA", ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
@@ -688,3 +688,19 @@ details.recado-do-adulto { margin-top: 1.25rem; }
   .diploma img { width: 60mm; }
   .diploma h2 { font-size: 34pt; }
 }
+
+/* Mapa: os lugares que não cabem na primeira olhada */
+.mais-lugares { margin-top: 0.75rem; }
+.mais-lugares summary { display: flex; align-items: center; gap: 0.5rem; min-height: 3rem; font-weight: 800; cursor: pointer; }
+.mais-lugares summary::-webkit-details-marker { display: none; }
+.mais-lugares summary::before, .grupo > summary::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border: solid var(--tinta); border-width: 0 3px 3px 0; rotate: -45deg; }
+.mais-lugares[open] summary::before, .grupo[open] > summary::before { rotate: 45deg; }
+.mais-lugares .atalhos:first-of-type { margin-top: 0; }
+
+/* Área dos responsáveis: um grupo de cada vez */
+.grupo { margin: 0.75rem 0; padding: 0 1rem; border: 3px solid var(--tinta); border-radius: 0.8rem; background: #fff; }
+.grupo[open] { padding-bottom: 1rem; }
+.grupo > summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; text-decoration: none; cursor: pointer; }
+.grupo > summary::-webkit-details-marker { display: none; }
+.grupo > summary h2 { margin: 0; }
+.texto p > a:only-child, [data-professor="abrir"] { display: inline-flex; align-items: center; min-height: 3rem; }

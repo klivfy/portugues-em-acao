@@ -9,6 +9,7 @@ import { lerFases, lerPalavras } from './progresso.js';
 import { ILHAS, faseAberta, faseAtual } from './trilha.js';
 
 const tela = document.querySelector('[data-tela="mapa"]');
+const PEQUENOS = 5; // anos: até aqui, o mapa mostra menos lugares de cada vez
 
 function criar(marca, classe, atributos = {}) {
   const novo = document.createElement(marca);
@@ -61,6 +62,7 @@ const nomes = (fase) =>
 const SUGESTOES = {
   sondagem: () => ['#sondagem', 'capivara-feliz', 'Brincar com a Bianca', 'Ela descobre por onde você começa.'],
   treino: (fase) => ['#treino', 'capivara-pensa', 'Vamos treinar de novo?', nomes(fase)],
+  revisao: (fase) => ['#rever', 'capivara-pensa', 'Você ainda lembra?', nomes(fase)],
   historia: (fase) => [`#${fase.id}`, 'capivara-livro', `Ler: ${fase.conto.titulo}`, 'Esta história você já consegue ler!'],
   fase: (fase) => [`#${fase.id}`, 'capivara-feliz', 'Continuar', `${fase.ilha}, fase ${fase.numero}`],
   formado: () => ['#livro', 'capivara-livro', 'Que livro você vai ler hoje?', 'Você já lê por conta própria. O jogo continua aqui, se quiser.'],
@@ -84,7 +86,9 @@ export function mostrarMapa() {
   const estrelas = lerFases();
   const liberadas = liberadasDaVez();
   const passo = passoDaVez();
-  const atual = faseAtual(estrelas, idadeDe(lerJogadores().atual), lerCaminho().inicio);
+  const idade = idadeDe(lerJogadores().atual);
+  const atual = faseAtual(estrelas, idade, lerCaminho().inicio);
+  tela.querySelector('[data-mais-lugares]').open = !(idade <= PEQUENOS);
   tela.querySelector('[data-sugestao]').replaceChildren(criarSugestao(lerFormatura() ? { tipo: 'formado' } : passo));
   tela.querySelector('[data-ilhas]').replaceChildren(...ILHAS.map((i) => criarIlha(i, estrelas, atual, liberadas)));
   const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
