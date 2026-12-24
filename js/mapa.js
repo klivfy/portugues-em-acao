@@ -2,6 +2,7 @@
 import { lerCaminho, liberadasDaVez, passoDaVez } from './caminho.js';
 import { PALAVRAS } from './conteudo.js';
 import { criarEstrelas } from './fim.js';
+import { lerFormatura } from './formatura.js';
 import { idadeDe, lerJogadores } from './jogadores.js';
 import { reagir } from './mascote.js';
 import { lerFases, lerPalavras } from './progresso.js';
@@ -62,6 +63,7 @@ const SUGESTOES = {
   treino: (fase) => ['#treino', 'capivara-pensa', 'Vamos treinar de novo?', nomes(fase)],
   historia: (fase) => [`#${fase.id}`, 'capivara-livro', `Ler: ${fase.conto.titulo}`, 'Esta história você já consegue ler!'],
   fase: (fase) => [`#${fase.id}`, 'capivara-feliz', 'Continuar', `${fase.ilha}, fase ${fase.numero}`],
+  formado: () => ['#livro', 'capivara-livro', 'Que livro você vai ler hoje?', 'Você já lê por conta própria. O jogo continua aqui, se quiser.'],
   livre: () => ['#livro', 'capivara-livro', 'Você fez todas as fases!', 'Agora é a vez dos livros.'],
 };
 
@@ -83,7 +85,7 @@ export function mostrarMapa() {
   const liberadas = liberadasDaVez();
   const passo = passoDaVez();
   const atual = faseAtual(estrelas, idadeDe(lerJogadores().atual), lerCaminho().inicio);
-  tela.querySelector('[data-sugestao]').replaceChildren(criarSugestao(passo));
+  tela.querySelector('[data-sugestao]').replaceChildren(criarSugestao(lerFormatura() ? { tipo: 'formado' } : passo));
   tela.querySelector('[data-ilhas]').replaceChildren(...ILHAS.map((i) => criarIlha(i, estrelas, atual, liberadas)));
   const ganhas = Object.values(lerPalavras()).filter((p) => p.figurinha).length;
   tela.querySelector('[data-figurinhas]').textContent = `${ganhas}/${PALAVRAS.length}`;

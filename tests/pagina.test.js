@@ -46,7 +46,7 @@ test('a pausa leva ao livro, e não a outra tela do jogo', () => {
 
 test('do mapa se chega aos livros', () => {
   const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
-  for (const lugar of ['livro', 'missao', 'estante', 'biblioteca', 'radio', 'palavras']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
+  for (const lugar of ['livro', 'missao', 'estante', 'biblioteca', 'radio', 'palavras', 'autor', 'bilhetes']) assert.ok(mapa.includes(`href="#${lugar}"`), lugar);
 });
 
 test('todo endereço do jogo abre uma tela da página', () => {
@@ -82,4 +82,15 @@ test('quem grava a voz da família é o adulto, pela área dele', () => {
   const doAdulto = html.split('data-tela="responsaveis"')[1].split('</section>')[0];
   assert.ok(doAdulto.includes('href="#familia"'));
   assert.equal(html.split('href="#familia"').length, 2);
+});
+
+test('o adulto chega às perguntas, ao kit do professor e à formatura', () => {
+  const doAdulto = html.split('data-tela="responsaveis"')[1].split('</section>')[0];
+  for (const lugar of ['junto', 'professor']) assert.ok(doAdulto.includes(`href="#${lugar}"`), lugar);
+  assert.ok(doAdulto.includes('data-adulto="formar"'));
+});
+
+test('a política de privacidade conta o que a criança escreve e o diploma', () => {
+  const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
+  for (const nome of ['Autor mirim', 'Bilhetes da Bianca', 'Formatura do leitor', 'Kit do professor']) assert.ok(politica.includes(nome), nome);
 });

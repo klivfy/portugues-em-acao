@@ -75,6 +75,10 @@
         <a class="atalho" href="#radio"><img src="img/radio.svg" alt="">Rádio da Bianca</a>
         <a class="atalho" href="#palavras"><img src="img/jeitos.svg" alt="">Palavras do Brasil</a>
       </nav>
+      <nav class="atalhos papel" aria-label="Para escrever">
+        <a class="atalho" href="#autor"><img src="img/autor.svg" alt="">Autor mirim</a>
+        <a class="atalho" href="#bilhetes"><img src="img/bilhete.svg" alt="">Bilhetes da Bianca</a>
+      </nav>
       <ol class="ilhas" data-ilhas></ol>
     </section>
 
@@ -418,6 +422,10 @@
         <p data-biblioteca="conversa" class="frase" tabindex="-1"></p>
         <a class="botao" href="#livro">Hora do livro</a>
         <p><button type="button" data-biblioteca="outro">Ler outro texto</button></p>
+        <details data-biblioteca="junto" class="recado-do-adulto">
+          <summary>Para o adulto: três perguntas</summary>
+          <ol data-biblioteca="perguntas" class="conversa"></ol>
+        </details>
       </div>
     </section>
 
@@ -541,6 +549,7 @@
         <h2>Minhas visitas à biblioteca</h2>
         <div data-estante="visitas" class="carimbos"></div>
         <button type="button" data-estante="carimbar">Fui à biblioteca hoje!</button>
+        <p data-estante="diploma"><a class="atalho amarelo" href="#formatura">Meu diploma</a></p>
         <h2>Faça o seu livro</h2>
         <p>As historinhas do jogo viram livrinhos de papel, para dobrar e colorir.</p>
         <p><a class="atalho verde" href="#livrinho">Livrinhos de dobrar</a></p>
@@ -649,6 +658,19 @@
         <ul data-adulto="duplas"></ul>
         <p>Compare a criança só com ela mesma, de um mês para o outro. Ler com calma e entender vale mais do que ler depressa.</p>
 
+        <h2>Ler junto</h2>
+        <p>Cada texto do jogo tem três perguntas para vocês conversarem: antes, durante e depois da leitura.</p>
+        <p><a href="#junto">Ver as perguntas</a></p>
+
+        <h2>Formatura do leitor</h2>
+        <p>Quando a criança lê sozinha, a Bianca entrega um diploma e aponta para os livros. Nada fecha: o jogo continua aberto para quando ela quiser.</p>
+        <ul data-adulto="sinais"></ul>
+        <p data-adulto="formado" role="status"></p>
+        <div class="limites">
+          <button type="button" data-adulto="formar"></button>
+          <button type="button" data-adulto="desfazer-formatura">Desfazer</button>
+        </div>
+
         <h2>Jogadores</h2>
         <p>Até quatro crianças podem jogar neste aparelho. Cada uma escolhe um bichinho e tem a própria idade e o próprio progresso.</p>
         <ul class="jogadores" data-adulto="jogadores"></ul>
@@ -665,6 +687,11 @@
         <ul data-adulto="papel"></ul>
         <p>Deixe os livros à vista e ao alcance da criança, e leia o seu perto dela. Se ela não quiser ler hoje, tudo bem: aqui a leitura é um convite e não vale ponto.</p>
         <div data-adulto="apagar-estante"></div>
+
+        <h2>O que a criança escreveu</h2>
+        <p data-adulto="escritos"></p>
+        <p>Leia com ela e comente a história antes da ortografia. Quem escreve sem medo escreve mais.</p>
+        <div data-adulto="apagar-escritos"></div>
 
         <h2>Para ler melhor</h2>
         <p data-adulto="leitura-de-quem" hidden></p>
@@ -686,6 +713,10 @@
         <p><a href="#folhas">Folhas para imprimir</a></p>
         <p>As historinhas do jogo em livros de oito páginas, feitos com uma folha só.</p>
         <p><a href="#livrinho">Livrinhos de dobrar</a></p>
+
+        <h2>Para a sala de aula</h2>
+        <p>Fichas com habilidades da BNCC, livrinhos para a turma e textos em letra grande para projetar.</p>
+        <p><a href="#professor">Kit do professor</a></p>
 
         <h2>Levar o progresso</h2>
         <p>Vai trocar de aparelho? Guarde um arquivo com o progresso de todos os jogadores e abra-o no aparelho novo. O jogo não envia esse arquivo a ninguém. As gravações da voz da família não cabem nele.</p>
@@ -732,6 +763,143 @@
       <ol data-familia="paginas" class="para-gravar"></ol>
       <p>As gravações ficam só neste aparelho, valem para todos os jogadores e não vão na cópia do progresso. Se os dados do navegador forem apagados, elas também são.</p>
       <div data-familia="apagar"></div>
+    </section>
+
+    <section data-tela="autor" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Autor mirim</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-autor" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-autor="livros">
+        <button type="button" class="botao" data-autor="novo">Escrever um livro</button>
+        <p data-autor="recado" role="status"></p>
+        <ul data-autor="lista" class="estante"></ul>
+      </div>
+      <div data-autor="edicao" hidden>
+        <p><label for="nome-do-livro">Nome do livro:</label></p>
+        <input id="nome-do-livro" class="titulo-do-livro" data-autor="titulo" autocomplete="off" autocapitalize="sentences">
+        <p data-autor="contador" class="contador" tabindex="-1"></p>
+        <div data-autor="cena" class="cena"></div>
+        <div data-autor="abas" class="limites abas" role="group" aria-label="O que entra na página"></div>
+        <div data-autor="opcoes" class="palheta" role="group" aria-label="Desenhos"></div>
+        <p><label for="texto-da-pagina">O que acontece nesta página? Escreva aqui ou deixe para escrever à mão, no papel.</label></p>
+        <textarea id="texto-da-pagina" class="titulo-do-livro" data-autor="texto" rows="3" autocomplete="off" autocapitalize="sentences"></textarea>
+        <p data-autor="aviso" role="status"></p>
+        <div class="paginas">
+          <button type="button" data-autor="anterior">Anterior</button>
+          <button type="button" data-autor="seguinte" class="avancar">Próxima</button>
+        </div>
+      </div>
+      <div data-autor="fim" class="montar" hidden>
+        <p data-autor="convite" class="frase" tabindex="-1">Chame um adulto para imprimir. Depois, dobre, pinte e leia para alguém!</p>
+        <a class="botao" href="#livrinho">Fazer o livrinho</a>
+        <p><button type="button" data-autor="outro">Meus livros</button></p>
+      </div>
+    </section>
+
+    <section data-tela="bilhetes" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Bilhetes da Bianca</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="instrucao-bilhetes" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <div data-bilhetes="escolha">
+        <div data-bilhetes="lista" class="opcoes cenas" role="group" aria-label="Bilhetes"></div>
+      </div>
+      <div data-bilhetes="leitura" hidden>
+        <h2 data-bilhetes="tipo"></h2>
+        <p data-bilhetes="texto" class="historinha papel-de-carta" tabindex="-1"></p>
+        <p><label for="resposta-do-bilhete" data-bilhetes="pedido"></label></p>
+        <textarea id="resposta-do-bilhete" class="titulo-do-livro" data-bilhetes="resposta" rows="7" autocomplete="off" autocapitalize="sentences"></textarea>
+        <p data-bilhetes="recado" role="status"></p>
+        <div class="ajudas">
+          <button type="button" data-bilhetes="papel">Respondi no papel</button>
+          <button type="button" data-bilhetes="guardar" class="avancar">Pronto</button>
+        </div>
+      </div>
+      <div data-bilhetes="fim" hidden>
+        <p class="contador">Agora, um de verdade:</p>
+        <p data-bilhetes="de-verdade" class="frase" tabindex="-1"></p>
+        <p><button type="button" data-bilhetes="outro">Ler outro bilhete</button></p>
+      </div>
+    </section>
+
+    <section data-tela="formatura" class="montar" hidden>
+      <a class="discreto voltar" href="#mapa">Voltar</a>
+      <h1 tabindex="-1">Formatura do leitor</h1>
+      <div class="mascote">
+        <button type="button" class="capivara" data-falar="formatura" aria-label="Ouvir a instrução"><img src="img/capivara-oi.svg" alt=""></button>
+        <p class="balao" role="status"></p>
+      </div>
+      <a class="botao" href="#livro">Escolher um livro</a>
+      <p><button type="button" data-formatura="imprimir">Imprimir o diploma</button></p>
+      <div class="folha diploma">
+        <img src="img/capivara-livro.svg" alt="">
+        <h2>Diploma de leitor</h2>
+        <p>A Bianca e todos os bichos das ilhas contam ao mundo que</p>
+        <p class="nome-no-diploma"><span></span></p>
+        <p>já sabe ler por conta própria.</p>
+        <p>A partir de hoje, tem passe livre para todos os livros: os de bicho, os de planeta, os de assombração e os que ainda vai escrever.</p>
+        <p>Convite da Bianca: leia uma história para alguém que ainda está aprendendo.</p>
+        <p data-formatura="dia"></p>
+        <p class="assinaturas"><span>Bianca, a capivara</span><span>Quem leu junto</span></p>
+      </div>
+    </section>
+
+    <section data-tela="junto" class="texto" hidden>
+      <a class="discreto voltar" href="#responsaveis">Voltar</a>
+      <h1 tabindex="-1">Ler junto</h1>
+      <p>Três perguntas para conversar sobre cada texto. Não são prova: ouça a resposta com calma e conte também o que você pensa.</p>
+      <p><label for="texto-junto">Qual texto vocês vão ler?</label></p>
+      <div class="folha-escolha"><select id="texto-junto" data-junto="escolha"></select></div>
+      <h2 data-junto="titulo"></h2>
+      <ol data-junto="perguntas" class="conversa"></ol>
+      <details>
+        <summary>Ver o texto</summary>
+        <p data-junto="texto" class="para-ler"></p>
+      </details>
+      <p>A criança encontra este texto na Biblioteca da Bianca, e as perguntas também aparecem no fim da leitura.</p>
+    </section>
+
+    <section data-tela="professor" hidden>
+      <a class="discreto voltar" href="#responsaveis">Voltar</a>
+      <h1 tabindex="-1">Kit do professor</h1>
+      <p>Aulas curtas com o que já existe no jogo. Não há cadastro de turma nem de aluno.</p>
+      <nav class="atalhos papel" aria-label="Para a sala de aula">
+        <a class="atalho" href="#projetor">Modo projetor</a>
+        <a class="atalho" href="#livrinho">Livrinhos</a>
+        <a class="atalho" href="#folhas">Folhas</a>
+      </nav>
+      <p>Para a turma toda, imprima um livrinho e tire uma cópia para cada criança, ou escolha o número de cópias na impressora.</p>
+      <p><label for="qual-ficha">Fichas de aula</label></p>
+      <div class="folha-escolha">
+        <select id="qual-ficha" data-professor="escolha"></select>
+        <button type="button" data-professor="imprimir">Imprimir</button>
+      </div>
+      <p><a data-professor="abrir" href="#projetor">Abrir no jogo o que esta aula usa</a></p>
+      <div class="folha ficha-de-aula" data-professor="ficha"></div>
+    </section>
+
+    <section data-tela="projetor" hidden>
+      <div class="barra">
+        <a class="discreto voltar" href="#professor">Voltar</a>
+        <h1 tabindex="-1">Modo projetor</h1>
+        <select data-projetor="escolha" aria-label="Texto"></select>
+        <button type="button" data-projetor="cheia">Tela cheia</button>
+      </div>
+      <p data-projetor="contador" class="contador" role="status"></p>
+      <div class="quadro-da-turma">
+        <div data-projetor="cena" class="cena"></div>
+        <p data-projetor="texto" class="historinha"></p>
+      </div>
+      <div class="paginas">
+        <button type="button" data-projetor="anterior">Anterior</button>
+        <button type="button" data-projetor="ouvir">Voz da Bianca</button>
+        <button type="button" data-projetor="seguinte" class="avancar">Próxima</button>
+      </div>
     </section>
 
     <p id="aviso-voz" role="status" hidden>Não foi possível tocar o som. Verifique a internet e tente de novo.</p>

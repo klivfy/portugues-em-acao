@@ -1,12 +1,13 @@
 // Livrinhos de dobrar: uma historinha em oito páginas, em uma folha A4 só, sem cola nem grampo.
+// daCrianca: o livro é dela (js/autor.js), e a capa pede o nome de quem escreveu.
 //
 // A folha em pé, com o número da página em cada pedaço. Os textos da coluna da esquerda sobem
 // virados para a linha do meio, e os da direita também. O corte é na linha do meio, só nos
 // quatro pedaços do centro. Se mudar um número, dobre uma folha de verdade para conferir.
 export const FOLHA = [[8, 7], [1, 6], [2, 5], [3, 4]];
 
-export const paginasDoLivrinho = ({ titulo, paginas, capa }) => [
-  { tipo: 'capa', titulo, pagina: paginas[capa] },
+export const paginasDoLivrinho = ({ titulo, paginas, capa, daCrianca = false }) => [
+  { tipo: 'capa', titulo, pagina: paginas[capa], daCrianca },
   ...paginas.map((pagina) => ({ tipo: 'historia', pagina })),
   { tipo: 'desenho' },
   { tipo: 'final' },

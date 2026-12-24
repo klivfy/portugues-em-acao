@@ -2,6 +2,7 @@
 // um convite para conversar ou pegar um livro de papel. Sem pergunta, estrela nem tempo.
 import { PRATELEIRAS, TIPOS, lerLidos, marcarLido, prateleiraPara, textosDa } from './biblioteca.js';
 import { criarCena, pintarCena } from './cena.js';
+import { criarPerguntas } from './conversar.js';
 import { idadeDe, lerJogadores } from './jogadores.js';
 import { escreverTexto, lerParaMim } from './leitor.js';
 import { reagir } from './mascote.js';
@@ -159,6 +160,8 @@ function terminar() {
   marcarLido(texto.id);
   mostrarParte('fim');
   el('conversa').textContent = texto.conversa;
+  el('junto').open = false;
+  el('perguntas').replaceChildren(...criarPerguntas(texto.id));
   tocarEfeito('acerto');
   reagir(tela, 'feliz', 'Você leu até o fim!');
   el('conversa').focus();

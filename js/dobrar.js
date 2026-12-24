@@ -1,5 +1,7 @@
-// Tela dos livrinhos de dobrar: monta a folha A4 com as oito páginas da historinha.
+// Tela dos livrinhos de dobrar: monta a folha A4 com as oito páginas da historinha ou do livro que a
+// criança escreveu.
 import { imprimir } from './aparelho.js';
+import { lerLivros, livroParaDobrar } from './autor.js';
 import { criarCena } from './cena.js';
 import { CONTOS } from './contos.js';
 import { FOLHA, paginasDoLivrinho, paraColorir } from './livrinho.js';
@@ -9,7 +11,21 @@ const el = (nome) => tela.querySelector(`[data-livrinho="${nome}"]`);
 const escolha = el('escolha');
 const prontos = new Map(); // desenho -> endereço da versão para colorir
 
-escolha.append(...CONTOS.map(({ id, titulo }) => new Option(titulo, id)));
+let escolhido = CONTOS[0].id;
+let daCrianca = [];
+
+function encherEscolha() {
+  daCrianca = lerLivros().map(livroParaDobrar);
+  const grupo = (nome, livros) => {
+    const novo = document.createElement('optgroup');
+    novo.label = nome;
+    novo.append(...livros.map(({ id, titulo }) => new Option(titulo || 'Livro sem nome', id)));
+    return novo;
+  };
+  escolha.replaceChildren(...(daCrianca.length ? [grupo('Escritos por você', daCrianca)] : []), grupo('Historinhas da Bianca', CONTOS));
+  if (![...daCrianca, ...CONTOS].some((l) => l.id === escolhido)) escolhido = CONTOS[0].id; // tiraram o livro
+  escolha.value = escolhido;
+}
 
 async function prepararDesenho(nome) {
   if (prontos.has(nome)) return;
@@ -28,14 +44,19 @@ const cenaDe = (pagina) => criarCena(pagina, 'div', (nome) => prontos.get(nome))
 const linhas = (quantas) => Array.from({ length: quantas }, () => criar('span', 'linha'));
 
 const PAGINAS = {
-  capa: ({ titulo, pagina }) => [criar('h2', '', titulo), cenaDe(pagina), criar('p', 'dono', 'Este livro é de', ...linhas(1))],
-  historia: ({ pagina }) => [cenaDe(pagina), criar('p', '', pagina.texto)],
+  capa: ({ titulo, pagina, daCrianca: dela }) => [
+    ...(titulo ? [criar('h2', '', titulo)] : linhas(1)),
+    cenaDe(pagina),
+    criar('p', 'dono', dela ? 'Escrito e colorido por' : 'Este livro é de', ...linhas(1)),
+  ],
+  // Página sem texto ganha linhas, para a criança escrever à mão.
+  historia: ({ pagina }) => [cenaDe(pagina), ...(pagina.texto.trim() ? [criar('p', '', pagina.texto)] : linhas(3))],
   desenho: () => [criar('p', '', 'Desenhe a parte de que você mais gostou:'), criar('div', 'quadro-vazio')],
   final: () => [criar('p', '', 'Eu li este livro para:'), ...linhas(4), criar('small', '', 'Português em Ação')],
 };
 
 async function mostrarFolha() {
-  const conto = CONTOS.find((c) => c.id === escolha.value);
+  const conto = [...daCrianca, ...CONTOS].find((c) => c.id === escolha.value);
   const nomes = conto.paginas.flatMap((p) => [`fundo-${p.fundo}`, ...p.cena.map(([nome]) => nome)]);
   try {
     await Promise.all(nomes.map(prepararDesenho));
@@ -56,16 +77,20 @@ async function mostrarFolha() {
   );
 }
 
-// Quem acabou de ler já encontra a historinha escolhida.
+// Quem acabou de ler ou de escrever já encontra o livro escolhido.
 export function escolherLivrinho(id) {
-  escolha.value = id;
+  escolhido = id;
 }
 
 // veioDe: de onde a pessoa abriu a tela, para o "Voltar" levar ao mesmo lugar.
 export function mostrarLivrinho(veioDe) {
-  tela.querySelector('.voltar').href = veioDe === 'responsaveis' ? '#responsaveis' : '#estante';
+  tela.querySelector('.voltar').href = ['responsaveis', 'professor', 'autor'].includes(veioDe) ? `#${veioDe}` : '#estante';
+  encherEscolha();
   mostrarFolha();
 }
 
-escolha.addEventListener('change', mostrarFolha);
+escolha.addEventListener('change', () => {
+  escolhido = escolha.value;
+  mostrarFolha();
+});
 el('imprimir').addEventListener('click', imprimir);

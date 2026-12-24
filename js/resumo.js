@@ -1,12 +1,15 @@
 // O que a criança aprendeu e, para os responsáveis, o painel, os jogadores e a pausa.
 import { mostrarCopia, mostrarLeitura } from './ajustes.js';
+import { apagarLivros, lerLivros } from './autor.js';
 import { ACERVO, apagarLidos, lerLidos } from './biblioteca.js';
+import { apagarRespostas, lerRespostas } from './bilhetes.js';
 import { apagarCaminho, lerCaminho } from './caminho.js';
 import { PALAVRAS } from './conteudo.js';
 import { CONTOS } from './contos.js';
 import { dataDoDia } from './dia.js';
 import { apagarDuplas, lerDuplas, medir } from './dupla.js';
 import { FAMILIAS, situacaoDasFamilias, somFraco } from './familias.js';
+import { apagarFormatura, formar, lerFormatura, prontoParaFormar, sinais } from './formatura.js';
 import { SITUACOES, aprendidas, avaliar, paraPraticar, separarPalavras } from './habilidades.js';
 import {
   IDADES, VAGAS, acrescentarJogador, bichosLivres, escolherJogador, guardarIdade, idadeDe, lerJogadores, memoriaDe, tirarJogador, trocarBicho,
@@ -95,6 +98,8 @@ export function mostrarResumo() {
   mostrarJogadores();
   mostrarPausa();
   mostrarPapel();
+  mostrarEscritos();
+  mostrarFormar();
   mostrarLeitura(vista);
   el('leitura-de-quem').hidden = lista.length === 1;
   el('leitura-de-quem').textContent = `Estas escolhas valem para o ${nomeDoBicho(lista.find((j) => j.vaga === vista).bicho)}.`;
@@ -171,6 +176,7 @@ function apagarAprendizado(memoria) {
   apagarDuplas(memoria);
   apagarLidos(memoria);
   apagarVez(memoria);
+  apagarFormatura(memoria);
 }
 
 // ---- por onde a criança começa
@@ -183,13 +189,16 @@ function mostrarInicio() {
   el('sondar').textContent = inicio ? 'Brincar de novo' : 'Brincar com a Bianca';
 }
 
+// O que vem a seguir vale para quem o responsável está olhando, que passa a ser quem joga.
+function passarAVez() {
+  if (vista === lerJogadores().atual) return;
+  escolherJogador(vista);
+  aplicarLeitura();
+  document.dispatchEvent(new Event('trocou-jogador'));
+}
+
 el('sondar').addEventListener('click', () => {
-  // A brincadeira vale para quem o responsável está olhando, que passa a ser quem joga.
-  if (vista !== lerJogadores().atual) {
-    escolherJogador(vista);
-    aplicarLeitura();
-    document.dispatchEvent(new Event('trocou-jogador'));
-  }
+  passarAVez();
   location.hash = '#sondagem';
 });
 
@@ -283,6 +292,8 @@ function mostrarJogadores() {
             apagarLeitura(memoriaDe(vaga));
             apagarEstante(memoriaDe(vaga));
             apagarMissoes(memoriaDe(vaga));
+            apagarLivros(memoriaDe(vaga));
+            apagarRespostas(memoriaDe(vaga));
             encerrarHora(memoriaDe(vaga));
             tirarJogador(vaga);
             mostrarResumo();
@@ -350,6 +361,47 @@ function mostrarPapel() {
     }),
   );
 }
+
+// ---- o que a criança escreveu
+
+function mostrarEscritos() {
+  const memoria = memoriaDe(vista);
+  const livros = lerLivros(memoria).length;
+  const respostas = Object.keys(lerRespostas(memoria)).length;
+  el('escritos').textContent = `${contar(livros, 'livro', 'livros')} no Autor mirim e ${contar(respostas, 'resposta', 'respostas')} nos Bilhetes da Bianca.`;
+  el('apagar-escritos').hidden = !(livros || respostas);
+  el('apagar-escritos').replaceChildren(
+    criarPerigoso('Apagar o que a criança escreveu', 'Tocar de novo para apagar', () => {
+      apagarLivros(memoria);
+      apagarRespostas(memoria);
+      mostrarEscritos();
+    }),
+  );
+}
+
+// ---- formatura: quem decide é o adulto
+
+function mostrarFormar() {
+  const memoria = memoriaDe(vista);
+  const dia = lerFormatura(memoria);
+  el('sinais').replaceChildren(...sinais(memoria).map(({ nome, feito }) => criar('li', '', criar('strong', '', feito ? 'Sim: ' : 'Ainda não: '), nome)));
+  if (dia) el('formado').textContent = `Diploma entregue em ${dataDoDia(dia)}.`;
+  else el('formado').textContent = prontoParaFormar(memoria) ? 'Os três sinais apareceram. Se você concorda, é hora da festa!' : 'Os sinais só ajudam. Quem conhece a criança é você.';
+  el('formar').textContent = dia ? 'Ver o diploma' : 'Entregar o diploma';
+  el('desfazer-formatura').hidden = !dia;
+}
+
+el('formar').addEventListener('click', () => {
+  if (!lerFormatura(memoriaDe(vista))) formar(undefined, memoriaDe(vista));
+  passarAVez();
+  location.hash = '#formatura';
+});
+
+el('desfazer-formatura').addEventListener('click', () => {
+  apagarFormatura(memoriaDe(vista));
+  mostrarFormar();
+  el('formar').focus();
+});
 
 // ---- microfone: começa desligado
 
