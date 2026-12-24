@@ -12,7 +12,7 @@ let encerrar = null;
 
 // Baixa antes, para a fala sair na hora do toque.
 export function preparar(...nomes) {
-  for (const nome of nomes) fetch(endereco(nome)).catch(() => {});
+  for (const nome of nomes.filter(Boolean)) fetch(endereco(nome)).catch(() => {});
 }
 
 export function calar() {
@@ -37,12 +37,12 @@ function tocar(nome) {
 }
 
 // Toca um áudio depois do outro. Devolve false se algum não pôde tocar. O nome pode ser uma
-// promessa, quando o som ainda está saindo do depósito.
+// promessa, quando o som ainda está saindo do depósito, ou null, quando falta gravar.
 export async function falar(...nomes) {
   calar();
   const minha = vez;
   try {
-    for (const nome of nomes) {
+    for (const nome of nomes.filter(Boolean)) {
       const pronto = typeof nome === 'string' ? nome : await nome;
       if (vez !== minha) break;
       await tocar(pronto);

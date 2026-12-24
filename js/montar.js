@@ -52,7 +52,7 @@ function abrirPalavra() {
   el('proxima').hidden = true;
   el('pecas').hidden = false;
   preparar('muito-bem', 'quase', 'voce-montou', atual.audio, ...partida.pecas.map((p) => p.audio));
-  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta palavra!' : 'Monte a palavra. Tem sílaba sobrando!');
+  reagir(tela, 'oi', rodada.revisao ? 'Vamos rever esta palavra!' : quantas > 0 ? 'Monte a palavra. Tem sílaba sobrando!' : 'Monte a palavra. Todas as sílabas entram!');
   if (rodada.revisao) falar('rever');
   el('casas').replaceChildren(...partida.casas.map((_, i) => criarCasa(i)));
   el('pecas').replaceChildren(...partida.pecas.map(criarPeca));

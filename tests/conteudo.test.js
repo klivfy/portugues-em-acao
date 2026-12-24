@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { PALAVRAS } from '../js/conteudo.js';
 
-test('há pelo menos 20 palavras, sem repetição', () => {
-  assert.ok(PALAVRAS.length >= 20);
+test('há pelo menos 140 palavras, sem repetição', () => {
+  assert.ok(PALAVRAS.length >= 140);
   assert.equal(new Set(PALAVRAS.map((p) => p.palavra)).size, PALAVRAS.length);
 });
 

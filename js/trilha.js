@@ -35,6 +35,8 @@ export const ILHAS = [
       { jogo: 'tracar', itens: letras('n m h r u') },
       { jogo: 'tracar', itens: letras('b p k v w') },
       { jogo: 'tracar', itens: letras('e s x y z') },
+      // com as palavras novas
+      { jogo: 'cacar', itens: sons('J P L R C') },
     ],
   },
   {
@@ -49,6 +51,10 @@ export const ILHAS = [
       { jogo: 'ditar', itens: palavras('lua uva ovo bola gato') },
       { jogo: 'ditar', itens: palavras('pato sapo vaca dedo fogo') },
       ...historias(FACEIS),
+      { jogo: 'montar', itens: palavras('pipa copo boca bota luva') },
+      { jogo: 'montar', itens: palavras('lupa gota sopa boné') },
+      { jogo: 'trocar', itens: trocas('foca-boca boca-bota bota-gota sapo-copo luva-lupa') },
+      { jogo: 'ditar', itens: palavras('pipa copo bota luva sopa') },
     ],
   },
   {
@@ -61,6 +67,11 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('tatu navio janela tucano urubu') },
       { jogo: 'ditar', itens: palavras('macaco pipoca tomate cavalo janela') },
       { jogo: 'montar', itens: palavras('vovó bebê robô baú') },
+      { jogo: 'montar', itens: palavras('panela boneca caneca camisa') },
+      { jogo: 'montar', itens: palavras('coruja pirata batata coroa piano') },
+      { jogo: 'montar', itens: palavras('menino camelo jabuti canoa') },
+      { jogo: 'montar', itens: palavras('capivara raposa arara tulipa maracá') },
+      { jogo: 'ditar', itens: palavras('panela boneca menino pirata camelo') },
     ],
   },
   {
@@ -84,6 +95,14 @@ export const ILHAS = [
       { jogo: 'montar', itens: palavras('açaí balões lâmpada horta') },
       // o que se faz e como se está: nem toda palavra é nome de coisa
       { jogo: 'montar', itens: palavras('nadar dormir feliz azul') },
+      { jogo: 'montar', itens: palavras('unha toalha ovelha bolacha') },
+      { jogo: 'montar', itens: palavras('escola escova escada cabra trevo') },
+      { jogo: 'montar', itens: palavras('carta cocar porco laço palhaço') },
+      { jogo: 'montar', itens: palavras('melão mamão pião camaleão') },
+      { jogo: 'trocar', itens: trocas('janela-panela boneca-caneca cobra-cabra barco-porco porta-carta') },
+      { jogo: 'montar', itens: palavras('vagalume borboleta jabuticaba') },
+      { jogo: 'trocar', itens: trocas('limão-mamão balão-melão leão-pião boca-boné escola-escova') },
+      { jogo: 'ditar', itens: palavras('escola ovelha palhaço melão borboleta') },
     ],
   },
   {
@@ -92,9 +111,13 @@ export const ILHAS = [
     fases: [
       { jogo: 'ler', itens: LER.slice(0, 6) },
       { jogo: 'completar', itens: COMPLETAR.slice(0, 6) },
-      { jogo: 'ler', itens: LER.slice(6) },
-      { jogo: 'completar', itens: COMPLETAR.slice(6) },
+      { jogo: 'ler', itens: LER.slice(6, 12) },
+      { jogo: 'completar', itens: COMPLETAR.slice(6, 12) },
       { jogo: 'ponto', itens: PONTOS },
+      { jogo: 'ler', itens: LER.slice(12, 18) },
+      { jogo: 'completar', itens: COMPLETAR.slice(12, 18) },
+      { jogo: 'ler', itens: LER.slice(18) },
+      { jogo: 'completar', itens: COMPLETAR.slice(18) },
     ],
   },
   {

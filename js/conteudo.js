@@ -24,6 +24,15 @@ export const PALAVRAS = [
   'VO-VÓ', 'BE-BÊ', 'RO-BÔ', 'BA-Ú', 'A-ÇA-Í', 'BA-LÕES', 'LÂM-PA-DA', 'HOR-TA',
   // o que se faz e como se está
   'NA-DAR', 'DOR-MIR', 'FE-LIZ', 'A-ZUL',
+  // mais consoante e vogal
+  'PI-PA', 'CO-PO', 'BO-CA', 'BO-TA', 'LU-VA', 'LU-PA', 'GO-TA', 'SO-PA', 'BO-NÉ',
+  'PA-NE-LA', 'BO-NE-CA', 'CA-NE-CA', 'CA-MI-SA', 'CO-RU-JA', 'PI-RA-TA', 'BA-TA-TA', 'CO-RO-A', 'PI-A-NO',
+  'ME-NI-NO', 'CA-ME-LO', 'JA-BU-TI', 'CA-NO-A', 'RA-PO-SA', 'A-RA-RA', 'TU-LI-PA', 'MA-RA-CÁ',
+  'CA-PI-VA-RA', 'VA-GA-LU-ME', 'JA-BU-TI-CA-BA',
+  // mais dos sons difíceis
+  'U-NHA', 'TO-A-LHA', 'O-VE-LHA', 'BO-LA-CHA', 'CA-BRA', 'TRE-VO', 'ES-CO-LA', 'ES-CO-VA', 'ES-CA-DA',
+  'CAR-TA', 'CO-CAR', 'POR-CO', 'BOR-BO-LE-TA', 'LA-ÇO', 'PA-LHA-ÇO',
+  'ME-LÃO', 'MA-MÃO', 'PI-ÃO', 'CA-MA-LE-ÃO',
 ].map((divisao) => {
   const silabas = divisao.split('-');
   const palavra = silabas.join('');

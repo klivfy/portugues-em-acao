@@ -31,7 +31,7 @@ export function montarPrograma({ quantas, vez, vozes }) {
     },
     respiro,
   ]);
-  const adivinhas = pegar(LER, vez * ADIVINHAS, ADIVINHAS).flatMap(({ audio, certa }) => [
+  const adivinhas = pegar(LER.filter((i) => i.audio), vez * ADIVINHAS, ADIVINHAS).flatMap(({ audio, certa }) => [
     { tipo: 'adivinha', titulo: 'O que é, o que é?', falas: ['radio-adivinha', audio] },
     { silencio: PENSAR },
     { tipo: 'resposta', titulo: 'O que é, o que é?', falas: [acharPalavra(certa).audio] },

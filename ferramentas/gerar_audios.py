@@ -7,12 +7,14 @@ ou historinhas em js/contos.js, com os nomes dos arquivos novos:
 
     python ferramentas/gerar_audios.py [nomes...]
 
-Sem nomes, regrava tudo. Cada gravação sai um pouco diferente: ouça antes de publicar.
+Sem nomes, regrava tudo. Com nomes, um texto que já tem gravação em outro arquivo, como uma
+sílaba que se repete, é copiado em vez de gravado de novo. Cada gravação sai um pouco diferente: ouça antes de publicar.
 """
 import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -126,7 +128,8 @@ ABERTAS = {
     ("BOLA", 1): "bó", ("PIPOCA", 2): "pó", ("FOCA", 1): "fó", ("RODA", 1): "ró", ("COBRA", 1): "có",
     ("VELA", 1): "vé", ("JANELA", 2): "né", ("CASTELO", 2): "té", ("ANEL", 2): "nél",
     ("PORTA", 1): "pór", ("TORTA", 1): "tór", ("OSSO", 1): "ôs", ("MAÇÃ", 2): "sã",
-    ("HORTA", 1): "ór",
+    ("HORTA", 1): "ór", ("COPO", 1): "có", ("BOTA", 1): "bó", ("PANELA", 2): "né", ("BONECA", 2): "né",
+    ("CANECA", 2): "né", ("ESCOLA", 2): "có", ("PORCO", 1): "pôr", ("LAÇO", 2): "sô", ("PALHAÇO", 3): "sô",
 }
 
 
@@ -213,14 +216,18 @@ def aparar(audio):
     return trecho, inicio / TAXA
 
 
+def caminho(arquivo):
+    pasta = "historias" if re.match(r"historia-\d", arquivo) else "audio"
+    return RAIZ / pasta / f"{arquivo}.mp3"
+
+
 def gravar(arquivo, audio):
     # Mesmo volume em todos: nível médio da parte falada, sem estourar o pico.
     falado = audio[np.abs(audio) > 0.02]
     audio = audio * min(0.13 / np.sqrt((falado**2).mean()), 0.95 / np.abs(audio).max())
-    pasta = "historias" if re.match(r"historia-\d", arquivo) else "audio"
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(TAXA), "-ac", "1",
-         "-i", "-", "-b:a", "64k", "-map_metadata", "-1", str(RAIZ / pasta / f"{arquivo}.mp3")],
+         "-i", "-", "-b:a", "64k", "-map_metadata", "-1", str(caminho(arquivo))],
         input=audio.astype(np.float32).tobytes(), check=True,
     )
 
@@ -246,6 +253,12 @@ def main(*so_estes):
     for arquivo, texto in falas().items():
         if not so_estes or arquivo in so_estes:
             arquivos.setdefault(texto, []).append(arquivo)
+
+    if so_estes:
+        prontos = {t: a for a, t in falas().items() if a not in so_estes and caminho(a).exists()}
+        for texto in [t for t in arquivos if t in prontos]:
+            for arquivo in arquivos.pop(texto):
+                shutil.copyfile(caminho(prontos[texto]), caminho(arquivo))
 
     tempos = {}
 

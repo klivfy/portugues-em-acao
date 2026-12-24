@@ -69,3 +69,9 @@ test('o programa é curto, e a criança escolhe quantas histórias', () => {
   assert.deepEqual(QUANTAS, [1, 2, 3]);
   assert.equal(lerVez(memoria({ 'pea-radio': 'x' })), 0);
 });
+
+test('o rádio não faz adivinha que ainda não tem gravação', () => {
+  for (let vez = 0; vez < 30; vez += 1) {
+    assert.ok(!nomes(montarPrograma({ quantas: 1, vez, vozes: new Set() })).includes(null), String(vez));
+  }
+});

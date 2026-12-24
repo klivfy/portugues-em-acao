@@ -14,12 +14,12 @@ const montar = (p, ...textos) => pecas(p, ...textos).reduce((q, id) => colocar(q
 test('toda palavra tem sílabas sobrando, com som e sem repetir as da palavra', () => {
   const sons = new Set(PALAVRAS.flatMap((p) => p.silabas.map((_, i) => `${p.audio}-${i + 1}`)));
   for (const palavra of PALAVRAS) {
-    const quantas = 4 - palavra.silabas.length;
+    const quantas = Math.max(4 - palavra.silabas.length, 0); // jabuticaba já enche a mesa
     const intrusas = sortearIntrusas(palavra, PALAVRAS, quantas);
     assert.equal(new Set(intrusas.map((i) => i.texto)).size, quantas, palavra.palavra);
     for (const { texto: t } of intrusas) assert.ok(!palavra.silabas.includes(t), `${palavra.palavra}: ${t}`);
     const { pecas: todas } = novaPartida(palavra, intrusas);
-    assert.equal(todas.length, 4);
+    assert.equal(todas.length, palavra.silabas.length + quantas);
     for (const { audio } of todas) assert.ok(sons.has(audio), audio);
   }
 });

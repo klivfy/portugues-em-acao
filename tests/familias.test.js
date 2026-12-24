@@ -52,7 +52,8 @@ test('volta primeiro à família com mais erros, e no empate à mais difícil', 
 
 test('o treino traz primeiro as palavras erradas da família', () => {
   const palavras = palavrasDaFamilia('NH', { galinha: errada, aranha: errada, ninho: certa });
-  assert.deepEqual(palavras.map((p) => p.audio), ['galinha', 'aranha', 'ninho']);
+  assert.deepEqual(palavras.map((p) => p.audio).slice(0, 2), ['galinha', 'aranha']);
+  assert.ok(palavras.some((p) => p.audio === 'ninho'));
   assert.ok(palavrasDaFamilia('L', {}).length <= 5);
 });
 

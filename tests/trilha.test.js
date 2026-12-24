@@ -44,7 +44,7 @@ test('o caminho pode abrir fases fora de ordem, e fase jogada não tranca', () =
 test('as fases antigas continuam no mesmo número, para ninguém perder estrelas', () => {
   const jogos = Object.fromEntries(ILHAS.map((i) => [i.id, i.fases.map((f) => f.jogo[0]).join('')]));
   assert.deepEqual(jogos, {
-    letras: 'cccctttttttttt', silabas: 'mmmmmddhhh', palavras: 'mmmmdm', desafios: 'tmmmtmmmtmmmddmm', frases: 'lclcp', historias: 'hhhhhh',
+    letras: 'ccccttttttttttc', silabas: 'mmmmmddhhhmmtd', palavras: 'mmmmdmmmmmd', desafios: 'tmmmtmmmtmmmddmmmmmmtmtd', frases: 'lclcplclc', historias: 'hhhhhh',
   });
 });
 
