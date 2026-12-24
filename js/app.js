@@ -54,10 +54,11 @@ function mostrarTela({ focar = true } = {}) {
   let fase = acharFase(location.hash.slice(1));
   let atual = fase?.jogo ?? telaDoHash(location.hash);
   if (fase && !faseAberta(fase, lerFases(), liberadasDaVez())) atual = 'mapa';
-  if (atual === 'treino') {
-    // O treino é montado na hora, com o que ficou fraco. Sem nada fraco, a criança vai ao mapa.
+  const avulsa = { treino: 'treino', rever: 'revisao' }[atual];
+  if (avulsa) {
+    // O treino e a revisão são montados na hora. Sem nada para treinar ou rever, a criança vai ao mapa.
     const passo = passoDaVez();
-    fase = passo.tipo === 'treino' ? passo.fase : null;
+    fase = passo.tipo === avulsa ? passo.fase : null;
     atual = fase?.jogo ?? 'mapa';
   }
   if (atual === 'pausa' && !horaDaPausa()) atual = 'mapa';
@@ -129,7 +130,11 @@ function mostrarTela({ focar = true } = {}) {
   }
   if (atual === 'jogos') mostrarAprendidas();
   if (!DO_ADULTO.includes(atual)) fecharPortao();
-  if (atual === 'responsaveis') mostrarResumo();
+  if (atual === 'responsaveis') {
+    // Quem vem destas telas procura o tempo de jogo ou o microfone.
+    if (['pausa', 'voz', 'recontar'].includes(anterior)) document.querySelector('[data-grupo="ajustes"]').open = true;
+    mostrarResumo();
+  }
   if (atual === 'folhas') mostrarFolhas();
   if (focar) document.querySelector(`[data-tela="${visivel}"] h1`).focus();
   anterior = atual;

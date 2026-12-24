@@ -21,7 +21,7 @@ npm start   # abre em http://localhost:8000
 npm test    # testes automáticos (Node 22 ou mais novo, sem instalar pacotes)
 ```
 
-Ao acrescentar ou remover arquivos do jogo, rode `node ferramentas/listar_offline.mjs`.
+Depois de qualquer mudança nos arquivos do jogo, rode `node ferramentas/listar_offline.mjs`.
 
 ## Extensões e aplicativos
 

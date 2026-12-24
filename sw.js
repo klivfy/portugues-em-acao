@@ -1,12 +1,21 @@
-// Guarda o jogo no aparelho para funcionar sem internet.
-const CACHE = 'pea-v13';
+// Guarda o jogo no aparelho para abrir na hora, com internet fraca ou sem ela.
+// O nome vem do conteúdo dos arquivos. Quem o escreve é ferramentas/listar_offline.mjs: rode
+// depois de qualquer mudança no jogo.
+const CACHE = 'pea-e51d6f5e08';
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
     (async () => {
       const arquivos = await (await fetch('offline.json', { cache: 'no-cache' })).json();
       const cache = await caches.open(CACHE);
-      // As historinhas entram aos poucos, quando a criança abre cada uma.
+      // As historinhas entram aos poucos, quando a criança abre cada uma. As que ela já tinha
+      // aberto passam para a versão nova.
+      for (const nome of await caches.keys()) {
+        const antigo = await caches.open(nome);
+        for (const { url } of nome === CACHE ? [] : await antigo.keys()) {
+          if (url.includes('/historias/')) await cache.put(url, await antigo.match(url));
+        }
+      }
       const agora = arquivos.filter((a) => !a.startsWith('historias/'));
       await cache.addAll(['./', ...agora].map((a) => new Request(a, { cache: 'no-cache' })));
       await self.skipWaiting();
@@ -53,19 +62,13 @@ self.addEventListener('fetch', (evento) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const guardado = await cache.match(url.href);
-      // Áudio: toca o que está guardado e atualiza por trás. O resto: rede primeiro.
-      if (url.pathname.endsWith('.mp3') && guardado) {
-        evento.waitUntil(atualizar(cache, url.href).catch(() => {}));
-        const faixa = request.headers.get('range');
+      const faixa = request.headers.get('range');
+      if (guardado) {
+        // Só as historinhas podem ter vindo de uma versão antiga: atualiza por trás.
+        if (url.pathname.includes('/historias/')) evento.waitUntil(atualizar(cache, url.href).catch(() => {}));
         return faixa ? recortar(guardado, faixa) : guardado;
       }
-      if (request.headers.has('range')) return fetch(request);
-      try {
-        return await atualizar(cache, url.href);
-      } catch (erro) {
-        if (guardado) return guardado;
-        throw erro;
-      }
+      return faixa ? fetch(request) : atualizar(cache, url.href);
     })(),
   );
 });

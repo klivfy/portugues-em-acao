@@ -9,9 +9,14 @@ import { idadeDe, lerJogadores, memoriaDaVez } from './jogadores.js';
 import { lerFases, lerPalavras, lerSons } from './progresso.js';
 import { ILHAS, acharFase, faseAtual } from './trilha.js';
 
-const CHAVE = 'pea-caminho'; // { inicio, dia, treino }: a fase e o dia da sondagem, e o dia do último treino
+// { inicio, dia, treino, revisao, vezes }: a fase e o dia da sondagem, o dia do último treino, o da
+// última revisão e quantas revisões houve nesse dia.
+const CHAVE = 'pea-caminho';
 const PALAVRAS_SIMPLES = 8; // quantas a criança já acertou quando as primeiras histórias aparecem
 const SONS_NO_TREINO = 3;
+const PARA_REVER = 3; // menos que isso não vale uma rodada
+const POR_REVISAO = 5;
+const REVISOES = 3; // por dia, depois de todas as fases feitas; antes disso, uma
 
 const numero = (x) => (Number.isInteger(x) && x >= 0 ? x : 0);
 
@@ -26,6 +31,8 @@ export function lerCaminho(memoria) {
     inicio: typeof salvo?.inicio === 'string' && acharFase(salvo.inicio) ? salvo.inicio : null,
     dia: numero(salvo?.dia),
     treino: numero(salvo?.treino),
+    revisao: numero(salvo?.revisao),
+    vezes: numero(salvo?.vezes),
   };
 }
 
@@ -39,6 +46,10 @@ function guardar(novidade, memoria) {
 
 export const guardarInicio = (inicio, dia = diaDeHoje(), memoria) => guardar({ inicio, dia }, memoria);
 export const marcarTreino = (treino = diaDeHoje(), memoria) => guardar({ treino }, memoria);
+
+const revisoesDe = (hoje, { revisao, vezes }) => (revisao === hoje ? vezes : 0);
+export const marcarRevisao = (hoje = diaDeHoje(), memoria) =>
+  guardar({ revisao: hoje, vezes: revisoesDe(hoje, lerCaminho(memoria)) + 1 }, memoria);
 
 export function apagarCaminho(memoria) {
   try {
@@ -82,17 +93,38 @@ function novoTreino(palavras, sons) {
   return { jogo: 'cacar', itens: [alvo, ...outros], treino: letra, nome: letra };
 }
 
-// tipo: 'sondagem', 'treino', 'historia', 'fase' ou 'livre' (já fez tudo). O treino vem no
-// máximo uma vez por dia: insistir no que é difícil cansa.
+// As palavras na hora de rever, em forma de fase: { jogo, itens, revisao }. A palavra só fica na
+// memória quando volta em outro dia, e nas fases cada uma aparece poucas vezes. Vem primeiro a que
+// a criança errou, depois a que está mais perto da figurinha.
+function novaRevisao(vistas, hoje) {
+  const ordem = ({ audio }) => {
+    const { acertos, figurinha } = vistas[audio];
+    if (figurinha) return 1;
+    return acertos === 0 ? -Infinity : -acertos;
+  };
+  const itens = PALAVRAS.filter(({ audio }) => vistas[audio]?.proxima <= hoje)
+    .sort((a, b) => (ordem(a) === ordem(b) ? 0 : ordem(a) - ordem(b)))
+    .slice(0, POR_REVISAO);
+  if (itens.length < PARA_REVER) return null;
+  // Quem já monta a palavra passa a escrevê-la letra por letra.
+  return { jogo: itens.every((p) => vistas[p.audio].acertos >= 2) ? 'ditar' : 'montar', itens, revisao: true };
+}
+
+// tipo: 'sondagem', 'treino', 'revisao', 'historia', 'fase' ou 'livre' (já fez tudo). O treino vem
+// no máximo uma vez por dia: insistir no que é difícil cansa.
 export function proximoPasso({ estrelas, palavras, sons, idade, caminho, hoje = diaDeHoje() }) {
   if (!caminho.inicio && !Object.values(estrelas).some(Boolean)) return { tipo: 'sondagem' };
   const treino = caminho.treino === hoje ? null : novoTreino(palavras, sons);
   if (treino) return { tipo: 'treino', fase: treino };
+  const revisoes = revisoesDe(hoje, caminho);
+  const revisao = revisoes < REVISOES ? novaRevisao(palavras, hoje) : null;
+  if (revisao && revisoes === 0) return { tipo: 'revisao', fase: revisao };
   const prontas = historiasProntas(palavras);
   const historia = HISTORIAS.find((f) => prontas.includes(f.conto) && !estrelas[f.id]);
   if (historia) return { tipo: 'historia', fase: historia };
   const fase = faseAtual(estrelas, idade, caminho.inicio);
-  return fase ? { tipo: 'fase', fase } : { tipo: 'livre' };
+  if (fase) return { tipo: 'fase', fase };
+  return revisao ? { tipo: 'revisao', fase: revisao } : { tipo: 'livre' };
 }
 
 // As duas perguntas acima, com o que está guardado de quem joga agora.

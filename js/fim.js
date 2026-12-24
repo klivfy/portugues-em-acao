@@ -57,6 +57,7 @@ function criarFeita(nome, nova) {
 
 function tituloDe(jogo, fase) {
   if (fase?.treino) return ['Treino feito!', 'muito-bem'];
+  if (fase?.revisao) return ['Você lembrou das palavras!', 'muito-bem'];
   return fase ? [`Você terminou a fase ${fase.numero}!`, 'fim-fase'] : JOGO_LIVRE[jogo];
 }
 
@@ -72,7 +73,7 @@ export function mostrarFim({ jogo, fase, estrelas, novas, nomes }, conto = null)
   el('estrelas').setAttribute('aria-label', `${estrelas} de 3 estrelas`);
   el('palavras').replaceChildren(...nomes.map((n) => criarFeita(n, novas.includes(n))));
   el('continuar').href = fase ? '#mapa' : '#jogos';
-  el('outra').hidden = Boolean(fase?.treino); // um treino por dia
+  el('outra').hidden = Boolean(fase?.treino || fase?.revisao); // o mapa diz se ainda há o que treinar
   el('album').hidden = novas.length === 0;
   el('livrinho').hidden = !conto;
   if (conto) escolherLivrinho(conto.id);

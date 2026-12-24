@@ -51,8 +51,8 @@ test('do mapa se chega aos livros', () => {
 
 test('todo endereço do jogo abre uma tela da página', () => {
   const telas = [...html.matchAll(/data-tela="([^"]+)"/g)].map((m) => m[1]);
-  // Dois jogos dividem a tela "escolher", o treino abre a tela do jogo sorteado, e "lendo" é a Hora do livro.
-  const semTela = TELAS.filter((t) => !telas.includes(t) && !['ler', 'completar', 'treino'].includes(t));
+  // Dois jogos dividem a tela "escolher", o treino e a revisão abrem a tela do jogo sorteado, e "lendo" é a Hora do livro.
+  const semTela = TELAS.filter((t) => !telas.includes(t) && !['ler', 'completar', 'treino', 'rever'].includes(t));
   assert.deepEqual(semTela, []);
 });
 
@@ -93,4 +93,11 @@ test('o adulto chega às perguntas, ao kit do professor e à formatura', () => {
 test('a política de privacidade conta o que a criança escreve e o diploma', () => {
   const politica = readFileSync(new URL('privacidade.html', raiz), 'utf8');
   for (const nome of ['Autor mirim', 'Bilhetes da Bianca', 'Formatura do leitor', 'Kit do professor']) assert.ok(politica.includes(nome), nome);
+});
+
+test('o mapa junta em "Mais lugares" o que pode esperar, e a leitura no papel fica à vista', () => {
+  const mapa = html.split('data-tela="mapa"')[1].split('</section>')[0];
+  const [antes, resto] = mapa.split('data-mais-lugares');
+  for (const lugar of ['livro', 'missao', 'radio']) assert.ok(antes.includes(`href="#${lugar}"`), lugar);
+  for (const lugar of ['biblioteca', 'estante', 'palavras', 'autor', 'bilhetes']) assert.ok(resto.includes(`href="#${lugar}"`), lugar);
 });
