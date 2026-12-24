@@ -1,0 +1,71 @@
+# Grava a narração com o VoxCPM2, dividida em 20 máquinas, e devolve os .mp3 para o mesmo ramo.
+# Roda quando ferramentas/pedido-de-narracao.txt muda em um ramo. Cada linha do arquivo é um nome de
+# áudio; a linha "tudo" regrava tudo. Depois de gravar, apague o arquivo.
+name: Narração
+on:
+  push:
+    branches-ignore: [main]
+    paths: [ferramentas/pedido-de-narracao.txt]
+permissions:
+  contents: read
+jobs:
+  pedido:
+    runs-on: ubuntu-latest
+    outputs:
+      ha: ${{ steps.ver.outputs.ha }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: ver
+        run: if [ -s ferramentas/pedido-de-narracao.txt ]; then echo "ha=sim" >> "$GITHUB_OUTPUT"; fi
+  gravar:
+    needs: pedido
+    if: needs.pedido.outputs.ha == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TENTATIVAS: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q numpy==2.4.6 soundfile==0.14.0 transformers==5.27.1 voxcpm==2.0.3 faster-whisper==1.2.1 torch==2.6.0 torchaudio==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python ferramentas/gerar_audios.py --parte ${{ matrix.parte }}/20 $(grep -vx tudo ferramentas/pedido-de-narracao.txt)
+      - run: tar -cf parte.tar saida -T saida/parte-${{ matrix.parte }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.parte }}
+          path: parte.tar
+  juntar:
+    needs: gravar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: partes
+      - run: for t in partes/*/parte.tar; do tar -xf "$t"; done && rm -rf partes
+      - run: pip install -q numpy && python ferramentas/gerar_audios.py --juntar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio
+          path: saida/relatorio.json
+      - run: |
+          node ferramentas/listar_offline.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio historias js/tempos.js offline.json sw.js
+          git commit -m "Narração gravada com o VoxCPM2"
+          git pull --rebase --autostash origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

@@ -1,34 +1,35 @@
-"""Gera os áudios de narração em audio/ e, das historinhas, em historias/. O jogo não depende deste script: só dos .mp3.
+"""Gera os áudios de narração em audio/ e, das historinhas e da Biblioteca, em historias/. O jogo não depende deste script: só dos .mp3.
 
-Usa a voz "Carla - Children's Story Narrator", do ElevenLabs. Precisa de ffmpeg, numpy, um
-plano pago do ElevenLabs e a chave em ELEVENLABS_API_KEY (nunca a grave no repositório).
-Rode ao acrescentar palavras em js/conteudo.js, frases em js/frases.js, missões em js/missoes.js
-ou historinhas em js/contos.js, com os nomes dos arquivos novos:
+Usa o VoxCPM2 (Apache 2.0), que roda no próprio computador, sem chave e sem custo, com a voz de
+ferramentas/voz-bianca.wav (criada a partir de uma descrição, não copia a voz de ninguém).
+Precisa de ffmpeg, node e, em Python: voxcpm, faster-whisper, soundfile e numpy. Sem placa de
+vídeo é lento: cerca de 20 segundos de máquina para cada segundo de áudio.
+Rode ao acrescentar palavras, frases, missões, textos ou historinhas, com os nomes dos arquivos novos:
 
     python ferramentas/gerar_audios.py [nomes...]
 
-Sem nomes, regrava tudo. Com nomes, um texto que já tem gravação em outro arquivo, como uma
-sílaba que se repete, é copiado em vez de gravado de novo. Cada gravação sai um pouco diferente: ouça antes de publicar.
+Sem nomes, regrava tudo. Para dividir o trabalho em várias máquinas: --parte 0/20 (a primeira de 20),
+e depois --juntar, que reúne os tempos e os relatórios de saida/. Cada gravação é conferida por
+transcrição, mas ouça antes de publicar.
 """
-import base64
+import difflib
+import functools
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
-import time
 import unicodedata
-import urllib.error
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-VOZ = "oJebhZNaPllxk6W0LSBA"
-TAXA = 24000
+VOZ = RAIZ / "ferramentas" / "voz-bianca.wav"
+TAXA = 48000  # taxa do VoxCPM2
+SAIDA = RAIZ / "saida"
+TENTATIVAS = int(os.environ.get("TENTATIVAS", "4"))
 
 FRASES = {
     "muito-bem": "Muito bem!",
@@ -175,31 +176,88 @@ def falas():
             textos[f"historia-{n}-{i}"] = pagina
         for i, pergunta in enumerate(re.findall(r"frase: '([^']+)'", conto), 1):
             textos[f"historia-{n}-p{i}"] = pergunta
+    # Biblioteca, bilhetes e missões sem número: lidos pelo próprio JavaScript do jogo.
+    textos.update(json.loads(subprocess.run(
+        ["node", "--input-type=module", "-e",
+         "import { TEXTOS } from './js/textos.js'; import { BILHETES } from './js/bilhetes.js';"
+         "const s = {};"
+         "for (const t of TEXTOS) { s[t.id] = t.titulo; for (const x of t.trechos) s[x.audio] = x.texto; }"
+         "for (const b of BILHETES) s[b.id] = b.texto;"
+         "console.log(JSON.stringify(s));"],
+        cwd=RAIZ, check=True, capture_output=True, text=True, encoding="utf-8").stdout))
     return textos
 
 
+def falado(texto):
+    """O texto em uma linha só, com pausa no fim de cada verso e ponto no final."""
+    linhas = [linha.strip() for linha in texto.split("\n") if linha.strip()]
+    linhas = [linha if linha[-1] in ".,;:!?…" else f"{linha}." for linha in linhas]
+    return " ".join(linhas)
+
+
+def so_letras(texto):
+    return " ".join(re.findall(r"[a-z0-9]+", nome(texto)))
+
+
+_modelos = {}
+
+
+def modelos():
+    if not _modelos:
+        import torch
+        from faster_whisper import WhisperModel
+        from voxcpm import VoxCPM
+
+        _modelos["torch"] = torch
+        _modelos["voz"] = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False)
+        _modelos["ouvido"] = WhisperModel("small", compute_type="int8")
+    return _modelos
+
+
 def sintetizar(texto):
-    """Devolve o som e o segundo em que cada palavra começa."""
-    pedido = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=pcm_{TAXA}",
-        json.dumps({"text": texto, "model_id": "eleven_v3", "language_code": "pt"}).encode(),
-        {"Content-Type": "application/json", "xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
-    )
-    for espera in (2, 5, 10, 20, 0):
-        try:
-            with urllib.request.urlopen(pedido, timeout=60) as resposta:
-                dados = json.load(resposta)
+    """Grava até TENTATIVAS vezes e fica com a que a transcrição entende melhor.
+
+    Devolve o som, o segundo em que cada palavra do texto começa e a nota (de 0 a 1) com o que foi ouvido.
+    """
+    m = modelos()
+    alvo = so_letras(texto)
+    melhor = None
+    for semente in range(1, TENTATIVAS + 1):
+        m["torch"].manual_seed(semente)
+        audio = np.asarray(m["voz"].generate(
+            text=texto, reference_wav_path=str(VOZ), cfg_value=2.0, inference_timesteps=10), dtype=np.float32)
+        # Para ouvir de novo, o Whisper quer 16 kHz.
+        ouvido16 = np.interp(np.arange(0, len(audio), TAXA / 16000), np.arange(len(audio)), audio).astype(np.float32)
+        trechos = list(m["ouvido"].transcribe(ouvido16, language="pt", word_timestamps=True)[0])
+        ouvido = " ".join(t.text.strip() for t in trechos)
+        nota = difflib.SequenceMatcher(None, alvo, so_letras(ouvido)).ratio()
+        # Texto curto às vezes sai com sobra de fala ou de silêncio.
+        comprido = len(audio) / TAXA > 0.12 * len(texto) + 2.5
+        valor = nota - (0.5 if comprido else 0)
+        if melhor is None or valor > melhor[0]:
+            palavras = [(p.word, p.start) for t in trechos for p in t.words]
+            melhor = (valor, audio, palavras, round(nota, 2), ouvido)
+        if valor >= 0.92:
             break
-        except urllib.error.HTTPError as erro:
-            # 429: pedidos demais ao mesmo tempo, talvez de outro trabalho na mesma conta.
-            if erro.code != 429 or not espera:
-                raise
-            time.sleep(espera)
-    audio = np.frombuffer(base64.b64decode(dados["audio_base64"]), "<i2").astype(np.float32) / 32768
-    letras = dados["alignment"]["characters"]
-    segundos = dados["alignment"]["character_start_times_seconds"]
-    comecos = [s for i, s in enumerate(segundos) if letras[i] != " " and (i == 0 or letras[i - 1] == " ")]
-    return audio, comecos
+    _, audio, palavras, nota, ouvido = melhor
+    return audio, comecos_das_palavras(texto, palavras, len(audio) / TAXA), nota, ouvido
+
+
+def comecos_das_palavras(texto, ouvidas, duracao):
+    """Casa as palavras do texto com as ouvidas. O que não casar é estimado pelo tamanho das palavras."""
+    escritas = texto.split(" ")
+    pares = difflib.SequenceMatcher(
+        None, [so_letras(p) for p in escritas], [so_letras(p) for p, _ in ouvidas], autojunk=False)
+    sabidos = {}
+    for bloco in pares.get_matching_blocks():
+        for i in range(bloco.size):
+            sabidos[bloco.a + i] = ouvidas[bloco.b + i][1]
+    posicao = np.cumsum([0] + [len(p) + 1 for p in escritas])
+    ancoras = {0: ouvidas[0][1] if ouvidas else 0.0} | sabidos
+    x = sorted(ancoras)
+    xs = [posicao[i] for i in x] + [posicao[-1]]
+    ys = np.maximum.accumulate([ancoras[i] for i in x] + [max(duracao, ancoras[x[-1]])])
+    return [float(v) for v in np.interp(posicao[:-1], xs, ys)]
 
 
 def aparar(audio):
@@ -216,8 +274,18 @@ def aparar(audio):
     return trecho, inicio / TAXA
 
 
+@functools.cache
+def da_biblioteca():
+    """Nomes dos áudios dos textos da Biblioteca, que ficam em historias/."""
+    return frozenset(json.loads(subprocess.run(
+        ["node", "--input-type=module", "-e",
+         "import { TEXTOS } from './js/textos.js';"
+         "console.log(JSON.stringify(TEXTOS.flatMap((t) => [t.id, ...t.trechos.map((x) => x.audio)])));"],
+        cwd=RAIZ, check=True, capture_output=True, text=True, encoding="utf-8").stdout))
+
+
 def caminho(arquivo):
-    pasta = "historias" if re.match(r"historia-\d", arquivo) else "audio"
+    pasta = "historias" if re.match(r"historia-\d", arquivo) or arquivo in da_biblioteca() else "audio"
     return RAIZ / pasta / f"{arquivo}.mp3"
 
 
@@ -247,7 +315,30 @@ def guardar_tempos(novos):
     )
 
 
+def juntar():
+    """Reúne o que as partes deixaram em saida/."""
+    tempos, relatorio = {}, []
+    for arquivo in sorted(SAIDA.glob("parte-*.json")):
+        parte = json.loads(arquivo.read_text(encoding="utf-8"))
+        tempos |= parte["tempos"]
+        relatorio += parte["relatorio"]
+    if tempos:
+        guardar_tempos(tempos)
+    destino = SAIDA / "relatorio.json"
+    if destino.exists():
+        novos = {a for r in relatorio for a in r["arquivos"]}
+        relatorio += [r for r in json.loads(destino.read_text(encoding="utf-8")) if not novos & set(r["arquivos"])]
+    destino.write_text(
+        json.dumps(sorted(relatorio, key=lambda r: r["nota"]), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main(*so_estes):
+    parte = None
+    if "--parte" in so_estes:
+        i = so_estes.index("--parte")
+        parte = tuple(int(n) for n in so_estes[i + 1].split("/"))
+        so_estes = so_estes[:i] + so_estes[i + 2:]
+
     # Arquivos com o mesmo texto usam a mesma gravação.
     arquivos = {}
     for arquivo, texto in falas().items():
@@ -260,21 +351,30 @@ def main(*so_estes):
             for arquivo in arquivos.pop(texto):
                 shutil.copyfile(caminho(prontos[texto]), caminho(arquivo))
 
-    tempos = {}
+    textos = sorted(arquivos, key=lambda t: (len(t), t))
+    if parte:
+        textos = textos[parte[0]::parte[1]]
 
-    def produzir(texto):
-        som, comecos = sintetizar(texto)
+    tempos, relatorio, feitos = {}, [], []
+    for n, texto in enumerate(textos, 1):
+        som, comecos, nota, ouvido = sintetizar(falado(texto))
         audio, cortado = aparar(som)
         for arquivo in arquivos[texto]:
             gravar(arquivo, audio)
-            if re.fullmatch(r"historia-\d+-\d+", arquivo):
+            feitos.append(str(caminho(arquivo).relative_to(RAIZ)))
+            if re.fullmatch(r"(?!ponto)[a-z]+-\d+-\d+", arquivo):
                 tempos[arquivo] = [round(max(c - cortado, 0), 2) for c in comecos]
+        relatorio.append({"arquivos": arquivos[texto], "texto": texto, "ouvido": ouvido, "nota": nota})
+        print(f"{n}/{len(textos)} nota {nota} {arquivos[texto][0]}", flush=True)
 
-    with ThreadPoolExecutor(2) as executor:
-        list(executor.map(produzir, arquivos))
-    if tempos:
+    if parte:
+        SAIDA.mkdir(exist_ok=True)
+        (SAIDA / f"parte-{parte[0]}.json").write_text(
+            json.dumps({"tempos": tempos, "relatorio": relatorio}, ensure_ascii=False), encoding="utf-8")
+        (SAIDA / f"parte-{parte[0]}.txt").write_text("".join(f"{f}\n" for f in feitos), encoding="utf-8")
+    elif tempos:
         guardar_tempos(tempos)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    juntar() if sys.argv[1:] == ["--juntar"] else main(*sys.argv[1:])

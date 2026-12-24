@@ -2,8 +2,8 @@
 // não perde nada.
 //
 // Cada missão: [áudio, texto, idade mínima, idade máxima]. Depois de mudar um texto, grave a
-// narração com ferramentas/gerar_audios.py. A partir dos 9 anos, a criança lê sozinha e a
-// missão pode ficar sem áudio (null). Nada de fogo, faca, sair de casa ou outra tela.
+// narração com ferramentas/gerar_audios.py. Missão ainda sem gravação leva áudio null.
+// Nada de fogo, faca, sair de casa ou outra tela.
 import { diaDeHoje } from './dia.js';
 import { IDADES, memoriaDaVez } from './jogadores.js';
 
@@ -23,12 +23,12 @@ export const MISSOES = [
   ['missao-10', 'Leia uma página em voz alta para alguém.', 7, 10],
   ['missao-11', 'Aprenda uma cantiga com alguém mais velho.', 7, 10],
   ['missao-12', 'Faça uma lista das suas brincadeiras favoritas.', 7, 10],
-  [null, 'Leia uma receita inteira e conte para alguém como se faz.', 9, 10],
-  [null, 'Escreva uma carta de verdade para alguém da família.', 9, 10],
-  [null, 'Peça um causo a alguém mais velho e escreva no papel.', 9, 10],
-  [null, 'Invente outro final para um livro que você já leu.', 9, 10],
-  [null, 'Descubra uma palavra nova em um livro e use hoje.', 9, 10],
-  [null, 'Escreva as regras de um jogo que você conhece e ensine a alguém.', 9, 10],
+  ['missao-13', 'Leia uma receita inteira e conte para alguém como se faz.', 9, 10],
+  ['missao-14', 'Escreva uma carta de verdade para alguém da família.', 9, 10],
+  ['missao-15', 'Peça um causo a alguém mais velho e escreva no papel.', 9, 10],
+  ['missao-16', 'Invente outro final para um livro que você já leu.', 9, 10],
+  ['missao-17', 'Descubra uma palavra nova em um livro e use hoje.', 9, 10],
+  ['missao-18', 'Escreva as regras de um jogo que você conhece e ensine a alguém.', 9, 10],
 ].map(([audio, texto, de, ate]) => ({ audio, texto, de, ate }));
 
 export function missaoDoDia(dia, idade) {
