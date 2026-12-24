@@ -29,6 +29,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 VOZ = RAIZ / "ferramentas" / "voz-bianca.wav"
 TAXA = 48000  # taxa do VoxCPM2
 SAIDA = RAIZ / "saida"
+TENTATIVAS = int(os.environ.get("TENTATIVAS", "4"))
 
 FRASES = {
     "muito-bem": "Muito bem!",
@@ -214,14 +215,14 @@ def modelos():
 
 
 def sintetizar(texto):
-    """Grava até quatro vezes e fica com a que a transcrição entende melhor.
+    """Grava até TENTATIVAS vezes e fica com a que a transcrição entende melhor.
 
     Devolve o som, o segundo em que cada palavra do texto começa e a nota (de 0 a 1) com o que foi ouvido.
     """
     m = modelos()
     alvo = so_letras(texto)
     melhor = None
-    for semente in (1, 2, 3, 4):
+    for semente in range(1, TENTATIVAS + 1):
         m["torch"].manual_seed(semente)
         audio = np.asarray(m["voz"].generate(
             text=texto, reference_wav_path=str(VOZ), cfg_value=2.0, inference_timesteps=10), dtype=np.float32)
@@ -323,7 +324,11 @@ def juntar():
         relatorio += parte["relatorio"]
     if tempos:
         guardar_tempos(tempos)
-    (SAIDA / "relatorio.json").write_text(
+    destino = SAIDA / "relatorio.json"
+    if destino.exists():
+        novos = {a for r in relatorio for a in r["arquivos"]}
+        relatorio += [r for r in json.loads(destino.read_text(encoding="utf-8")) if not novos & set(r["arquivos"])]
+    destino.write_text(
         json.dumps(sorted(relatorio, key=lambda r: r["nota"]), ensure_ascii=False, indent=1), encoding="utf-8")
 
 

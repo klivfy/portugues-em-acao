@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { ACERVO, acharTexto } from '../js/biblioteca.js';
+import { pastaDe } from '../js/narracao.js';
 import { QUANTAS, lerVez, montarPrograma, passarVez, textosDoRadio } from '../js/radio.js';
 
 const memoria = (inicial = {}) => {
@@ -44,8 +45,7 @@ test('depois da adivinha há um tempo para pensar, antes da resposta', () => {
 test('tudo que o rádio toca está gravado', () => {
   for (let vez = 0; vez < 12; vez += 1) {
     for (const nome of nomes(montarPrograma({ quantas: 3, vez, vozes: new Set() }))) {
-      const pasta = /^historia-\d/.test(nome) ? 'historias' : 'audio';
-      assert.ok(existsSync(new URL(`../${pasta}/${nome}.mp3`, import.meta.url)), nome);
+      assert.ok(existsSync(new URL(`../${pastaDe(nome)}/${nome}.mp3`, import.meta.url)), nome);
     }
   }
 });

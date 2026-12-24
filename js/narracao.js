@@ -1,8 +1,11 @@
 // Narração com áudios gravados, em audio/ e historias/. Nada é enviado para fora do jogo.
 import { velocidadeDaFala } from './leitura.js';
+import { TEXTOS } from './textos.js';
 
 const RAIZ = new URL('../', import.meta.url);
-const pastaDe = (nome) => (/^historia-\d/.test(nome) ? 'historias' : 'audio');
+// Historinhas e textos da Biblioteca ficam em historias/, que só baixa quando a criança abre.
+const DA_BIBLIOTECA = new Set(TEXTOS.flatMap((t) => [t.id, ...t.trechos.map((x) => x.audio)]));
+export const pastaDe = (nome) => (/^historia-\d/.test(nome) || DA_BIBLIOTECA.has(nome) ? 'historias' : 'audio');
 // As vozes gravadas em casa já chegam como endereço: blob:...
 const deCasa = (nome) => nome.startsWith('blob:');
 const endereco = (nome) => (deCasa(nome) ? nome : new URL(`${pastaDe(nome)}/${nome}.mp3`, RAIZ).href);

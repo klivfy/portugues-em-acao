@@ -12,6 +12,8 @@ jobs:
   gravar:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      TENTATIVAS: 14
     strategy:
       fail-fast: false
       matrix:
@@ -51,5 +53,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add audio historias js/tempos.js offline.json saida/relatorio.json
           git commit -m "Narração gravada com o VoxCPM2"
-          git pull --rebase origin ${{ github.ref_name }}
+          git pull --rebase --autostash origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
