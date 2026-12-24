@@ -4,10 +4,6 @@
 // escolha", a pista não diz a palavra, e as erradas combinam só com uma parte dela, para a
 // criança precisar ler até o fim.
 const item = ([audio, frase, certa, ...erradas]) => ({ audio, frase, certa, erradas });
-// Ainda sem gravação: o jogo mostra a frase e fala só a palavra. Depois de gravar, passe a linha
-// para a lista de cima.
-const semVoz = (linha) => ({ ...item(linha), audio: null });
-
 export const LER = [
   ['pista-01', 'É verde e pula bem alto.', 'sapo', 'folha', 'coelho'],
   ['pista-02', 'Brilha no céu de noite.', 'lua', 'nuvem', 'vela'],
@@ -34,7 +30,7 @@ export const LER = [
   ['pista-22', 'Nada no rio e come capim.', 'capivara', 'peixe', 'vaca'],
   ['pista-23', 'Vive no deserto e tem corcova.', 'camelo', 'cavalo', 'cobra'],
   ['pista-24', 'É uma ave que caça de noite.', 'coruja', 'galinha', 'lobo'],
-].map(semVoz));
+].map(item));
 
 export const COMPLETAR = [
   ['completar-01', 'O ___ faz miau.', 'gato', 'pato', 'sino'],
@@ -62,7 +58,7 @@ export const COMPLETAR = [
   ['completar-22', 'Eu remo a ___ no rio.', 'canoa', 'coroa', 'panela'],
   ['completar-23', 'Depois do banho, eu uso a ___.', 'toalha', 'folha', 'bolacha'],
   ['completar-24', 'O carteiro trouxe uma ___.', 'carta', 'porta', 'cabra'],
-].map(semVoz));
+].map(item));
 
 // Frases do álbum, com a palavra escrita: [áudio, frase]. As palavras que faltam aqui usam a
 // frase de "Complete a frase".
@@ -153,9 +149,6 @@ const ALBUM = [
   ['frase-dormir', 'É hora de dormir.'],
   ['frase-feliz', 'Eu estou feliz.'],
   ['frase-azul', 'O céu é azul.'],
-];
-
-const ALBUM_SEM_VOZ = [
   ['frase-pipa', 'A pipa voa com o vento.'],
   ['frase-boca', 'Eu abro a boca no dentista.'],
   ['frase-bota', 'A bota protege o pé.'],
@@ -194,13 +187,10 @@ const ALBUM_SEM_VOZ = [
   ['frase-camaleao', 'O camaleão muda de cor.'],
 ];
 
-// A frase de cada palavra no álbum: { audio, frase }. audio é null enquanto falta gravar.
+// A frase de cada palavra no álbum: { audio, frase }.
 export function fraseDe({ palavra, audio }) {
-  const daPalavra = ([som]) => som === `frase-${audio}`;
-  const doAlbum = ALBUM.find(daPalavra);
+  const doAlbum = ALBUM.find(([som]) => som === `frase-${audio}`);
   if (doAlbum) return { audio: doAlbum[0], frase: doAlbum[1] };
-  const semSom = ALBUM_SEM_VOZ.find(daPalavra);
-  if (semSom) return { audio: null, frase: semSom[1] };
   const nome = palavra.toLowerCase();
   const doJogo = COMPLETAR.find((i) => i.certa === nome);
   return { audio: doJogo.audio, frase: doJogo.frase.replace('___', nome) };

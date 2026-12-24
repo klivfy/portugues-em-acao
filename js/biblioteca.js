@@ -42,7 +42,7 @@ const doJogo = CONTOS.map((conto, i) => ({
   conversa: 'De qual parte você mais gostou?',
 }));
 
-export const ACERVO = [...doJogo, ...TEXTOS];
+export const ACERVO = [...doJogo, ...TEXTOS.map((texto) => ({ ...texto, narrado: true }))];
 
 const porId = new Map(ACERVO.map((texto) => [texto.id, texto]));
 export const acharTexto = (id) => porId.get(id);
